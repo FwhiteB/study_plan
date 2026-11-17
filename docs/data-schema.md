@@ -137,3 +137,12 @@ summary: '能够正确解释 TD 目标与旧价值估计的差'
 ## 7. 示例文件与可执行验证
 
 请查看仓库中的 `courses/rl-demo/`：**全部为虚构结构示例，并非用户老师的真实课件或页码**。`scripts/validate.py` 对 YAML 结构、交叉 ID 和状态引用提供基础检查；其成功不代表教学内容经科学审查。
+
+## 8. 最小版本执行约定（2026-11-17，兼容1.0）
+
+- 开发工具 `scripts/course.py init` 创建新课程的空数据容器；不预建所有课时计划，不产生学生表现。来源登记属于Planner的资料准备，学生文件的后续更新仍属于Tutor。
+- 新课程索引中课时 `status` 使用 `draft`（待整理）或 `planned`（已登记/规划），不随学生答题改变。实际学习状态以 `student-progress.yaml` 为准；兼容既有索引中的 `not_started/in_progress/taught/review_needed/completed`。学生进度显示已启动时，即使索引仍为planned也必须有合法plan/state。
+- 计划的 `source_fingerprint` 优先使用 `{source_id: fingerprint}` 映射；兼容单来源字符串。没有已知来源版本的演示计划允许null。已知版本与计划不符必须复核。
+- `state.plan_revision` 必须等于计划的revision。新建状态revision从0开始，`save-state`成功保存后加1；候选文件保留读到的旧revision。
+- 来源定位的 `verified` 仅表示相应位置已核验，不表示课件中的所有科学论断已审定。较高掌握层级要求具备有效 `observation` 字段的证据；程序只能检查形式，不能证明证据真实或充分。
+- `rl-mc-pilot` 为真实PDF的单课准备示例，学习状态仍为未开始。其概念ID先在计划和未学习进度中保持一致，课程关系继续使用Markdown；暂不增加独立图谱格式。

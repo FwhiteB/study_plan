@@ -1,0 +1,18 @@
+schema_version: '1.0'
+course_id: rl-mc-pilot
+title: 强化学习：蒙特卡洛学习单课试点
+materials_status: partial
+sources:
+- id: mc-slides
+  kind: pdf_page
+  title: 第四讲 蒙特卡洛学习
+  location: teaching_material/slides/4 蒙特卡洛学习.pdf
+  fingerprint: sha256:1736cc65b988e0ba2002643b344f0069a8713a39ad58b9641bfecb29d4077137
+  available: true
+  count: 66
+lessons:
+- id: L04
+  title: 第四讲 蒙特卡洛学习
+  source_ids:
+  - mc-slides
+  status: planned

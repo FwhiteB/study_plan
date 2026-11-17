@@ -1,5 +1,4 @@
 """Regression tests for the structural validator. No network needed."""
-import copy
 import shutil
 import subprocess
 import sys
@@ -16,7 +15,11 @@ class ValidatorTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name) / 'repo'
-        shutil.copytree(ROOT, self.root, ignore=shutil.ignore_patterns('tests', '__pycache__'))
+        # Copy only fixtures. Real PDFs, editor caches and private courses stay out.
+        for directory in ('scripts', 'tutor', 'docs'):
+            shutil.copytree(ROOT / directory, self.root / directory,
+                            ignore=shutil.ignore_patterns('__pycache__'))
+        shutil.copytree(ROOT / 'courses/rl-demo', self.root / 'courses/rl-demo')
         self.course = self.root / 'courses/rl-demo'
 
     def tearDown(self):
@@ -83,6 +86,84 @@ class ValidatorTest(unittest.TestCase):
         result = self.check()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('requires evidence', result.stdout)
+
+    def test_inference_is_not_mastery_evidence(self):
+        self.edit('courses/rl-demo/student-progress.yaml', lambda x: x['concepts'][0].update(
+            mastery_level='applied', evidence=[{'type': 'inference', 'ref': 'guess',
+                                                'summary': '模型猜测学生会做'}]))
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('requires evidence', result.stdout)
+
+    def test_structured_observation_can_support_mastery(self):
+        # Synthetic evidence is confined to the temporary fixture.
+        self.edit('courses/rl-demo/student-progress.yaml', lambda x: x['concepts'][0].update(
+            mastery_level='explained', evidence=[{'type': 'observation', 'ref': 'test/check-01',
+                                                  'summary': '测试学生独立解释更新方向'}]))
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_changed_source_version_rejects_old_plan(self):
+        self.edit('courses/rl-demo/course.yaml', lambda x: x['sources'].append(
+            {'id': 'slides', 'kind': 'pdf_page', 'title': '测试', 'location': 'missing.pdf',
+             'fingerprint': 'new-version', 'available': False, 'count': 2}))
+        self.edit('courses/rl-demo/course.yaml', lambda x: x['lessons'][0].update(source_ids=['slides']))
+        self.edit('courses/rl-demo/lessons/L05/plan.yaml',
+                  lambda x: x.update(source_fingerprint={'slides': 'old-version'}))
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('source_fingerprint mismatch', result.stdout)
+
+    def test_malformed_collections_report_errors_without_crash(self):
+        for target, field in [('courses/rl-demo/course.yaml', 'sources'),
+                              ('courses/rl-demo/lessons/L05/plan.yaml', 'units'),
+                              ('courses/rl-demo/lessons/L05/state.yaml', 'return_stack')]:
+            with self.subTest(field=field):
+                self.edit(target, lambda x: x.update({field: None}))
+                result = self.check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn('should be array', result.stdout)
+                self.assertNotIn('Traceback', result.stderr)
+
+    def test_unknown_review_status_rejected(self):
+        self.edit('courses/rl-demo/review-queue.yaml', lambda x: x['items'].append(
+            {'id': 'review-test', 'concept_id': 'td-error', 'reason': '测试', 'prompt_type': 'check',
+             'status': 'unknown', 'due_at': None, 'evidence_refs': []}))
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('review.status', result.stdout)
+
+    def test_student_active_lesson_also_needs_plan(self):
+        self.edit('courses/rl-demo/course.yaml', lambda x: x['lessons'].append(
+            {'id': 'L06', 'title': '测试', 'source_ids': [], 'status': 'planned'}))
+        self.edit('courses/rl-demo/student-progress.yaml', lambda x: x['lessons'].append(
+            {'id': 'L06', 'status': 'in_progress', 'completed_unit_ids': []}))
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('active lesson needs plan.yaml', result.stdout)
+
+    def test_unknown_source_and_out_of_range_example_are_rejected(self):
+        self.edit('courses/rl-demo/course.yaml', lambda x: x['sources'].append(
+            {'id': 'slides', 'kind': 'pdf_page', 'title': '测试', 'location': 'missing.pdf',
+             'fingerprint': None, 'available': False, 'count': 2}))
+        for source_id, locator, expected in [('missing', 1, 'unknown source'),
+                                              ('slides', 999, 'out of range'),
+                                              ('slides', '2', 'must be integer')]:
+            with self.subTest(source_id=source_id, locator=locator):
+                self.edit('courses/rl-demo/lessons/L05/plan.yaml',
+                          lambda x: x['units'][0]['examples'][0].update(source_refs=[
+                              {'source_id': source_id, 'source_kind': 'pdf_page', 'locator': locator}]))
+                result = self.check()
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(expected, result.stdout)
+
+    def test_invalid_return_point_rejected(self):
+        self.edit('courses/rl-demo/lessons/L05/state.yaml', lambda x: x.update(
+            mode='discussion', return_stack=[{'unit_id': 'U01', 'step_id': 'S99',
+                                             'next_action': '恢复原来的动机讲解'}]))
+        result = self.check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('invalid return_stack', result.stdout)
 
 
 if __name__ == '__main__':

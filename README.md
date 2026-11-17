@@ -1,5 +1,19 @@
 # AI Course Tutor — Codex-only 方案 A（实施包 v1.1）
 
+## 当前可运行的最小版本（2026-11-17）
+
+已提供课程初始化、PDF来源索引、结构与版本校验、恢复位置查看、状态保存和pending全局反馈工具。已用真实的“4 蒙特卡洛学习.pdf”准备 `rl-mc-pilot/L04`，尚未授课或记录学生掌握。完整使用说明见 [最小版本使用指南](docs/mvp-usage.md)。
+
+```bash
+python3 scripts/validate.py rl-mc-pilot --check-sources
+python3 scripts/course.py resume rl-mc-pilot L04
+python3 -m unittest discover -s tests -v
+```
+
+在新的Codex会话发送：`使用 $lesson-tutor，开始 rl-mc-pilot 的 L04，读取已有资料和状态，只开始第一个认知单元。`
+
+下文保留原设计包说明；`rl-demo`仍是结构样例，真实单课试点为 `rl-mc-pilot`。
+
 本包基于 **教学规范 v1.0 / 数据协议 v1.0**，增加可直接由 Codex 读取的 **大 AI（course-planner）**、**小 AI（lesson-tutor）** 两个仓库级 Skill，**不要求 OpenAI API Key、Agents SDK、额外教学后端或网页服务**。
 
 > **定位**：这是可交给 Codex 的「原始规范 + Skill + 参考数据 + 校验工具」；**不是**已自动读完你老师真实课件的课程，也不是一个开箱即用的多设备实时同步 App。`courses/rl-demo/` 全为无真实课件的占位样例。

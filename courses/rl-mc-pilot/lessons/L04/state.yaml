@@ -1,0 +1,15 @@
+schema_version: '1.0'
+course_id: rl-mc-pilot
+lesson_id: L04
+revision: 0
+plan_revision: 1
+mode: paused
+current:
+  unit_id: U01
+  step_id: S01
+  objective: 说明模型未知时为何转向经验，并区分即时奖励与完整回合回报。
+return_stack: []
+pending_checkpoint: null
+open_questions: []
+next_action: 首次启动先简短确认回报、状态价值和动态规划的前置背景，再讲U01/S01的模型未知问题；尚未授课。
+last_checkpoint_at: null

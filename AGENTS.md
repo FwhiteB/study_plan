@@ -25,6 +25,10 @@
 
 ## 参考使用入口
 
+- 最小版本工具：`python3 scripts/course.py --help`；具体命令见 `docs/mvp-usage.md`。这些命令只做本地文件操作，不调用模型或调度角色。
+- 恢复课时可先运行 `python3 scripts/course.py resume <course_id> <lesson_id>`；既有状态更新优先使用 `save-state` 校验、递增版本并读回。首次生成计划和涉及其他文件时仍遵循原有职责与写后校验要求。
+- 开发采取最小可运行、简单可测试的方案；常规工程细节自行决定，不因完善文件设计延迟开发。大/小 AI 的职责与教学策略保持既定规范。
+
 - `prompts/00-HANDOFF-TO-CODEX.md`：把本设计合并到已有仓库。
 - `docs/codex-A-operations.md`：手动运行 Planner 与 Tutor 的具体步骤。
 - `docs/codex-A-test-guide.md`：无 API 测试。

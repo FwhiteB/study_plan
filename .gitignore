@@ -2,6 +2,7 @@
 courses/*/materials/
 courses/*/source-files/
 materials/
+/4 蒙特卡洛学习.pdf
 private/
 .env
 .env.*
