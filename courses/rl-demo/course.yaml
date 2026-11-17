@@ -1,0 +1,11 @@
+schema_version: '1.0'
+course_id: rl-demo
+title: 强化学习课程（结构演示，非真实课件）
+materials_status: missing
+sources: []
+lessons:
+  - id: L05
+    title: TD Learning（示例课时）
+    source_ids: []
+    status: draft
+notes: 所有课件与页码均尚未提供；不得将该演示课时用于真实教学引用。

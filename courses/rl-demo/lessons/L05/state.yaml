@@ -1,0 +1,15 @@
+schema_version: '1.0'
+course_id: rl-demo
+lesson_id: L05
+revision: 0
+plan_revision: 1
+mode: paused
+current:
+  unit_id: U01
+  step_id: S01
+  objective: 准备解释 TD 方法的动机。
+return_stack: []
+pending_checkpoint: null
+open_questions: []
+next_action: 导入真实课件并核实计划后，才开始正式讲解 U01/S01。
+last_checkpoint_at: null

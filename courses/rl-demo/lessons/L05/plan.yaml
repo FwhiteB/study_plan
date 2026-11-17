@@ -1,0 +1,64 @@
+schema_version: '1.0'
+course_id: rl-demo
+lesson_id: L05
+revision: 1
+source_fingerprint: null
+status: draft
+units:
+  - id: U01
+    title: TD 方法的动机（演示）
+    objective: 区分必须等待完整回合的更新与逐步更新的动机。
+    priority: core
+    concept_ids: [td-error]
+    source_status: unverified
+    source_refs: []
+    steps:
+      - id: S01
+        goal: 用简单问题说明为什么希望提前更新价值估计。
+        approach: motivation
+      - id: S02
+        goal: 对比回合结束后更新和每步更新的差别。
+        approach: comparison
+    anticipated_difficulties:
+      - 可能混淆更新频率和算法是否有偏；仅为预测，不是对学生的观察。
+    examples:
+      - name: 简单状态转移例子（AI 拟议，非老师课件例子）
+        placement: during
+        purpose: 对比等待完整回合与每步更新的行为。
+        source_refs: []
+    checkpoints:
+      - id: check-01
+        kind: bridge
+        prompt: 如果一个回合特别长，能否在结束之前更新估计？为什么？
+        expected_evidence: 能说明提前更新的潜在收益，但不强求已掌握具体 TD 公式。
+    bridges:
+      - target: U02
+        question: 如何利用下一状态的估计构造新的学习目标？
+  - id: U02
+    title: TD Error 与 Bootstrapping（演示）
+    objective: 理解 TD Target 与旧估计之差，并解释 Bootstrapping 的思想。
+    priority: core
+    concept_ids: [td-error, bootstrapping]
+    source_status: unverified
+    source_refs: []
+    steps:
+      - id: S01
+        goal: 使用数值例子理解 TD Target 与当前估计之间的差异。
+        approach: worked_example
+      - id: S02
+        goal: 解释 TD Error 公式中的每一项及其更新方向。
+        approach: formula
+      - id: S03
+        goal: 解释使用估计值更新估计值的条件及局限。
+        approach: self_explanation
+    anticipated_difficulties:
+      - 可能把估计值当成真实回报。
+    examples: []
+    checkpoints:
+      - id: check-02
+        kind: check
+        prompt: 如果 TD Target 大于当前价值估计，更新应该朝哪个方向？
+        expected_evidence: 能指出更新方向并解释理由。
+    bridges:
+      - target: later:td-control
+        question: 如果估计对象是动作价值，TD 更新应怎样变化？

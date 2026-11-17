@@ -1,0 +1,12 @@
+# Private / copyrighted course source material: local only by default.
+courses/*/materials/
+courses/*/source-files/
+materials/
+private/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store

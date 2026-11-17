@@ -1,0 +1,15 @@
+schema_version: '1.0'
+preferences:
+  language: zh-CN
+  pacing: adaptive_short_units
+  style:
+    - 先讲知识主线和重要概念，再逐步讲细节
+    - 关注知识间的伏笔和前后呼应
+    - 重视公式与原理的本质
+    - 对例子的设计目的进行分析
+    - 允许临时提问与深入讨论，之后恢复主线
+    - 核心单元结束时可设置一个简短问题
+  question_policy: adaptive
+  lab_policy: scaffold_first
+self_reported_background: []
+notes: 本文件仅记录本次系统设计中用户明确表达的学习偏好；不推断个人能力等级。
