@@ -1,3 +1,14 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
-items: []
+items:
+- id: L02-expected-reward-factor
+  raised_by_lesson: L02
+  type: source_review_correction
+  severity: low
+  description: 更正并撤回原公式漏项判断：Tutor最初看四页缩略合图时误读p9期望奖励式为缺r；重新查看单页1000像素原图后确认r(s,a)=Σ_r
+    r Σ_s′ p(s′,r|s,a)中的r因子存在。原课件此式无该错误，先前反馈不成立。
+  evidence_refs:
+  - l02-slides/pdf_page/9
+  - l02-slides/pdf_page/81
+  suggested_action: 撤回原修改建议，无需修改课件或课程地图公式；该条保留为误读更正记录。状态保持pending，留待Planner确认关闭，不由Tutor改为accepted/rejected。
+  status: pending

@@ -1,3 +1,32 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
-items: []
+items:
+- id: L02-random-variable-distribution
+  concept_id: state-action-value
+  reason: 学生曾把R/G称为概率分布或均值；U14已能区分q的期望与单次G，但随机变量、实现值、分布三者的记法尚未独立验证。在L04样本回报出现时自然回访，不重复已通过的单次/均值判断。
+  prompt_type: self_explanation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L02/U08/discussion/random-reward-and-value/user-followup
+  - L02/U14/U14-return-value-check/student-answer
+- id: L02-joint-to-marginal-bellman
+  concept_id: bellman-expectation
+  reason: 会解释动作概率/环境概率并做数值应用；内层奖励r曾被口述遗漏，联合模型到r(s,a)及边缘p的改写已讲但未独立推导。L03自然检索一步式，说明期望分项无需奖励与后继状态独立。
+  prompt_type: derivation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L02/U09/U09-check/student-answer
+  - L02/U14/S03; l02-slides/pdf_page/9,81
+  - L02/U14/U14-reward-policy-check/student-answer
+- id: L02-optimal-policy-value-bridge
+  concept_id: optimal-value-policy
+  reason: 学生要求保留vπ加权平均与v*=max_a q*的关系讨论；已正确解释环境结果求期望、后继动作随状态选择及并列最优，但完整策略比较/最优延续的独立论证仍可在L03策略改进时回访，不能把局部动作最优等同无条件全局最优。
+  prompt_type: self_explanation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L02/U12/discussion/policy-average-versus-action-max/user-question
+  - L02/U11/U11-policy-order-check/student-answer
+  - L02/U12/U12-next-action-check/student-answer

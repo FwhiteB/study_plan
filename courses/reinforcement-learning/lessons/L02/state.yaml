@@ -1,0 +1,19 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L02
+revision: 50
+plan_revision: 31
+mode: completed
+current:
+  unit_id: U14
+  step_id: S03
+  objective: L02主线U00–U14讲授完成；保留逐概念掌握证据、暂存讨论与自然复习项目，Lab未开始。
+return_stack: []
+pending_checkpoint: null
+open_questions:
+- 学生要求暂存：奖励来自环境与人为设计的区别、怎样选择更符合目标的奖励；已有初步解释，可在U04或学生主动追问时回访，不视为学生已掌握。
+- 学生要求暂存：R/G随机变量、分布与期望的区别及vπ的条件期望；U14/S02已正确解释q为期望且单次G不必等于它，变量与分布的记法尚未全面验证。
+- 学生要求暂存：vπ=Σπqπ与v*=max_a q*的关系、为何动作max仍包含完整策略及并列最优随机化；已有解释，未因返回主线判定已掌握。
+next_action: L02主线已完成，不从最后一道题重复授课。按用户后续请求复习保留话题、开始L03或辅导hw2；用户明确开始L03时使用该课自身资料/plan/state，承接模型已知如何迭代估值与改进策略，相关节点检索review-queue，不将L02讲授完成当全面掌握。hw2是5×5
+  A/B网格随机策略价值，L03介绍DP实现，尚未启动。原三条暂存讨论保留，global-feedback旧来源误读更正仍pending等待Planner人工处理；不自动调度Planner、不上传。
+last_checkpoint_at: '2026-11-19T05:47:35+00:00'

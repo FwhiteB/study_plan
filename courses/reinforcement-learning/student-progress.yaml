@@ -1,4 +1,436 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
-concepts: []
-lessons: []
+concepts:
+- id: agent-environment-interface
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U01; l02-slides/pdf_page/5,6,13,14
+    summary: 本轮呈现一次交互的四个量与机器人示例；exposed仅记录呈现，尚无学生作答；若发送中断，恢复时核对是否收到。
+  - type: observation
+    ref: L02/user-first-course-reset
+    summary: 学生反馈首轮讲解未看懂，并要求按课程第一节从头讲；尚不能定位具体误解，也不据此推断概率基础。
+  - type: source
+    ref: L02/U01/S01; l02-slides/pdf_page/5
+    summary: 本轮沿用AI迷宫例子，仅呈现智能体做选择、环境按规则回应；待学生识别，尚未证明四个交互量已理解。
+  - type: observation
+    ref: L02/U01/U01-roles-check/student-answer
+    summary: 学生正确指出机器人决定向左走是智能体作出的选择；支持识别例子中做选择的一方，尚未检验状态、动作、奖励的整体理解，保持exposed。
+  - type: source
+    ref: L02/U01/S02; l02-slides/pdf_page/6
+    summary: 本轮用AI固定迷宫例子呈现状态为当前所在格子、动作为所选移动方向；等待同一位置改变选择的理解检查。
+  - type: observation
+    ref: L02/U01/U01-state-action-check/student-answer
+    summary: 学生正确指出当前位置未变时改变的是动作，并主动补充动作可能影响后来的状态。支持当前状态与动作、后续结果的区分；奖励仍待检查，整体交互概念保持exposed。
+  - type: source
+    ref: L02/U01/S03; l02-slides/pdf_page/6,18
+    summary: 本轮沿用AI迷宫例子呈现奖励为每次行动的数值反馈、可为负，并将移动后所在格子称为下一状态；本步-1与三步合计-3作区别，尚未正式讲回报。
+  - type: observation
+    ref: L02/U01/U01-reward-check/student-answer
+    summary: 学生正确给出向右成功移动一格的本步奖励-1，并明确以向右列数递增为条件，得到第三行第三列。结合此前对智能体选择、状态与动作及动作可能影响后续状态的正确说明，支持迷宫情境下基本交互概念的解释；机器人新场景尚未验证。
+  - type: source
+    ref: L02/U01/S04; l02-slides/pdf_page/5,6,13,14
+    summary: 本轮把迷宫状态、动作、奖励、下一状态整合为一次交互；引入AI自拟机器人单次经历检查换场景识别，未记录为已经通过。
+  - type: observation
+    ref: L02/U01/U01-check/student-answer
+    summary: 学生正确对应低电量、搜索瓶子、+1、低电量四个量；明确自报见过该例子，因此只记录在熟悉案例中的正确应用，不声称完成陌生情境迁移。
+  difficulties:
+  - 首轮整体未懂的历史保留；经迷宫支架与熟悉机器人案例已能正确应用交互四要素。
+- id: markov-property
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U02/S01; l02-slides/pdf_page/7,8
+    summary: 本轮以AI固定迷宫例子解释给定当前状态和动作后无需完整路径历史的建模要求；钥匙门变体待学生回答，不预判掌握。
+  - type: observation
+    ref: L02/U02/U02-maze-state-check/student-answer
+    summary: 学生指出状态需包含是否带钥匙，并主动解释无需追溯钥匙如何得到或失去；支持对历史相关信息可由当前状态概括的解释。仅有钥匙变量并非自动构成完整马尔科夫状态，本轮明确联合状态还需位置；随机性与马尔科夫性区别尚待验证。
+  - type: source
+    ref: L02/U02/S02,S03; l02-slides/pdf_page/7,8
+    summary: 本轮将状态明确为位置加是否持钥匙，并用AI随机开门规则说明结果可随机而仍具马尔科夫性；未提前记录新问题通过。
+  - type: observation
+    ref: L02/U02/U02-stochastic-check/student-answer
+    summary: 学生正确指出随机结果不能否定马尔科夫性，并用完整过去经历不是必要的概括其本质；结合此前钥匙补充状态的解释，记录该层面的explained。回答未单独写出给定当前状态与动作，本轮补齐该条件，不推断已掌握形式化定义。
+  difficulties: []
+- id: mdp-transition-model
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U03/S01; l02-slides/pdf_page/7
+    summary: 已复核p7原图；本轮以AI钥匙门结果表引入p(s′,r|s,a)，解释竖线右侧为给定条件、左侧为下一状态与奖励的联合结果。条件概率理解待学生回答。
+  - type: observation
+    ref: L02/U03/U03-conditional-check/student-answer
+    summary: 学生正确指出90%是已经选择尝试过门后成功通过的概率，支持条件环境结果概率与动作选择概率的区分；归一化和边缘概率尚未单独检验。
+  - type: source
+    ref: L02/U03/S03; l02-slides/pdf_page/9
+    summary: 本轮以AI三种钥匙门联合结果解释对奖励求和得到边缘状态转移概率，并给出p(s′|s,a)=Σ_r p(s′,r|s,a)；加法与乘法区别待学生回答。
+  - type: observation
+    ref: L02/U03/U03-marginal-check/student-answer
+    summary: 学生选择加法，说明同一给定条件下的不同情况应相加，边缘化方向正确；但将不用乘法的理由说成不是顺序关系，未明确互斥。本轮简短纠正：此处相加因两结果互斥且任一种均到目标状态，加乘法不由时间先后决定；未把该表述判断为完全掌握概率法则。
+  - type: observation
+    ref: L02/U03/U03-check/student-answer
+    summary: 学生说明固定s,a后到任一下一状态的总概率为1，正确识别完整结果概率归一化；本轮明确求和也覆盖全部奖励取值。
+  difficulties:
+  - 边缘概率加法选择正确；加乘法的判断曾诉诸先后顺序，本轮已说明关键是互斥事件的或关系，纠正效果待后续自然检验。
+- id: expected-reward
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U03/S02; l02-slides/pdf_page/9
+    summary: 单页原图核实期望奖励公式确实含r因子，撤回先前误读。本轮以AI钥匙门新计分规则解释概率加权平均1.7与单次实际奖励的区别；学生理解待检查。
+  - type: observation
+    ref: L02/U03/U03-expectation-check/student-answer
+    summary: 学生明确区分期望1.7与单次分数，并独立解释大量同样尝试后总得分除以次数的平均会趋近期望。本轮补充相同概率规则下独立重复的条件及趋近并非每步单调；未推断已能推导一般期望式。
+  - type: source
+    ref: L02/U03/S04; l02-slides/pdf_page/9
+    summary: 本轮将已学加权平均写成r(s,a)=Σ_(s′,r) r p(s′,r|s,a)，区分左侧期望函数与求和项中的奖励取值；AI钥匙门三种结果给出0.6×2+0.3×1+0.1×(-1)=1.4，与单纯概率和1对照，待学生解释。
+  - type: observation
+    ref: L02/U03/U03-check/student-answer
+    summary: 学生把奖励加权和识别为期望奖励，正确区分概率总和与平均奖励；表述为到下一状态的期望奖励，本轮明确它是给定当前s,a的本步奖励期望、未限定特定下一状态，不将其当作已经掌握条件奖励期望。
+  - type: source
+    ref: L02/U03/S05; l02-slides/pdf_page/9
+    summary: 本轮呈现已知下一状态的条件奖励期望：AI钥匙门到另一侧时，以0.6/0.9和0.3/0.9对+2、+1加权，结果5/3。留原处时的条件平均待学生回答。
+  - type: observation
+    ref: L02/U03/U03-conditional-reward-check/student-answer
+    summary: 学生回答已知留原处的条件期望奖励为-1，数值正确；只有单值回答，不据此推断已独立掌握多结果条件归一推导，保持explained。
+  - type: source
+    ref: L02/U03/S06; l02-slides/pdf_page/13,14,15
+    summary: 本轮重新渲染查看p15，呈现低电量搜索两分支及条件平均奖励，以β r_search+(1-β)(-3)连接一步期望奖励。β=.8、r_search=1为AI自拟参数，计算题待回答。
+  - type: observation
+    ref: L02/U03/U03-robot-model-check/student-answer
+    summary: 学生正确列出0.8×1+0.2×(-3)=0.2，支持把分支条件平均奖励按转移概率加权求一步期望的数值应用。随后询问是否为状态转移奖励与动作期望奖励两类；该提问不作为已明白两种条件化关系的证据。
+  - type: source
+    ref: L02/U03/reward-notation-discussion; l02-slides/pdf_page/9,15
+    summary: 本轮重新查看p9原图，澄清r(s,a,s′)与r(s,a)是同一步奖励按不同条件求期望，不是两笔叠加奖励；r(s,a)=Σ_s′ p(s′|s,a)r(s,a,s′)，在转移概率正的分支求和。机器人r_search对应low/search/low条件平均，-3对应low/search/high；数值0.2是两分支加权后的平均，不额外发放。
+  difficulties:
+  - 已会分支加权数值计算；本轮询问两种奖励记法的关系，已解释同一奖励的不同条件平均，理解效果待后续反馈。
+- id: reward-design
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: observation
+    ref: L02/discussion/reward-origin/user-question
+    summary: 学生主动追问奖励是人为定义还是现实环境直接提供，及是否需要选择更好的奖励；问题本身不作为理解正确或错误的证据。
+  - type: source
+    ref: l02-slides/pdf_page/17,18,22; L02/discussion/reward-origin
+    summary: 本轮区分设计计分规则与运行时自动产生奖励；游戏得分及传感器测位移为AI新增说明，课件p18提供以移动距离给奖励、p22提醒奖励对准真正目标。尚无学生解释证据。
+  - type: source
+    ref: L02/U04/S01; l02-slides/pdf_page/17,18,22
+    summary: 本轮从保存返回点恢复主线，说明奖励应对准真正目标；明确棋类任务目标为赢棋、吃子为过程中可能有用的手段，比较胜负奖励与只奖励吃子，检查学生能否说明代理目标偏离。尚无学生作答证据。
+  - type: observation
+    ref: L02/U04/U04-check/student-answer
+    summary: 学生明确区分这套设计实现吃子要求与初始目标赢棋，并判断对赢棋目标而言不合理；支持奖励表达目标而非行为代理的解释，未声称已会任意任务奖励设计。
+  - type: source
+    ref: L02/U04/S02; l02-slides/pdf_page/20,21
+    summary: 本轮重新渲染核对p20–21：4×3网格、墙、+1/-1终点，动作80%按意图、左右垂直偏移各10%、撞墙不动。解释课件所示非终止状态奖励改变急于结束、避险与逗留行为；只作该任务下定性结果，不泛化阈值或正奖励必不终止。理解检查待回答。
+  - type: observation
+    ref: L02/U04/U04-grid-check/student-answer
+    summary: 学生指出在每步惩罚很重时，较近-1出口对应的期望可能高于更远+1出口，因此选-1；正确联系沿途代价与终点选择。本轮明确这里比较沿途奖励加终点奖励的累计期望，而非终点数值-1本身大于+1；维持explained。
+  difficulties: []
+- id: return-and-discount
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U05/S01; l02-slides/pdf_page/24,25
+    summary: 本轮实际查看p24原图，呈现有限终止任务的未折扣回报G_t=R_(t+1)+…+R_T，以及一次从开始到结束的回合；AI奖励序列例检查回报从指定时刻向后计算。尚未讲折扣或持续任务，不把G当其期望。
+  - type: observation
+    ref: L02/U05/U05-return-start-check/student-answer
+    summary: 学生正确排除已收到的第一笔-1，只累加尚未收到的-1,-1,+1并得-1，支持回报从当前时刻向后的起点理解；折扣概念尚未验证。
+  - type: source
+    ref: L02/U05/S02; l02-slides/pdf_page/26,27
+    summary: 本轮查看p27原图，引入G_t=R_(t+1)+γR_(t+2)+γ²R_(t+3)+…，明确实际奖励不改、第一笔权重1，此后每远一步再乘γ。三笔有限奖励练习待回答，几何级数尚未讲。
+  - type: observation
+    ref: L02/U05/U05-discount-check/student-answer
+    summary: 学生回答三笔奖励2、4、8在γ=.5下的折扣回报为6，数值正确；未提供计算步骤，不推断已会无限级数求和，继续保留explained。
+  - type: source
+    ref: L02/U05/S03; l02-slides/pdf_page/28,31
+    summary: 本轮查看p31原图，用前n项和乘γ再相减得S_n=(1-γ^n)/(1-γ)，0≤γ<1时极限为1/(1-γ)。补齐一般奖励序列需统一有界的充分条件，γ=1不保证持续回报有限；γ=.9应用题待回答。
+  - type: observation
+    ref: L02/U05/U05-check/student-answer
+    summary: 学生正确回答每步+1、γ=.9的无限折扣回报为10。结合此前有限奖励计算6与回报起点题，支持这些例子的回报计算应用；未提供级数推导或说明充分条件，不把数值回答扩大为已独立证明收敛。
+  difficulties:
+  - 此前回报数值计算正确；U08追问显示对G_t作为未来随机变量与期望的符号区别仍需澄清，不据此撤销已有计算证据。
+- id: episodic-continuing
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U05/S01; l02-slides/pdf_page/24,25
+    summary: 本轮实际查看p24原图，呈现有限终止任务的未折扣回报G_t=R_(t+1)+…+R_T，以及一次从开始到结束的回合；AI奖励序列例检查回报从指定时刻向后计算。尚未讲折扣或持续任务，不把G当其期望。
+  - type: source
+    ref: L02/U05/S02; l02-slides/pdf_page/26
+    summary: 本轮以长期运行的收瓶机器人说明持续任务没有自然结束点，与前述到出口结束的回合对比；尚无学生区分两类任务的独立解释。
+  - type: source
+    ref: L02/U05/S04; l02-slides/pdf_page/32
+    summary: 本轮重新渲染核对p32图文，先说明推小车使杆不倒、倾斜过大或小车越界判失败；比较失败时截断本回合与重置后继续同一长期回报的两种建模，并明确各自奖励。两定义不自动有相同最优策略，持续回报不简化为单次失败项。任务边界理解待学生回答。
+  - type: observation
+    ref: L02/U05/U05-task-boundary-check/student-answer
+    summary: 学生回答有明显输入法笔误，结合题意可明确识别为回合任务，并以没有持续计算回报为理由；支持识别在失败处结束本次回报的任务边界，不因程序重开而误判持续任务。
+  difficulties: []
+- id: return-recursion
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U06/S01; l02-slides/pdf_page/30
+    summary: 本轮重新查看p30原图，从折扣回报展开式提取γ得到G_t=R_(t+1)+γG_(t+1)，解释终止后无未来奖励所以G_T=0，但进入终点奖励R_T仍计入前一步。两步逆推自拟题待回答；未讲吸收态。
+  - type: observation
+    ref: L02/U06/U06-check/student-answer
+    summary: 学生按要求正确给出G2、G1、G0为0、4、4，支持该两步轨迹的回报递推应用；未提供推导步骤，不推断已独立证明递推公式。
+  difficulties: []
+- id: absorbing-state
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U06/S02; l02-slides/pdf_page/34,35,36
+    summary: 本轮抽取p33–36并查看p35与p36原图，说明回合终止后进入只自循环、后续奖励为0的记账状态；原R_T保留，与训练重置不同。自拟终点+10例检查是否误抹最后奖励，待学生回答。
+  - type: observation
+    ref: L02/U06/U06-absorbing-check/student-answer
+    summary: 学生明确解释进入终点的+10保留，只在终点后追加0，正确区分R_T与终止之后奖励，支持吸收态零奖励延伸的理解。
+  difficulties: []
+- id: policy
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U07/S01,S02; l02-slides/pdf_page/13,40,42
+    summary: 本轮读取p39–40并渲染查看p42，先重述办公室收瓶机器人低电量可选搜索/等待/充电，用AI动作概率.7/.1/.2定义π(a|s)，说明确定性选择是概率为1的特例；比较π选择动作与p给定动作后的环境结果，理解题待回答。不把p42分开的奖励箭头当一般条件独立性。
+  - type: observation
+    ref: L02/U07/U07-check/student-answer
+    summary: 学生正确指出只改动作选择规则改变的是策略；回答只有标签，支持该对比题的正确识别，未独立解释概率分布或完整策略，暂不升级整体概念掌握层级，后续价值讨论中自然检验。
+  - type: observation
+    ref: L02/U11/U11-check/student-answer
+    summary: 学生主动把π识别为概率分布，记法写作π(a,s)；本轮规范为π(a|s)，并区分合法动作分布与最优分布。未据此判断能独立解释完整策略，保持原掌握层级。
+  - type: observation
+    ref: L02/end-review; L02/U09/U09-check/student-answer; L02/U11/U11-check/student-answer
+    summary: 课末回看真实既有回答：U09学生已解释外层π为给定s时不同动作的选择概率，U11又主动识别π为概率分布。综合证据支持策略是按状态分配动作概率的解释，修正此前仅依据U07标签回答保留exposed的快照为explained；不据此认定能独立构造所有状态的最优策略。
+  difficulties: []
+- id: state-action-value
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U08/S01; l02-slides/pdf_page/40,41,43
+    summary: 本轮渲染查看p41并读取p40–43，先固定AI低电量充电、高电量搜索策略，只定义vπ(s)=Eπ[G_t|S_t=s]，区分一次G与其期望、全部未来回报与单步奖励。q定义尚未讲；充电即时奖励0是否意味着状态价值0待学生回答。
+  - type: observation
+    ref: L02/U08/discussion/return-versus-expectation/user-question
+    summary: 学生明确询问为何对G_t取期望，认为E括号内似应是概率分布，并把给定S_t=s后的G_t理解为平均预期、似乎已确定。表明需要澄清期望算子的对象、随机回报与其均值；不是原状态价值检查题的作答。
+  - type: source
+    ref: L02/U08/discussion/return-versus-expectation; l02-slides/pdf_page/27,41
+    summary: 本轮说明E作用于随机变量、其分布提供权重；固定当前状态不固定未来随机结果，固定策略也未必消除环境随机性。AI简化一步钥匙门：一次尝试即终止，90%得+2、10%得-1，故G_t可取2/-1，vπ(s)=1.7。若未来奖励路径全确定，G_t退化常数，期望仍成立。未将解释视为学生已理解。
+  - type: observation
+    ref: L02/U08/discussion/random-reward-and-value/user-followup
+    summary: 学生开始正确指出回报式内R不是奖励期望，但仍表述为R是概率分布，并询问给G外加E是否就是vπ(s)。支持部分概念调整，尚需区分随机变量与其分布、保留同一状态条件和策略；未升级掌握。
+  - type: source
+    ref: L02/U08/discussion/random-reward-and-value; l02-slides/pdf_page/27,41
+    summary: 本轮区分奖励随机变量R、实现值r、概率分布和期望；对回报等式两侧施加相同Eπ[·|S_t=s]，得到vπ(s)=Eπ[R_(t+1)+γR_(t+2)+…|S_t=s]。不另引入无限求和交换步骤；维持原主线返回点。
+  - type: observation
+    ref: L02/U08/U08-state-value-check/student-answer
+    summary: 学生正确指出充电一步奖励0不能推出状态价值0，因为还需考虑未来奖励；支持状态价值含未来回报的关键区别，不据此判定暂存的随机变量/期望问题或尚未讲的q均已掌握。
+  - type: source
+    ref: L02/U08/S02; l02-slides/pdf_page/41
+    summary: 本轮重新核对p41原图，定义qπ(s,a)=Eπ[G_t|S_t=s,A_t=a]，操作含义为先指定可行动作a、此后始终按π选择。沿用低电量充电、高电量搜索的自拟π，评价低电量先搜索后再跟π，说明q含未来折扣奖励，不是即时r；尚未讲v对q的策略平均。
+  - type: observation
+    ref: L02/U08/U08-check/student-answer
+    summary: 学生明确说明q不只包括本步奖励，下一步仍按π执行；结合此前状态价值需考虑未来奖励的正确说明，支持v与q的首步条件区别和未来回报含义，记录explained。未据此认定暂存随机变量与分布问题已解决。
+  - type: source
+    ref: L02/U08/S03; l02-slides/pdf_page/41,48
+    summary: 本轮由按首步动作分类的全期望推导vπ(s)=Σ_aπ(a|s)qπ(s,a)，对应p48练习3.12；自拟完整随机策略低电量.7/.1/.2、高电量搜索，并假设同一π下q为4/2/6，数值平均待学生计算。假设值非课件给定结果，不将策略改变前的q直接沿用。
+  - type: observation
+    ref: L02/U08/U08-policy-average-check/student-answer
+    summary: 学生正确列出2.8+.2+1.2=4.2，支持在同一π下用动作选择概率对q加权得到v的数值应用；结合前题已解释首步指定后仍跟π。暂存的随机变量/分布问题未据此自动解决。
+  - type: source
+    ref: L02/U14/S02; l02-slides/pdf_page/24,41; AI-one-step-retrieval
+    summary: 本轮按此前G/期望追问的实际证据设置AI一步终止检索：s执行a后80%+2、20%-3，终止后无奖励，给出qπ=1，询问单次G是否为1及1的含义。尚无学生作答，不修改该暂存讨论的掌握结论。
+  - type: observation
+    ref: L02/U14/U14-return-value-check/student-answer
+    summary: 学生明确说明q是E计算后的期望，因此实际回报不一定为1，支持价值均值与单次回报的区别。本例助手补充单次G只可为+2/-3，1不是可实现回报；未据此判定已独立说明随机变量与概率分布的形式区别，原暂存话题保留且标注部分验证，维持applied。
+  difficulties:
+  - 已正确说明v/q含未来回报、q首步指定后跟π，并会策略加权与数值应用；U14/S02已正确区分q期望与单次G。此前随机变量与其概率分布的记法区别仍待自然验证，不与均值/实现值的已获证据混同。
+- id: bellman-expectation
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U09/S01; l02-slides/pdf_page/30,41,44,45,49
+    summary: 本轮核对p44–45原图，先将回报递推代入q，解释固定状态与首动作、联合结果(s′,r)分支后的未来均值为vπ(s′)，得到qπ(s,a)=Σ_(s′,r)p(s′,r|s,a)[r+γvπ(s′)]。暂不展开v的完整双重期望式。充电一步数值检查待回答。
+  - type: observation
+    ref: L02/U09/U09-one-step-check/student-answer
+    summary: 学生正确列出1×(0+.9×5)，对应确定充电转移的一步价值4.5；支持该确定分支中概率、即时奖励与折扣后继价值的数值应用，完整双重期望尚未检查。
+  - type: source
+    ref: L02/U09/S02; l02-slides/pdf_page/44,45
+    summary: 本轮将q的一步式代入v的策略平均，得到vπ(s)=Σ_aπ(a|s)Σ_(s′,r)p(s′,r|s,a)[r+γvπ(s′)]，解释固定π下当前价值与后继价值的自洽要求；外层平均动作，内层平均联合环境结果。理解检查待回答。
+  - type: observation
+    ref: L02/U09/U09-check/student-answer
+    summary: 学生正确区分外层π的动作选择概率与给定s,a后的环境结果概率；内层口述仅提下一状态而遗漏奖励r，外层称求和表示整个策略。本轮补充外层是动作分支价值的加权平均、内层为(s′,r)联合结果平均；不据此声称两点纠正已被独立复述。
+  - type: source
+    ref: L02/U10/S01,S02; l02-slides/pdf_page/50,51
+    summary: 本轮重看p50–51原图，先介绍5×5持续网格规则、等概率四动作和γ=.9，明确A/B传送规则优先于普通边界规则；A各动作均得10并到A′，故vπ(A)=10+.9vπ(A′)。A价值可低于即时10的解释待学生回答。
+  - type: observation
+    ref: L02/U10/U10-check/student-answer
+    summary: 学生用负后继状态价值及A′边界惩罚解释A价值低于10，体现对即时奖励加折扣后继价值关系的实际理解；未据此推断已能独立求解全网格方程。
+  - type: source
+    ref: L02/U10/completion; l02-slides/pdf_page/51
+    summary: 本轮简短呼应B的对称关系vπ(B)=5+.9vπ(B′)，课件中B′价值为正，故B价值可高于5，完成即时与后续价值的正负对照。
+  - type: source
+    ref: L02/U14/S03; l02-slides/pdf_page/9,81
+    summary: 本轮重核p81原图，将Σ_(s′,r)p(s′,r|s,a)[r+γvπ(s′)]展开成奖励均值项与未来价值项；前者为r(s,a)，后者对r求和得p(s′|s,a)，呈现qπ(s,a)=r(s,a)+γΣ_s′p(s′|s,a)vπ(s′)。说明是求和分配与边缘化，不要求奖励与后继状态独立；r(s,a)为本步期望非单次奖励。为何r无π而qπ有π的跨概念检查待答。
+  - type: observation
+    ref: L02/U14/U14-reward-policy-check/student-answer
+    summary: 学生正确说明本步期望奖励由环境决定、与具体策略无关；本轮明确限定环境固定且当前s,a已给定。回答未单独展开qπ的后续依赖，本轮补齐，并结合U08已解释下一步继续跟π的证据确认该联系；不推断已独立完成联合模型到边缘模型的代数推导，维持explained。
+  difficulties: []
+- id: gridworld-model
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U10/S01,S02; l02-slides/pdf_page/50,51
+    summary: 本轮介绍真实5×5 A/B网格：普通合法移动0、出界原地-1，A到A′+10、B到B′+5，特殊格任意动作触发、任务非出口终止。π四方向各1/4，γ=.9。A′在下边界，A的一步自洽方程已呈现；不与前4×3双出口任务混用。
+  - type: observation
+    ref: L02/U10/U10-check/student-answer
+    summary: 学生正确解释A′未来期望可能为负，例如易撞边界，故A价值可低于即时10；支持将Bellman一步关系用于真实5×5网格解释。
+  difficulties: []
+- id: optimal-value-policy
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U11/S01; l02-slides/pdf_page/55,56
+    summary: 本轮读取p55并核图p56，在固定环境奖励折扣下定义策略整体比较需所有状态价值均不差，v*(s)=max_π vπ(s)比较完整后续策略的长期价值。AI两状态交叉价值表的比较题待回答，q*和高尔夫图尚未讲。
+  - type: observation
+    ref: L02/U11/U11-policy-order-check/student-answer
+    summary: 学生回答不能，正确否定只凭s1更高就整体排序；只给结论未说明s2反例，本轮反馈补充π1在s2更低，不据此推断已独立解释策略偏序。
+  - type: source
+    ref: L02/U11/S02; l02-slides/pdf_page/52,53,56,58
+    summary: 本轮读取p52、58–60并核图p53、58。先说明球位置为状态、每杆-1及两球杆规则，比较始终putter的v与首杆driver后最优延续的q*，定义q*=max_π
+      qπ。暂只讨论可终止区域的不折扣杆数解释；不把沙坑-∞混入有限折扣保证。首杆与后续选择理解题待回答。
+  - type: observation
+    ref: L02/U11/U11-qstar-check/student-answer
+    summary: 学生说明不必始终driver，并提出首杆靠近球洞后可能改用putter，支持只固定首步、后续按状态最优选择的理解。未据此判断任意局面putter必优或多最优策略已掌握。
+  - type: source
+    ref: L02/U11/S03; l02-slides/pdf_page/55,64
+    summary: 本轮在有限折扣MDP语境说明最优价值唯一但最优策略未必唯一；AI迷宫左右两条同奖同长度路径构造并列最大q*，其余状态均最优时，左、右及在并列最优动作间随机化均可保持最优。随机50/50是否降低价值待学生解释，未凭讲解升级掌握。
+  - type: observation
+    ref: L02/U11/U11-check/student-answer
+    summary: 学生判断并列最佳动作间随机化可以最优，并认识到π表示概率分布；但只用概率分布性质解释，尚未给出必须仅支持最大q*动作的条件。本轮补充同值最大动作的加权平均不降低价值，保持explained，不认定条件已独立掌握。
+  difficulties: []
+- id: bellman-optimality
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U12/S01; l02-slides/pdf_page/61,64
+    summary: 本轮已核p61–62原图，在有限折扣MDP语境先说明v*(s)=max_a q*(s,a)：若两个动作q*=M，只在二者间随机所得.5M+.5M=M；分配正概率给严格较差动作降低价值。此为首步选择、后续最优的比较，未把任意π的qπ替换为q*；完整含环境结果求和的最优方程尚未呈现，支持条件待验证。
+  - type: observation
+    ref: L02/U12/discussion/policy-average-versus-action-max/user-question
+    summary: 学生询问固定策略加权式与最优动作max的联系，以及为何看似选动作而非策略；提出并列最优动作确定选择与随机混合等效的猜想。支持部分联系，尚未解释q*包含最优延续或回答原较差动作题；不升级mastery。
+  - type: source
+    ref: L02/U12/discussion/policy-average-versus-action-max; l02-slides/pdf_page/48,56,61,64
+    summary: 本轮重核p61原式，先说明任意固定π的vπ=Σπqπ，再对最优π*有v*=Σπ*q*；q*已包含首步指定后最优延续，当前分布的加权平均不能超过最大q*且可达到，得到v*=max_a
+      q*。max返回最高价值而非唯一动作，完整策略仍需对每个状态规定动作分布；并列最大动作可混合。保留有限折扣MDP语境，不将任意π的qπ换为q*，完整含环境结果求和的最优式仍未展开。
+  - type: observation
+    ref: L02/U12/U12-optimal-support-check/student-answer
+    summary: 学生从公式关系讨论返回主线，正确回答给严格较差动作10%概率不能保持最优；仅提供结论，未独立给出加权平均下降的理由，不据此升级整个Bellman最优概念，保持exposed。
+  - type: source
+    ref: L02/U12/S01; l02-slides/pdf_page/56,61
+    summary: 本轮重新查看p61原图，呈现v*(s)=max_a q*(s,a)=max_a Σ_(s′,r)p(s′,r|s,a)[r+γv*(s′)]，解释固定动作后仍需对全部联合环境结果加权，后继状态继续最优故用v*；动作层max、环境层期望。80%好状态/20%差状态是AI自拟检查条件，待学生回答，尚未推导q*的后继动作max。
+  - type: observation
+    ref: L02/U12/U12-check/student-answer
+    summary: 学生正确否定只保留好状态，并明确解释计算的是期望，不能只考虑一种情况；支持环境结果仍按概率平均、不能按最好结果替代期望这一关键区别，结合此前动作最优检查记录为explained。尚未据此认定能独立推导q*递推或掌握唯一性条件。
+  - type: source
+    ref: L02/U12/S02; l02-slides/pdf_page/62
+    summary: 本轮实际查看p62原图，以v*(s′)=max_a′q*(s′,a′)代入q*一步期望式，得到q*(s,a)=Σ_(s′,r)p(s′,r|s,a)[r+γ
+      max_a′q*(s′,a′)]。当前a指定，后继a′可随实际s′变化，故max在环境求和内部。AI迷宫s1最优左、s2最优右检查待答，未提前判通过；唯一性条件另留S03。
+  - type: observation
+    ref: L02/U12/U12-next-action-check/student-answer
+    summary: 学生正确回答不必统一后继动作，并主动以max_a′q*(s′,a′)中s′不同解释选择依赖到达状态；在给定s1最优左、s2最优右的例子成立，不泛化为不同状态最优动作必然不同。支持对环境平均内部按状态最优选择的独立解释，保持explained，未据此认定掌握求解算法或唯一性证明。
+  - type: source
+    ref: L02/U12/S03; l02-slides/pdf_page/63,67
+    summary: 本轮实际渲染核对p63/67，说明方程右侧也包含未知价值，是需共同求解的自洽关系。AI自拟单状态单动作持续任务每步+1、回原态、γ=.5，得到v*=1+.5v*并解为2；唯一有限价值保证明确限于有限状态动作、统一有界奖励、0≤γ<1，修正p63仅说有限的简写，不声称未折扣任务一概发散。改γ=1是否仍有有限值的边界检查待学生回答。
+  - type: observation
+    ref: L02/U12/U12-discount-condition-check/student-answer
+    summary: 学生正确判断单状态每步+1、γ=1无限继续无有限价值，并主动引用vπ=Eπ[G|s]与v*对应最优策略的vπ联系；回答未明确指出G=1+1+…发散，本轮补齐该关键理由。支持通过定义联系价值的思路，不据此认定已证明一般唯一性或所有γ=1任务发散，保持explained。
+  difficulties: []
+- id: greedy-policy-extraction
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L02/U13/S01; l02-slides/pdf_page/64
+    summary: 本轮渲染核对p64，说明已知q*可直接选最大值对应动作，记作a*∈argmax_a q*(s,a)，argmax返回动作、max返回价值；比较的是含未来回报的动作价值。只知v*时，一般仍需奖励与转移模型计算Σp[r+γv*(s′)]后比较；不要求采样环境就能完美知道q*，也不把模型非必需泛化成q*获得时无需任何信息。模型信息缺失时能否由v*确定动作的检查待答。
+  - type: observation
+    ref: L02/U13/U13-check/student-answer
+    summary: 学生正确说明仅有各状态v*、缺少动作奖励及转移信息时不能确定最优动作，并用无法计算q*解释；支持模型在v*动作评价中的作用，记录explained。将不能判断最优口述为不能选任何动作，本轮轻微澄清仍可执行可行动作；将p和r都未知的表述规范为缺少联合模型p(s′,r|s,a)，r是奖励取值，不当作学生已独立掌握该记法。
+  - type: source
+    ref: L02/U13/S02; l02-slides/pdf_page/50,65
+    summary: 本轮实际查看p65原图（同时预核p66、76但未讲），复述5×5持续网格B任意动作均得+5传送B′，γ=.9，最优值图v*(B′)约16.0（四舍五入）；故四动作q*约5+.9×16.0=19.4，形成四箭头。强调动作模型优先于普通邻格位置，不能直接取邻格最高v*；B左邻格值更高是否适用的检查待答。
+  - type: observation
+    ref: L02/U13/U13-grid-model-check/student-answer
+    summary: 学生正确说明B下一状态是B′，与周围普通格子无关，支持按实际特殊转移而非邻格价值评价动作；保留explained，尚未据此认定独立数值动作比较已完成。
+  - type: source
+    ref: L02/U13/S03; l02-slides/pdf_page/66,67
+    summary: 本轮重核p66/67，先回顾机器人回收空瓶、低电量搜索可能耗尽需救援充电的背景。转移规则源自课件；β=.8、r_search=1、r_wait=0、γ=.5和v*(high)=1.6、v*(low)=.8为AI练习参数/值，内部以α=.5核实确为该模型一致最优解，未冒充教师数值。示范搜索q*=.8(1+.5×.8)+.2(-3+.5×1.6)=.68；充电0到high，价值计算与二动作选择留待学生，不提前判通过；等待项与low最大关系下一轮补充。
+  - type: observation
+    ref: L02/U13/U13-robot-action-check/student-answer
+    summary: 学生正确给出充电动作价值.8，并比较搜索.68选择充电；未提供步骤，不推断能独立推导所有机器人方程。结合此前对v*需模型的解释与B特殊转移应用，支持一步动作评价和比较的数值应用，记录applied。
+  - type: source
+    ref: L02/U13/S03-completion; l02-slides/pdf_page/66,67
+    summary: 本轮补齐AI参数r_wait=0下低电等待留low，q*(low,wait)=0+.5×.8=.4，三动作最大值为充电.8，与给定v*(low)=.8自洽；此为助手补充，不当作学生独立计算证据。
+  - type: source
+    ref: L02/U13/S04; l02-slides/pdf_page/76
+    summary: 本轮重渲染查看p76练习3.22，先说明仅顶点s可选左右，左两步奖励1/0、右0/2，均确定两步回s且持续。以首步选定后最优延续写q*(s,left)=1+γ²v*(s)、q*(s,right)=2γ+γ²v*(s)，共同未来项可抵消；示范γ=.9时右优，γ=.5选择与理由留学生。没有把固定始终左/右策略价值直接当任意γ下q*。
+  - type: observation
+    ref: L02/U13/U13-discount-cycle-check/student-answer
+    summary: 学生正确判断γ=.5时左右都可，并以max不区分相同值说明并列选择；未写代入数值，本轮补齐左右均为1+.25v*(s)，也可随机混合。支持并列最大动作的选择理解，不据此推断已独立求出循环价值或完成一般最优策略证明，保持applied。
+  - type: source
+    ref: L02/U13/S04-completion; l02-slides/pdf_page/76
+    summary: 本轮简短反馈γ=.5左右同值并可混合，γ=0左优、γ=.9右优仅作为前述练习归纳；比较首动作后共同最优延续，不将固定始终左/右策略值混作任意γ下q*。U13讲授完成。
+  difficulties: []
+- id: approximation-motivation
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L02/U14/S01; l02-slides/pdf_page/68,69,70,71,72,75
+    summary: 本轮读取p68–75文字并实际查看p68、72，说明最优方程提供目标与约束但不自动使求解可行，区分模型未知、状态动作规模导致计算/存储不足，以及状态信息不足可能破坏马尔科夫表示。沿用AI机器人细化位置/电量/物品组合与早前钥匙例说明，不照搬双陆棋具体耗时或泛称现实任务均不能打表。已知模型仍可能因规模而难求的检查待答；未开始具体近似算法或Lab。
+  - type: observation
+    ref: L02/U14/U14-check/student-answer
+    summary: 学生明确指出极多状态组合会导致计算和存储不足，在题设模型已知条件下正确识别独立的资源规模障碍；支持近似动机的解释，记录explained，不推断已掌握具体近似算法。
+  difficulties: []
+- id: reinforcement-learning-intuition
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L02/U00; l02-slides/pdf_page/17,18,72
+    summary: 本轮用AI新增迷宫路径示例呈现尝试、反馈与改进选择；尚无学生作答。
+  - type: observation
+    ref: L02/U00/U00-check/route-answer
+    summary: 学生选择3步的第一条路径，理由是只扣3分；正确比较该示例的累计扣分，尚未独立解释从尝试中改进选择的学习机制，因此暂不升级整体概念掌握层级。
+  difficulties: []
+lessons:
+- id: L02
+  status: taught
+  completed_unit_ids:
+  - U00
+  - U01
+  - U02
+  - U03
+  - U04
+  - U05
+  - U06
+  - U07
+  - U08
+  - U09
+  - U10
+  - U11
+  - U12
+  - U13
+  - U14
+  learning_context: 学生要求L02作为本课程第一节，从零解释RL；未确认其数学背景。
