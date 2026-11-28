@@ -30,3 +30,13 @@ items:
   - L02/U12/discussion/policy-average-versus-action-max/user-question
   - L02/U11/U11-policy-order-check/student-answer
   - L02/U12/U12-next-action-check/student-answer
+- id: L03-jack-stock-expectation
+  concept_id: jack-car-rental-dp
+  reason: 单地时序题租量答1而应2、库存3正确，两项不一致；均值代入问题只独立指出平均租量≤平均需求，E[min(D,c)]与min(E[D],c)区别由助手反例补充。后续概率目标讨论或hw3自然检索，不强制立即打断主线。
+  prompt_type: transfer
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L03/U09/U09-flow-check/student-answer
+  - L03/U09/U09-check/student-answer
+  - L03/U09/S01/AI-mean-substitution-counterexample

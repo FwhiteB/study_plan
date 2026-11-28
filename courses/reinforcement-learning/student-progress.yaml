@@ -295,6 +295,12 @@ concepts:
   - type: observation
     ref: L02/U10/U10-check/student-answer
     summary: 学生正确解释A′未来期望可能为负，例如易撞边界，故A价值可低于即时10；支持将Bellman一步关系用于真实5×5网格解释。
+  - type: source
+    ref: L03/U05/S01; l03-slides/pdf_page/17,21
+    summary: 开始L03的4×4终止网格案例，区别L02/hw2的5×5 A/B网格。只用内部格5演示，不依赖边界行为；当前核图页未单列越界规则，在实际边界计算前需另核。未以新案例讲授扩大原explained证据。
+  - type: source
+    ref: https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=106
+    summary: 补核教材Example4.1原文：越界动作留原状态，仍奖励-1；课件4×4终止网格的规则已补全，区别于5×5 A/B网格。该版本把两个阴影格视作同一终止状态的两处图示，计算均固定为0。
   difficulties: []
 - id: optimal-value-policy
   teaching_status: taught
@@ -414,6 +420,249 @@ concepts:
     ref: L02/U00/U00-check/route-answer
     summary: 学生选择3步的第一条路径，理由是只扣3分；正确比较该示例的累计扣分，尚未独立解释从尝试中改进选择的学习机制，因此暂不升级整体概念掌握层级。
   difficulties: []
+- id: dp-value-reuse
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U01/S02; l03-slides/pdf_page/3,4
+    summary: 首轮讲解数塔底部：2+max(4,5)=7，递推复用后继最优总和；提出7的两个子格5、2的局部题，尚无学生回答，不判定独立理解。
+  - type: observation
+    ref: L03/U01/U01-check/student-answer
+    summary: 学生回答12，与7+max(5,2)一致；支持本题局部结果计算。未给计算过程或独立解释子问题复用，保持exposed，不将单次数值回答扩大为已掌握DP。
+  difficulties: []
+- id: dp-prediction-control
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L03/U02/S02; l03-slides/pdf_page/11
+    summary: 讲解固定策略求vπ为预测、选择更好策略为控制；用AI改编的数塔左右各半与自由选路作对照。已知模型可含随机性，尚无本单元作答。
+  - type: observation
+    ref: L03/U02/U02-check/student-answer
+    summary: 学生回答“策略固定，是预测”，正确给出本题的分类及固定策略这一判断依据；支持基本区别的解释，不推断已能实现预测或控制算法。
+  difficulties: []
+- id: iterative-policy-evaluation
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L03/U03/S01-S02; l03-slides/pdf_page/12
+    summary: 讲解MDP可有循环，先初始化估值再迭代；区分真实vπ与迭代近似vk、计算轮次k与环境时间t。给出固定π的完整联合模型更新式，内层对(s′,r)、外层对动作按π求期望；提出v0全零时v1保留何种信息，尚无作答。
+  - type: observation
+    ref: L03/U03/U03-check/student-answer
+    summary: 学生回答似乎只包含r和状态转移概率p，识别了奖励与环境概率仍参与；口述遗漏动作权重π，且将联合p概称为状态转移概率。本轮补充v1=Σaπ(a|s)Σs′,r
+      p(s′,r|s,a)r=Eπ[R_(t+1)|S_t=s]；未独立说明完整期望及零后继项，不升级掌握层级，保留exposed。
+  - type: source
+    ref: L03/U04/S02; l03-slides/pdf_page/13,15,16
+    summary: 解释完整一轮扫描中的最大更新幅度Δ=max_s|Vnew(s)-Vold(s)|与阈值θ，小于阈值时近似停止；单格不变不能代替全状态检查，小变化不等于准确误差。说明有限MDP、奖励有界、0≤γ<1下固定策略估值收敛，γ=1需另有适当终止条件，例中有限步终止。尚未独立检索收敛或停止判断。
+  - type: source
+    ref: L03/U05/S01-S02; l03-slides/pdf_page/17,21
+    summary: 核图后介绍4×4网格两角终止、编号非奖励、每步-1含入终点、四动作等概率、γ=1、终止值和初值0。示范内部格5的同步首轮：四个后继1/9/4/6的旧值全0，按π=1/4加权后v1(5)=-1。提问其余非终止格首轮值；暂无学生作答，不更新掌握层级。
+  - type: observation
+    ref: L03/U05/U05-check/student-answer
+    summary: 学生明确在同步更新条件下判断第一轮估值都是-1，对所问非终止状态正确；助手补充终止格保持0。支持将内部格示范推广到其余非终止格的首轮结果，尚未独立展开策略加权或多轮更新，不据此提高整个迭代估值概念的掌握层级。
+  - type: source
+    ref: L03/U05/S02-second-sweep; l03-slides/pdf_page/17,21
+    summary: 继续用内部格5的四个后继1/9/4/6，上一轮各-1，固定策略各1/4、γ=1，同步第二轮v2(5)=1/4×[(-1-1)×4]=-2。解释零初值下同步前两轮逐步计入前一/两步奖励，5出发两步未能终止；估值变负是补入后续扣分，不是策略变差或已得最终价值。此计算无须假定越界行为。
+  - type: source
+    ref: L03/U05/S02-terminal-neighbor; l03-slides/pdf_page/21,22; https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=106
+    summary: 四方向等概率且同步更新，用v1终止0、其他-1计算格1：左到终止，上留1，右到2，下到5，v2(1)=1/4[(-1+0)+3(-1-1)]=-1.75，高于内部格5的-2，来自1/4概率第一步终止。解释长期价值为负的预期剩余步数；引用课件p22最终vπ(1)=-14提出平均步数题，尚无作答，不升级掌握。
+  - type: observation
+    ref: L03/U05/U05-duration-check/student-answer
+    summary: 学生回答平均14步，并主动说明四方向平均行走的策略决定所得v(s)属于该策略。结合首轮同步更新结果正确，支持固定策略估值及长期步数含义的解释，升至explained；不推断已独立实现多轮更新、完整推导π加权或证明收敛。早期遗漏π的完整代数检索仍保留。
+  difficulties:
+  - 零初值首轮估值题中口述遗漏策略权重π；已补充固定策略仍参与动作加权，纠正效果待自然验证。
+- id: dp-update-scheduling
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U04/S01; l03-slides/pdf_page/14; AI-chain-example
+    summary: 核对p14原图后讲同步整轮读旧值、原位读最新值；AI新增B→A→终止链，固定唯一动作，奖励分别0和2、γ=.9、初值0，先A后B使同步B=0而原位B=1.8。提出反向更新顺序题，尚无作答，不新增掌握观察。
+  - type: observation
+    ref: L03/U04/discussion/update-order-versus-trajectory/user-question
+    summary: 学生主动追问更新是否伴随行走、能否整回合后更新，并指出按实际轨迹更新可能遗漏某些状态。支持提出状态覆盖风险，尚未独立区分模型全期望备份与样本更新；不判定原位顺序题已答，不升级exposed。
+  - type: source
+    ref: L03/U04/discussion/update-order-versus-trajectory; l03-slides/pdf_page/13,14,15,54,55,63
+    summary: 澄清环境转移箭头与程序扫描顺序独立：经典DP直接读模型和价值表，不必实际行走，固定π对动作与结果求期望。按轨迹逐步用r+γV(s′)更新预告TD，回合后用实际G更新预告MC；执行时机本身不能决定算法。轨迹可用于异步调度，但要估准全状态价值不能永久遗漏所需状态，有限有界奖励折扣情形须持续覆盖。
+  - type: observation
+    ref: L03/U04/U04-order-check/student-answer
+    summary: 学生要求暂存讨论并返回主线，回答先B后A的原位更新中B为0，结果正确。助手补充计算B时A仍是旧值0，之后A变2不会自动重算B。学生未给理由，不据此判定已独立解释全部调度机制，掌握保留exposed。
+  - type: source
+    ref: L03/U12/S01; l03-slides/pdf_page/54,55
+    summary: 异步DP改变状态更新调度：原位读取最新估值，不要求整轮全扫描，可优先反复更新重点状态；每次备份仍用已知模型求完整期望，轨迹可选优先状态但不必决定扫描顺序。有限MDP、有界奖励、γ<1且对每状态持续更新（理论无限次）时有相应异步Bellman收敛保证，不可永久忽略状态。回访暂存U04覆盖问题，尚待学生独立判断。
+  - type: observation
+    ref: L03/U12/U12-coverage-check/student-answer
+    summary: 学生回答不能收敛到最优值，判断方向正确；反馈精确限定为不能保证全表收敛（非断言所有初始值必失败）。未提供理由，不据此认定已独立解释全部调度或模型与轨迹关系，保留exposed。
+  difficulties:
+  - 需区分环境实际轨迹与DP价值表更新的计算顺序；本轮已说明，尚无学生独立复述或应用证据。
+- id: policy-improvement
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U06/S01; l03-slides/pdf_page/21,22,23
+    summary: 核对p21/22左右图和p23公式：左侧持续估四方向等概率旧π，右侧另据估值选择贪心动作，不用于左侧下一轮估值。以p22最终值为依据推算格1的一步qπ：左-1、上-15、右-21、下-19，均值-14；最大qπ对应左。明确qπ指首步指定动作、以后仍跟旧π，策略提升完整证明尚未讲。
+  - type: observation
+    ref: L03/U06/S02/student-question
+    summary: 学生明确表示也疑惑：qπ假设后续跟旧π，为什么把后续都换为新π仍能不劣，并要求继续。此为核心主线提问，不当作已经解释或证明的证据，保持exposed。
+  - type: source
+    ref: L03/U06/S02; l03-slides/pdf_page/23,26
+    summary: 重核p26原图，基于准确vπ、每状态按qπ贪心构造π′，用最大值≥旧策略平均得到对所有x的qπ(x,π′(x))≥vπ(x)。从初始s展开：vπ(s)≤Eπ′[R1+γvπ(S1)]≤Eπ′[R1+γR2+γ²vπ(S2)]≤…；每次替换在下一随机状态都成立，再按概率求期望。先π′走n步后跟π的比较由此单调不劣；有限有界奖励、γ<1使γ^n尾项消失，γ=1说明新旧策略有限期望步数终止且终止值0等充分条件。得到vπ′≥vπ，S03稳定/最优判据尚未讲。
+  - type: source
+    ref: L03/U06/S03; l03-slides/pdf_page/27,28
+    summary: 核p27原式，说明准确旧vπ下在所有状态按qπ贪心产生π′，若vπ′与vπ处处相等，则可将新策略Bellman式中的后继vπ′替为vπ，贪心动作把结果写成Bellman最优方程。有限MDP有界奖励γ<1时唯一解v*，故新旧均最优；γ=1的终止任务需另核适当条件。并列最优动作可使动作标签改变而价值不变，稳定判据不要求标签相同。提出仅一个状态价值不变是否足够的小题，尚无作答，不升级掌握。
+  - type: observation
+    ref: L03/U06/U06-stability-check/student-answer
+    summary: 学生正确判断单一状态价值相等不能保证最优，理由提到远端改变尚未传到局部。助手区分：未充分迭代时可用传播不足解释；刚才精确估值假设下远期影响已计入，但其他状态的改进可能发生在此状态到不了的区域，因此单点相等仍不足。支持识别全局检查必要，未独立解释精确估值下的完整判据或提升证明，维持exposed。
+  difficulties:
+  - 学生主动追问一步比较的旧策略延续与整套新策略之间的逻辑；已讲逐状态不劣替换与尾项条件，尚未独立复述或应用。
+  - 本次将单点相等解释为远端改进尚未传播，需区分有限轮近似估值与已精确求值的稳定最优判据；已纠正，待后续自然检验。
+- id: policy-iteration
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U07/S01; l03-slides/pdf_page/29,30
+    summary: 核对p30伪代码，串联π0→估值vπ0→贪心提升π1→重新估值vπ1→…；区分固定π并多次扫描V的估值内循环，以及估值/提升交替改变策略的外循环。新策略的价值通常不同于旧价值，因此需重新评估。平局与有限确定性策略的终止细节留U07/S02，暂无学生作答。
+  - type: observation
+    ref: L03/U07/discussion/evaluation-sweeps-after-improvement/student-question
+    summary: 学生要求保存返回点，追问贪心提升后是否要很多步相同概率更新，还是只需一步。此为重新估值轮数和概率含义的澄清需求，未作掌握判断，维持exposed。
+  - type: source
+    ref: L03/U07/discussion/evaluation-sweeps-after-improvement; l03-slides/pdf_page/30,41,44
+    summary: 核p30伪代码：迭代式标准策略迭代固定新π重复扫描至Δ<θ，通常不只一轮；一轮指价值表扫描而非实际轨迹一步。固定的是新π概率，不是沿用四方向均匀旧π，贪心后通常选定动作概率1。可沿用旧价值表作初始估计，无需清零；格1新策略直接终止时可一次算准，整表不据此保证。一轮/少数轮后再提升属截断估值，值迭代在p41–44作为后续桥接，仅预告未展开。
+  - type: source
+    ref: L03/U07/S02; l03-slides/pdf_page/29,30,31
+    summary: 学生要求暂存讨论后恢复主线，讲准确估值与适用条件下提升后所有状态动作不变意味着稳定。AI新增某状态左右两动作均立即终止并奖励2的平局例子：若强行交替换动作，价值相同而policy-stable持续false。处理为旧动作仍最大则保留，或固定平局顺序。有限状态/动作下有限的是确定性策略集合；精确策略迭代与数值近似的保证分开。提出并列切换为何妨碍停止的U07-check，尚无学生作答，不升级exposed。
+  - type: observation
+    ref: L03/U07/U07-check/student-answer
+    summary: 学生解释一直切换动作不满足动作不变，正确识别按动作标签判断稳定时为何无法停止。未独立提出平局规则或解释完整内外循环，保持exposed；不把本题回答扩大为已掌握策略迭代实现。
+  difficulties:
+  - 需区分固定新策略概率与旧等概率策略，以及一次扫描与迭代到足够准确；已讲解，尚未独立检验。
+- id: action-value-dp
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L03/U08/S01; l03-slides/pdf_page/32,33,34
+    summary: 核p33/34后推导一般随机π的q迭代：当前(s,a)已给定，对环境(s′,r)求和，后继动作a′按π(a′|s′)加权qk。由vπ(s′)=Σπqπ解释替换；固定π多轮估Q，再按argmax
+      Q提升。p34为确定性策略特例，p33底部是v公式，未照抄为q式。提出后继q值4/10且各半时用7或10的检查，尚无作答，不升级掌握。
+  - type: observation
+    ref: L03/U08/U08-q-average-check/student-answer
+    summary: 学生恢复时回答7，并解释后继a′按等概率策略平均、选择时才用最大动作。正确区分本题固定π的加权评估和贪心提升，支持explained；助手将“选择时取max”明确限定为贪心提升，执行随机策略仍按其分布抽样，不据学生措辞推断额外误解。不扩大为已独立推导全部q迭代式或实现。
+  difficulties: []
+- id: epsilon-soft-dp
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L03/U08/S02; l03-slides/pdf_page/35,36
+    summary: 恢复位置、计划版本和课件指纹一致；本轮开始ε-soft约束，m个动作时π(a|s)≥ε/m，每动作保留最低机会。AI新增m=4、ε=.2的分配练习：每动作先分.05，共.2，剩余.8待学生说明给谁及最佳动作最终概率。尚未收到答案，不升级掌握；并未将所有ε-soft分布都视作同一贪心分配。
+  - type: observation
+    ref: L03/U08/U08-check/student-answer
+    summary: 学生回答剩余概率全部给最高的一个/几个，最终.85，正确识别剩余质量应仅分给最大q动作，并给出全给一个时的.05+.8=.85。助手补充并列细节：若两个最佳平分.8则各.45、另两个各.05；该数值是助手补充，不当作学生已独立应用。支持ε-soft受约束贪心分配的基本解释，记explained，未验证一般最优性证明。
+  difficulties: []
+- id: jack-car-rental-dp
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U09/S01; l03-slides/pdf_page/37,38; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt;
+      teaching_material/labs/hw3/hw3-jackcarrental/README.md
+    summary: 已核课件p37/38原图和hw3任务、README，仅做理论案例引入，不运行既有求解器或把报告当学生证据。介绍两地各最多20辆、夜间移车前库存状态、正a表示A→B、每晚最多5辆、移车2/辆、租出收入10/辆、γ=.9长期净收益；夜间移车→次日出租→归还→下一晚状态，还回车辆次日才可出租。AI新增(10,2)移3辆后(7,5)、费用6示例。泊松分布及随机转移尚未细讲；README的目的地超容量截断约定与禁止超容可行动作不同，后续涉及容量时需明示，不能私自混用。
+  - type: source
+    ref: L03/U09/S01-random-transition; l03-slides/pdf_page/37; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt;
+      teaching_material/labs/hw3/hw3-jackcarrental/README.md
+    summary: 介绍独立泊松计数模型：A需求/归还均值3/3，B为4/2，均值不等于每日固定数量。单地实际租出=min(随机需求,移车后库存)，下一晚库存=min(20,移车后库存-租出+随机归还)。对所有随机结果的当日净收入与后继价值按概率平均组织动作价值，不只代入均值。目的地移车超容约定尚未用于数值例，不擅自采用禁止超容动作界。提出B库存2、需求4、归还3的时序检查，未作答不升级掌握。
+  - type: observation
+    ref: L03/U09/U09-flow-check/student-answer
+    summary: 学生回答实际租1辆、最后库存3辆。库存结果正确，但租量应min(4,2)=2，若只租1则库存应4，两项不一致。本轮明确纠正为租2、2-2+3=3，不推断是笔误或已完整掌握时序，维持exposed。
+  - type: source
+    ref: L03/U09/S01-action-expectation; l03-slides/pdf_page/37; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+    summary: 将租车模型接到Bellman动作价值：固定后续π，qπ(s,a)=E[10(MA+MB)-2|a|+.9vπ(S′)|s,a]，M为实际租出而非请求数。每个独立需求/归还组合先计算受库存限制的出租、收入和下一晚状态，再用四项概率乘积加权求和。引出不能只代入需求均值的问题，尚无独立推导或作答。
+  - type: observation
+    ref: L03/U09/U09-check/student-answer
+    summary: 学生说明实际租量期望不等于平均需求、且不超过平均需求，正确指出库存限制下的上界。尚未独立比较E[min(D,c)]与min(E[D],c)这两种计算顺序，助手补充该关键区别；不以正确上界代替完整均值代入论证，维持exposed。
+  - type: source
+    ref: L03/U09/S01/AI-mean-substitution-counterexample
+    summary: AI新增非泊松简化例：库存c=1，需求D为0或2、概率各1/2；先截断实际租量0/1后平均得.5辆，平均租金5；先求平均需求1再取min得1辆、误算租金10。示例仅说明期望与min一般不能交换，不冒充原题泊松参数或实验。终点：库存截断会丢弃高需求超额部分，不能用来弥补无需求日。
+  - type: source
+    ref: L03/U09/S02; l03-slides/pdf_page/38,39; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+    summary: 重新核p38原图：横轴B库存、纵轴A库存，0–20形成21×21策略查表，区域数字为移车动作，不是价值或概率。π0全0为每晚不移车，π1…π4为外层估值/提升后的策略，不是经过天数或估值内循环次数。+5区为A→B移5辆，右下V4曲面才是价值。p39另有A→B首辆免费与超10车停车费扩展，hw3任务对应原版不自动加入。提出-3含义检查，未作答不升级掌握，保留先前min/均值问题的证据。
+  - type: observation
+    ref: L03/U09/U09-policy-map-check/student-answer
+    summary: 学生回答-3应从B到A移3辆，正确解释负动作的方向和数量。支持策略图动作约定的局部应用，不据此撤销先前实际出租量及均值代入的待验证点，整体保持exposed。
+  difficulties:
+  - 单地时序题中出租量答1而应为min(4,2)=2，下晚库存3答对，两项不一致；已纠正并说明若租1则库存4，待后续自然验证。
+  - 已正确指出平均租量不超过平均需求；均值代入时比较E[min(D,c)]与min(E[D],c)的完整区别由助手补例，尚未独立验证。
+- id: value-iteration
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: L03/U10/S01-S02; l03-slides/pdf_page/41,42,43,44
+    summary: 核p43/44原图，接回U07暂存问题：值迭代不要求先把一个固定π充分估值，每次以当前Vk计算各动作的一步期望r+γVk(s′)，取最大值更新，再反复用新估值重算。给出同步形式Vk+1(s)=maxa
+      Σp[r+γVk(s′)]；一次指一次更新/扫描后可重新比较动作，整个求解仍多轮，当前动作只对当前估值贪心。目标v*，区别固定π求vπ；提出为何先环境期望后动作max的问题，尚未作答，不升级掌握。
+  - type: observation
+    ref: L03/U10/U10-check/student-answer
+    summary: 学生解释每个动作的随机结果属于该动作，正确指出要按动作组织结果；未明确智能体可选动作、不能挑随机结果这一关键理由。本轮补充该控制边界，保留exposed，不把分组表述当完整理解证据。
+  - type: source
+    ref: L03/U10/S02/AI-one-step-terminal-example; l03-slides/pdf_page/43
+    summary: AI新增一步结束例，终止价值0：A奖励10/0、概率.1/.9，B确定奖励2。说明A最好可能10并非选A可保证，须先按各自动作概率求期望；max给更新数值、argmax给动作标签。提出本例更新值及动作检查，尚无作答，不把预期答案当观察。
+  - type: observation
+    ref: L03/U10/U10-backup-check/student-answer
+    summary: 学生正确给出更新状态价值2、动作B；本例A期望1、B期望2，支持一步终止两动作例的最优备份及max数值/argmax动作区分的应用，记applied。未展示计算过程，不推断已能独立推导收敛、进行非终止多轮更新或实现算法；层级限于已观察应用。
+  - type: inference
+    ref: L03/U10/S03/discount-contraction-derivation
+    summary: 本轮给出同步更新的推导解释：有限MDP、有界奖励、0≤γ<1，若Vk到v*的最大误差为ek，各动作期望误差≤γek，取max不扩大该误差，故e(k+1)≤γek并趋0。此为基于Bellman最优更新的数学说明，不虚称课件逐字证明。未对γ=1无条件推广。
+  - type: source
+    ref: L03/U10/S03; l03-slides/pdf_page/43,44,51,52
+    summary: 结合p43停止与输出伪代码说明全轮最大更新变化Δ=max|Vnew-Vold|，低于θ则近似停止；变化量不是未知真实误差本身。最终按r+γV(s′)的一步期望取argmax提取贪心策略。对比固定π估vπ的内外循环与直接最优Bellman更新到v*；整个值迭代仍反复多轮。q值迭代迁移为可选，尚未展开，不冒称已覆盖。
+  difficulties:
+  - 已在一步终止数值例正确给出期望比较后的值2和动作B；控制边界的完整口述、非终止多轮应用和收敛推导尚未独立验证。
+- id: gambler-value-iteration
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L03/U11/S01; l03-slides/pdf_page/45,46,47,48
+    summary: 核p45/46原图并读p47/48：资本1–99、下注上限min(s,100-s)、硬币赢概率ph=.4、赢/输后资本±a，到100或0结束。RL奖励只在成功入100时1，其余0，γ=1；正下注回合的G为成功指示量，vπ即最终成功概率，区别一次赢的ph。课件列0下注可能自循环，教学先限定正下注以排除永远不下注，不无条件套折扣证明；终止价值0与成功奖励不重复。提出资本50押50的期望回报题，未作答不升级掌握。
+  - type: observation
+    ref: L03/U11/U11-one-bet-check/student-answer
+    summary: 学生正确回答50押50的一步动作期望回报.4。支持本题终止奖励期望的数值计算，未独立说明一般成功概率含义、多步备份或图形解读，暂保留exposed。
+  - type: inference
+    ref: L03/U11/S01/25-stake-probability-backup; l03-slides/pdf_page/45
+    summary: 沿原题模型新增资本25押25例：赢到50、输到0，当步都未成功到100故奖励都0；给定Vk(50)=.4、Vk(0)=0、γ=1，动作估值为.4[0+Vk(50)]+.6[0+0]。本轮只给表达式并提问数值，不将该动作分数直接当已证明的全局最优值；状态更新仍需比较全部合法下注。
+  - type: observation
+    ref: L03/U11/U11-probability-backup-check/student-answer
+    summary: 学生回答.16，指定25押25且Vk(50)=.4的动作备份数值正确；未展开过程，不据此认定独立推导成功概率含义、全部动作比较或图形理解。
+  - type: source
+    ref: L03/U11/S02; l03-slides/pdf_page/46
+    summary: 已实际查看p46图：左图为资本与多次扫描的价值估计，纵轴表示最终成功概率；右图为资本与最终策略下注金额，50处下注50。讲解区分max得到数值与argmax给出动作，图示策略不假定唯一最优；50/51差异留下一步。
+  - type: source
+    ref: L03/U11/S02; l03-slides/pdf_page/45,47,48
+    summary: 恢复时重新读取plan/state和相关学生进度，核对无待答、无活动返回点且两暂存问题保留。接p47/48解释50押50与51押1：51最大合法下注49；押1赢到52、输到50，两分支本步奖励0，需比较完整后继成功机会。课件少掷硬币的说法作为直觉，不当一般最优目标或唯一策略证明。
+  - type: inference
+    ref: L03/U11/S02/51-action-comparison
+    summary: 沿原题规则写q*(51,1)=.4v*(52)+.6v*(50)，押49为q*(51,49)=.4+.6v*(2)，成功入100奖励1且终止值0。仅由输后留50不能证明押1优于全部其他动作；图示动作是完整比较后的一种选择，并列可能导致策略动作跳变而价值接近。未新增学生独立理解证据。
+  - type: observation
+    ref: L03/U11/U11-check/student-answer
+    summary: 学生独立说明γ=1所以不折扣，整回报仅在成功到100时为1，其他情形0，因此回报期望即成功概率。支持成功指示量与价值概率含义的解释，升explained；不推断已独立比较全部下注、证明策略唯一或实现求解。
+  difficulties: []
+- id: generalized-policy-iteration
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U12/S02; l03-slides/pdf_page/56,57
+    summary: 实际查看p57图，讲解GPI的两个方向：估值使V趋近当前策略vπ，提升使π对当前V贪心；改变一方通常破坏与另一方的一致性。标准充分估值策略迭代与一步最优备份值迭代有不同粒度，异步是状态更新调度可与这些安排结合。理想稳定点同时满足V=vπ与π对V贪心，在相应Bellman最优解条件下最优；不把任意截断调度一概宣称收敛。
+  difficulties: []
+- id: dp-efficiency
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
 lessons:
 - id: L02
   status: taught
@@ -434,3 +683,17 @@ lessons:
   - U13
   - U14
   learning_context: 学生要求L02作为本课程第一节，从零解释RL；未确认其数学背景。
+- id: L03
+  status: in_progress
+  completed_unit_ids:
+  - U01
+  - U02
+  - U03
+  - U04
+  - U05
+  - U06
+  - U07
+  - U08
+  - U09
+  - U10
+  - U11

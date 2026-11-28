@@ -1,0 +1,17 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L03
+revision: 32
+plan_revision: 13
+mode: checking
+current:
+  unit_id: U12
+  step_id: S02
+  objective: 覆盖判断方向正确；已讲GPI估值与贪心提升的两种一致性，等待只满足准确估值是否能停止的判断。
+return_stack: []
+pending_checkpoint: U12-gpi-consistency-check
+open_questions:
+- U04插问已在U12/S01回访模型备份与轨迹调度；学生正确判断永久遗漏状态不能保证全表最优，但尚未独立解释两者区别。在线一步/完整回合样本更新仍保留到L04/L05。
+- U07插问已在U10与U12/S02回访：标准迭代式策略迭代固定新π多轮估值，值迭代使用一次最优备份并整体反复，GPI允许不同粒度。新π不必是旧等概率策略。独立理解证据尚缺，继续保留。
+next_action: 检查U12-gpi-consistency-check：准确估值只满足V=vπ，若π尚非对V贪心仍需提升，不能判定最优。随后进入U12/S03，按p58–63讨论总计算量与状态维度，区分模型已知与自举两个维度；不据回答推断已掌握全部GPI收敛。
+last_checkpoint_at: '2026-11-25T09:02:44+00:00'

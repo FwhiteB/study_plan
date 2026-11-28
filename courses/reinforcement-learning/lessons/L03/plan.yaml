@@ -1,0 +1,732 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L03
+source_fingerprint:
+  l03-slides: sha256:c71c144c5b897bd6064b03b3ccf39ea7dca3dc40ac8f77638a7dda1e7b2e22d1
+revision: 13
+source_review:
+  text_pages:
+    from: 1
+    to: 69
+  visual_pages:
+  - 4
+  - 11
+  - 12
+  - 14
+  - 15
+  - 17
+  - 21
+  - 22
+  - 26
+  - 27
+  - 30
+  - 33
+  - 34
+  - 36
+  - 38
+  - 43
+  - 44
+  - 45
+  - 46
+  - 51
+  - 57
+  - 63
+  note: PDF物理页；文字全课读取，所列关键图式已核；p33/34及p36均于U08使用前核图。verified指定位核实，不代表全部科学论断审定。
+planning_basis:
+- type: source
+  ref: course-map.md#l03
+  summary: 按固定策略估值—提升—迭代—值迭代—异步/GPI组织，保留练习和案例。
+- type: inference
+  ref: L03/startup-minimal-handoff
+  summary: 前置Bellman、v/q、策略具解释/应用证据；保留L02相关复习，在U03与U06自然回访，不开场重讲全部历史。
+lab_links:
+- lab_id: hw2
+  unit_ids:
+  - U03
+  - U04
+  - U05
+  note: 固定随机策略预测，5×5 A/B网格；进入Lab需核对实际任务。
+- lab_id: hw3
+  unit_ids:
+  - U07
+  - U09
+  note: Jack租车控制；进入Lab读取实际作业要求，不假定现有代码或报告为学生掌握证据。
+units:
+- id: U01
+  title: 动态规划：复用后继状态的结果
+  objective: 用数塔理解将后续最优总和存成子问题结果，再由下向上复用。
+  priority: core
+  concept_ids:
+  - dp-value-reuse
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 3
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 4
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 5
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 建立子问题直觉
+    approach: 先交代数塔规则：从顶到底，每步左下或右下，最大化所经数字之和；只演示底部局部。
+  - id: S02
+    goal: 由局部递推连接价值
+    approach: 定义F为包含当前数字的剩余最大总和；演示2+max(4,5)=7，再让学生求7的子问题；后续再解释与MDP随机转移的区别。
+    checkpoint_id: U01-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 把选择更大的后继总价值误解成只选更大的下一格数字。
+  checkpoints:
+  - id: U01-check
+    kind: check
+    prompt: 课件数塔倒数第二行的7，两个子格是5和2；从这个7出发到底的最大总和是多少？
+    expected_evidence: 7+max(5,2)=12；能说明当前数字和后续最优总和都要计入。
+  bridges:
+  - U02/U03：将确定性的后继子问题推广到已知模型下的期望更新。
+  examples:
+  - name: 课件数塔底部局部
+    placement: during
+    purpose: 用一层计算展示当前贡献加后续结果；先不展开整个数塔。
+    source_refs:
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 4
+- id: U02
+  title: 预测与控制：本课求什么
+  objective: 区分给定策略求vπ与寻找最优策略和值。
+  priority: core
+  concept_ids:
+  - policy
+  - state-action-value
+  - dp-prediction-control
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 6
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 7
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 9
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 10
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 11
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 明确已知模型与输出
+    approach: 简短承接L02的联合模型与价值；本课模型已知。
+  - id: S02
+    goal: 区分固定规则与改变规则
+    approach: 同一MDP对比评估给定策略和寻找更好策略，不重新铺陈整课。
+    checkpoint_id: U02-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 将预测误解成下一状态预测；把策略评估当成优化策略。
+  checkpoints:
+  - id: U02-check
+    kind: check
+    prompt: 策略固定、只计算它的长期价值，属于预测还是控制？
+    expected_evidence: 识别预测，说明π不变。
+  bridges:
+  - U03固定策略的Bellman迭代；U06提升策略。
+- id: U03
+  title: 从Bellman等式到迭代估值
+  objective: 区分真实vπ和近似vk，理解固定π的一步期望更新。
+  priority: core
+  concept_ids:
+  - bellman-expectation
+  - iterative-policy-evaluation
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 12
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 13
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 直觉与下标
+    approach: 后继价值暂未知时先用已有估值；k表示计算迭代而非环境时间t。
+  - id: S02
+    goal: 展开完整一步更新
+    approach: 对动作按π、对(s′,r)按模型求和；按需自然检索联合到边缘的期望分项，不能假设r与s′独立。
+    checkpoint_id: U03-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 认为估值过程中π也变化，或把vk误当准确vπ；以下仅为预测困难。
+  checkpoints:
+  - id: U03-check
+    kind: check
+    prompt: 固定策略且v0全为0时，第一次更新保留哪部分信息？
+    expected_evidence: 即时奖励的策略及环境加权期望；不是完整长期价值。
+  bridges:
+  - U04反复更新传播长期结果；L02-joint-to-marginal-bellman在此自然回访。
+- id: U04
+  title: 更新实现与收敛边界
+  objective: 解释同步/原位更新、终止值、停止阈值与收敛条件。
+  priority: core
+  concept_ids:
+  - iterative-policy-evaluation
+  - dp-update-scheduling
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 13
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 14
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 15
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 16
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 两种读写方式
+    approach: 同步读旧数组写新数组；原位用最新可用值，不将异步等同多线程。
+    checkpoint_id: U04-order-check
+  - id: S02
+    goal: 停止与条件
+    approach: 依据最大变化量阈值停止；有限MDP有界奖励且γ<1或适当终止条件下讨论，γ=1不能无条件保证。
+    checkpoint_id: U04-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 以为一轮就满足所有Bellman等式；把阈值小误当绝对精确。
+  checkpoints:
+  - id: U04-check
+    kind: check
+    prompt: 同一轮更新第二个状态时，原位更新可否使用第一个状态的新值？
+    expected_evidence: 可以；同步版本则统一读取旧值。
+  - id: U04-order-check
+    kind: check
+    prompt: AI示例：B以奖励0转移到A，A以奖励2终止，γ=.9，初值均0。若原位更新顺序改为先B后A，本轮B是0还是1.8？
+    expected_evidence: 0；更新B时A仍是旧值0，之后更新A不会自动再更新B。
+  bridges:
+  - U05网格手算与hw2实现；U11推广非均匀调度。
+  examples:
+  - name: AI新增两状态终止链 B→A→终止
+    placement: during
+    purpose: 固定唯一动作，A到终止奖励2、B到A奖励0、γ=.9、终止值0、非终止初值0；比较先A后B时同步B=0与原位B=1.8，再换顺序检索。非课件原例。
+    source_refs: []
+- id: U05
+  title: 终止网格：价值如何逐轮传播
+  objective: 在4×4等概率策略网格核算一步更新，解释负价值与终止。
+  priority: core
+  concept_ids:
+  - iterative-policy-evaluation
+  - gridworld-model
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 17
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 18
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 19
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 20
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 21
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 22
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 先交代案例规则
+    approach: 4×4，两角终止、四动作等概率、每步-1、γ=1，边界行为引用案例图并在使用时核实；不同于hw2的5×5 A/B。
+  - id: S02
+    goal: 手算与读图
+    approach: 先一次更新，再读收敛图；扩展状态15作为可选练习，逐式核对动作方向记号。
+    checkpoint_id: U05-duration-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 把左侧固定随机策略估值和右侧对当前估值的贪心策略混为同一迭代策略。
+  checkpoints:
+  - id: U05-check
+    kind: check
+    prompt: v0为0时，所有非终止状态的同步v1是多少？
+    expected_evidence: 均为-1，终止仍0；能解释只传播到一步奖励。
+  - id: U05-duration-check
+    kind: check
+    prompt: 每步奖励-1、γ=1，固定随机策略的最终vπ(1)=-14。这表示从1出发平均还要走多少步才终止？
+    expected_evidence: 14步；是到达终止所需步数的期望，不保证每次都恰好14步。
+  bridges:
+  - U06利用估值改善动作选择；hw2仅借用算法，规则须另外读任务。
+  examples:
+  - name: 课件4×4终止网格
+    placement: during
+    purpose: 区分近似估值、终止边界与信息传播。
+    source_refs:
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 17
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 21
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 22
+  boundary_verification:
+    type: source
+    url: https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf#page=106
+    section: Example 4.1
+    note: Sutton/Barto二版在编稿，Stanford托管PDF物理106页、印刷92页；原文明确越界动作保持状态不变，所有终止前转移奖励-1。核对课件p17状态编号、p21/22图与同一例子一致；非从hw2规则类推。
+- id: U06
+  title: 一步贪心为何能提升完整策略
+  objective: 用qπ的一步比较和反复替换解释策略提升定理及适用条件。
+  priority: core
+  concept_ids:
+  - policy-improvement
+  - greedy-policy-extraction
+  - optimal-value-policy
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 23
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 24
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 25
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 26
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 27
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 28
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 先看一步偏离
+    approach: 先做a，此后跟旧π；比较qπ(s,a)和vπ(s)，不能只比即时奖励。
+  - id: S02
+    goal: 由局部到完整策略
+    approach: 在所有相关状态满足提升条件，反复用不等式替换旧延续，在折扣或恰当终止条件下得到vπ′≥vπ。
+  - id: S03
+    goal: 稳定与并列
+    approach: 贪心后价值不再改善对应最优方程；并列动作允许混合，区别价值相等与动作标签不变。
+    checkpoint_id: U06-stability-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 把qπ的旧策略延续误作q*；遗漏所有状态的改进条件。
+  checkpoints:
+  - id: U06-check
+    kind: check
+    prompt: 一步比较使用旧π的后继价值，为何仍可用于改进以后每一步都执行的新策略？
+    expected_evidence: 在每个后继状态重复同样不劣比较，并说明折扣/终止使尾项受控。
+  - id: U06-stability-check
+    kind: check
+    prompt: 按准确qπ在每个状态贪心产生新策略后，如果只知道某一个状态的新旧价值相同，可以判定整套策略已最优吗？
+    expected_evidence: 不能；这里的稳定最优判据要求所有状态的新旧价值相同，且满足相应Bellman最优解条件。单个状态相同不足以排除其他状态仍可改善。
+  bridges:
+  - 自然回访L02-optimal-policy-value-bridge；U07反复估值提升。
+  examples:
+  - name: 课件简化MDP的10与5两动作
+    placement: before
+    purpose: 先以一步终止展示平均7.5与贪心10，再推广多步证明。
+    source_refs:
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 25
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 26
+- id: U07
+  title: 策略迭代与平局规则
+  objective: 组织估值—提升循环，辨析估值内循环与策略外循环及停止条件。
+  priority: core
+  concept_ids:
+  - policy-iteration
+  - policy-improvement
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 29
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 30
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 31
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 串联两个过程
+    approach: 估值中固定策略，提升时固定当下价值；用伪代码定位内外循环。
+  - id: S02
+    goal: 稳定性与并列动作
+    approach: 有限确定性策略集合不等于所有随机策略有限；用保留旧最优动作或固定平局规则避免等好策略切换。
+    checkpoint_id: U07-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 仅用有限策略数量就忽略平局循环；把近似评估视为精确保证。
+  checkpoints:
+  - id: U07-check
+    kind: check
+    prompt: 若两个动作价值并列，为什么每轮随机换一个可能让按动作变化的停止条件失效？
+    expected_evidence: 价值已稳定而动作标签仍变化；提出稳定平局规则。
+  bridges:
+  - U08变体；U09租车；U10截断估值。
+- id: U08
+  title: 动作价值与ε-soft变体
+  objective: 将策略迭代推广到q以及有最小动作概率约束的策略。
+  priority: support
+  concept_ids:
+  - action-value-dp
+  - epsilon-soft-dp
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 32
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 33
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 34
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 35
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 36
+  source_status: verified
+  steps:
+  - id: S01
+    goal: q的评估与提升
+    approach: 已核p33/34原图；将vπ(s′)改写为Σa′π(a′|s′)qπ(s′,a′)，说明p34确定性π伪代码是一般式的特例。p33底部仍列v迭代式，不误当q更新式。
+    checkpoint_id: U08-q-average-check
+  - id: S02
+    goal: 受约束提升
+    approach: 已核p35定义及p36答案原图：每动作至少ε/|A|，总保底质量ε，剩余1-ε分给最大q动作；评估需按新随机策略加权，不能将一般ε-soft策略等同唯一ε-greedy分配。
+    checkpoint_id: U08-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 将q更新中下一动作的π加权与max混淆；把ε-soft理解为每动作概率恰好ε/|A|。
+  checkpoints:
+  - id: U08-check
+    kind: check
+    prompt: 有m个动作时，ε-soft贪心如何分配保底概率后的剩余质量？
+    expected_evidence: 每动作至少ε/m，其余1-ε分给最大q动作。
+  - id: U08-q-average-check
+    kind: check
+    prompt: 后继状态有两个动作，其q估计分别为4和10；要评估的固定随机策略各以1/2概率选择。更新当前q时，后继价值该用7还是10？
+    expected_evidence: 7，按被评估策略平均两个后续动作价值；10对应对动作取最大，不能代替当前固定随机策略的评估。
+  bridges:
+  - L04探索与控制；U10的q值迭代练习。
+- id: U09
+  title: Jack租车：从业务规则到模型
+  objective: 理解双地点库存、移车动作和泊松随机量如何服务策略迭代。
+  priority: core
+  concept_ids:
+  - jack-car-rental-dp
+  - policy-iteration
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 37
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 38
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 39
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 建立时序与约定
+    approach: 晚间库存、可行动作和正方向、移车费用、次日租借与归还；独立性/容量截断从hw3要求实际核实。
+    checkpoint_id: U09-flow-check
+  - id: S02
+    goal: 读策略图与Lab桥接
+    approach: 核对坐标轴和移5辆区域；hw3与p39免费移车/停车费扩展分开，进入Lab先读任务再给梯度提示。
+    checkpoint_id: U09-policy-map-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 移车方向、时间顺序与坐标轴颠倒；泊松均值取代随机模型。
+  checkpoints:
+  - id: U09-check
+    kind: check
+    prompt: 为什么不能把随机租车数量直接当作其均值再声称得到同一个MDP的精确期望？
+    expected_evidence: min(需求,库存)等非线性与后继价值使均值代入通常不等价。
+  - id: U09-flow-check
+    kind: check
+    prompt: B移车后有2辆，当天租车需求4辆、归还3辆；当天实际租出几辆，归还后下晚库存几辆？
+    expected_evidence: 实际租出min(4,2)=2辆，下晚库存2-2+3=3辆；当天归还不能补当天已发生的需求。
+  - id: U09-policy-map-check
+    kind: check
+    prompt: 课件租车策略图的某个库存组合处标为-3，这表示怎样移车？
+    expected_evidence: 从B向A移动3辆；图中数字是动作而不是价值或概率，横轴是B库存、纵轴是A库存。
+  bridges:
+  - hw3策略迭代；U12模型计算成本。
+  examples:
+  - name: 课件Jack租车策略图
+    placement: after
+    purpose: 从库存模型连接策略迭代输出，先明确横纵轴。
+    source_refs:
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 37
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 38
+- id: U10
+  title: 值迭代：直接迭代最优Bellman更新
+  objective: 理解截断估值与每轮对动作取max，并从最终价值提取策略。
+  priority: core
+  concept_ids:
+  - value-iteration
+  - bellman-optimality
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 41
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 42
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 43
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 44
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 50
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 51
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 52
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 为何无需每次估值到底
+    approach: 用课件比较图说明计算分配，不将所有截断算法都叫值迭代。
+  - id: S02
+    goal: 一步最优更新
+    approach: 每个动作先对环境结果求期望，再对动作取max；q变体作可选迁移。
+    checkpoint_id: U10-backup-check
+  - id: S03
+    goal: 比较两种循环
+    approach: 策略迭代评估当前π再提升，值迭代直接最优备份；阈值给近似值并附条件。
+    checkpoint_id: U10-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 把max移到环境求和内，仿佛能控制随机结果；混淆max与argmax。
+  checkpoints:
+  - id: U10-check
+    kind: check
+    prompt: 值迭代中为什么必须先对每个动作的随机结果求期望，再在动作之间取max？
+    expected_evidence: 动作可选，环境结果不可由智能体挑选。
+  - id: U10-backup-check
+    kind: check
+    prompt: AI一步终止例：动作A以.1概率奖励10、.9概率奖励0，动作B确定奖励2；终止值0。一次最优更新的max数值是多少，argmax选哪个动作？
+    expected_evidence: A期望1、B期望2，因此更新V为2，选B。不能将A可能得到10当作可保证结果；max是数值，argmax是动作。
+  bridges:
+  - U11赌徒；U12广义策略迭代。
+  examples:
+  - name: AI新增一步终止的两动作比较
+    placement: during
+    purpose: 动作A随机奖励10或0、概率.1/.9；动作B确定奖励2，均立即终止。比较动作期望而非最好结果，区分max数值与argmax动作。
+    source_refs: []
+- id: U11
+  title: 赌徒：价值是到达目标概率
+  objective: 将赌徒任务的终止奖励、可行动作和值迭代图联系。
+  priority: core
+  concept_ids:
+  - gambler-value-iteration
+  - value-iteration
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 45
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 46
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 47
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 48
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 任务规则与价值
+    approach: 资本1–99、达到100奖励1、破产0、无折扣；说明到达目标概率与期望终止奖励。
+    checkpoint_id: U11-probability-backup-check
+  - id: S02
+    goal: 策略图与边界
+    approach: p_h=.4图示与50/51差异；p45列入0下注，在γ=1下不能直接套所有策略终止论证，使用正下注或明确自循环处理。
+    checkpoint_id: U11-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 把p_h当价值；将课件启发性解释当所有下注策略的严格唯一证明。
+  checkpoints:
+  - id: U11-check
+    kind: check
+    prompt: 只在成功终止时奖励1，其他为0，为什么初始价值可解释为成功概率？
+    expected_evidence: 回报为成功指示量，期望即成功概率；不重复计算终点值与入终点奖励。
+  - id: U11-one-bet-check
+    kind: check
+    prompt: 资本50元，一次下注50元，硬币赢的概率.4；赢到100奖励1，输到0奖励0，随后都终止且终止值0。这次动作的期望回报是多少？
+    expected_evidence: .4×1+.6×0=.4；这一步必终止，后继价值0，不把赢得50元当作RL奖励，也不在奖励1上再加终止价值1。
+  - id: U11-probability-backup-check
+    kind: check
+    prompt: 沿原题规则，资本25押25，赢到50、输到0，两分支本步奖励均0，γ=1；若Vk(50)=.4且终止Vk(0)=0，这个下注动作的一步价值估计是多少？
+    expected_evidence: .4×(0+.4)+.6×(0+0)=.16；这是指定下注25的动作价值估计，若更新状态还需与其他合法下注比较，不把它直接当已证明的v*(25)。
+  bridges:
+  - 值迭代实际案例；有疑问时核算具体动作，不能从图断定唯一最优。
+  examples:
+  - name: 课件赌徒p_h=.4图
+    placement: after
+    purpose: 分清价值曲线和策略曲线，讨论并列与策略形状。
+    source_refs:
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 45
+    - source_id: l03-slides
+      source_kind: pdf_page
+      locator: 46
+  - name: 沿原题规则新增25元押25元的备份计算
+    placement: during
+    purpose: 区分资本增加与成功奖励；赢到50仍未结束，用后继成功概率作一步期望，先算动作分数再比较所有动作。
+    source_refs: []
+- id: U12
+  title: 异步DP、GPI与计算效率
+  objective: 用更新调度和估值/提升相互作用统一本课算法，说明复杂度边界。
+  priority: core
+  concept_ids:
+  - dp-update-scheduling
+  - generalized-policy-iteration
+  - dp-efficiency
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 54
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 55
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 56
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 57
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 58
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 59
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 60
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 61
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 62
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 63
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 选择性调度
+    approach: 原位与非全扫描的区别；有限折扣情形持续覆盖所有状态，不许永久忽略状态。
+    checkpoint_id: U12-coverage-check
+  - id: S02
+    goal: 估值与提升的相互作用
+    approach: 解读GPI图的两种一致性与共同稳定目标，不作无条件收敛断言。
+    checkpoint_id: U12-gpi-consistency-check
+  - id: S03
+    goal: 效率与后续桥接
+    approach: 区分扫描成本、收敛精度与状态维度；p59线性规划1:100属课件表述，未核不当通则；模型已知与自举是两个维度。
+    checkpoint_id: U12-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 认为异步无需覆盖全部状态；把计算复杂度对状态数多项式误作维度无灾难。
+  checkpoints:
+  - id: U12-check
+    kind: check
+    prompt: DP与MC、TD相比，模型是否已知和是否用后继估值这两个维度分别是什么？
+    expected_evidence: DP已知模型且自举；MC从回合样本不自举；TD从样本并自举，后两者仅作预告。
+  - id: U12-coverage-check
+    kind: check
+    prompt: 如果始终只更新起点附近的状态，远处某些状态永远不更新，还能保证整张价值表收敛到最优值吗？
+    expected_evidence: 不能保证；有限折扣情形的全表异步Bellman收敛条件要求所有状态持续获得更新，实际轨迹覆盖不足时须补充调度。
+  - id: U12-gpi-consistency-check
+    kind: check
+    prompt: 若V已经准确评估当前π，但π对这个V还不是贪心策略，可以据此宣布已最优并停止吗？
+    expected_evidence: 不能；这里只满足估值一致性，还需策略提升/贪心一致性，准确评估某策略并不表示该策略最优。
+  bridges:
+  - L04完整回合、L05一步采样；课末整理真实证据和复习项。
+- id: U13
+  title: 可选历史与最优原则回看
+  objective: 区分课件历史转述与可论证的最优子结构。
+  priority: optional
+  concept_ids:
+  - dp-value-reuse
+  source_refs:
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 64
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 65
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 66
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 67
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 68
+  - source_id: l03-slides
+    source_kind: pdf_page
+    locator: 69
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 历史按需阅读
+    approach: 命名争论仅标课件转述，未核外部引文不作历史定论。
+  - id: S02
+    goal: 回看最优原则
+    approach: 以数塔接回最优子结构，形式化仅在可达性、奖励与折扣条件明确时讨论，不无条件照搬p69的当且仅当。
+    checkpoint_id: U13-check
+  anticipated_difficulties:
+  - type: inference
+    summary: 将历史轶事当算法证明；忽略到达概率/零折扣等条件。
+  checkpoints:
+  - id: U13-check
+    kind: check
+    prompt: 为什么到达同一充分状态后，可以复用同一个后续子问题？
+    expected_evidence: 未来模型和可行决策由状态决定，无需重新枚举全部过去。
+  bridges:
+  - 连接L02 Markov状态与本课子问题复用。
