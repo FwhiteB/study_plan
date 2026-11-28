@@ -1,13 +1,57 @@
-# Private / copyrighted course source material: local only by default.
-courses/*/materials/
+# Personal learning repository: small course PDFs, Lab sources/reports and learning
+# records are tracked. Use a PRIVATE remote; original materials remain local until
+# you explicitly commit/push. Large/local-only material belongs in source-files/.
 courses/*/source-files/
-materials/
-/4 蒙特卡洛学习.pdf
 private/
+
+# Editor and machine-local configuration (keep local files, remove Git tracking).
+.vscode/
+.idea/
+.codex/
+.aws/
+
+# Credentials and local environments.
 .env
 .env.*
 !.env.example
+.venv/
+venv/
+env/
+
+# Python caches.
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS metadata and duplicate submission archives.
 .DS_Store
+__MACOSX/
+._*
+*.zip
+
+# Compiled objects, binaries and rebuildable models.
+build/
+dist/
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.exe
+*.out
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+
+# Existing Lab executables without an extension.
+/courses/*/materials/labs/**/tictactoe
+/courses/*/materials/labs/hw2/*/main
+/courses/*/materials/labs/**/jackcarrental
+/courses/*/materials/labs/**/blackjack
+/courses/*/materials/labs/**/soapbubble
+/courses/*/materials/labs/**/windygridworld_main
+/courses/*/materials/labs/**/maze

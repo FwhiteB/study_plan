@@ -568,18 +568,18 @@ concepts:
   mastery_level: exposed
   evidence:
   - type: source
-    ref: L03/U09/S01; l03-slides/pdf_page/37,38; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt;
-      teaching_material/labs/hw3/hw3-jackcarrental/README.md
+    ref: L03/U09/S01; l03-slides/pdf_page/37,38; courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt;
+      courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/README.md
     summary: 已核课件p37/38原图和hw3任务、README，仅做理论案例引入，不运行既有求解器或把报告当学生证据。介绍两地各最多20辆、夜间移车前库存状态、正a表示A→B、每晚最多5辆、移车2/辆、租出收入10/辆、γ=.9长期净收益；夜间移车→次日出租→归还→下一晚状态，还回车辆次日才可出租。AI新增(10,2)移3辆后(7,5)、费用6示例。泊松分布及随机转移尚未细讲；README的目的地超容量截断约定与禁止超容可行动作不同，后续涉及容量时需明示，不能私自混用。
   - type: source
-    ref: L03/U09/S01-random-transition; l03-slides/pdf_page/37; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt;
-      teaching_material/labs/hw3/hw3-jackcarrental/README.md
+    ref: L03/U09/S01-random-transition; l03-slides/pdf_page/37; courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt;
+      courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/README.md
     summary: 介绍独立泊松计数模型：A需求/归还均值3/3，B为4/2，均值不等于每日固定数量。单地实际租出=min(随机需求,移车后库存)，下一晚库存=min(20,移车后库存-租出+随机归还)。对所有随机结果的当日净收入与后继价值按概率平均组织动作价值，不只代入均值。目的地移车超容约定尚未用于数值例，不擅自采用禁止超容动作界。提出B库存2、需求4、归还3的时序检查，未作答不升级掌握。
   - type: observation
     ref: L03/U09/U09-flow-check/student-answer
     summary: 学生回答实际租1辆、最后库存3辆。库存结果正确，但租量应min(4,2)=2，若只租1则库存应4，两项不一致。本轮明确纠正为租2、2-2+3=3，不推断是笔误或已完整掌握时序，维持exposed。
   - type: source
-    ref: L03/U09/S01-action-expectation; l03-slides/pdf_page/37; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+    ref: L03/U09/S01-action-expectation; l03-slides/pdf_page/37; courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt
     summary: 将租车模型接到Bellman动作价值：固定后续π，qπ(s,a)=E[10(MA+MB)-2|a|+.9vπ(S′)|s,a]，M为实际租出而非请求数。每个独立需求/归还组合先计算受库存限制的出租、收入和下一晚状态，再用四项概率乘积加权求和。引出不能只代入需求均值的问题，尚无独立推导或作答。
   - type: observation
     ref: L03/U09/U09-check/student-answer
@@ -588,7 +588,7 @@ concepts:
     ref: L03/U09/S01/AI-mean-substitution-counterexample
     summary: AI新增非泊松简化例：库存c=1，需求D为0或2、概率各1/2；先截断实际租量0/1后平均得.5辆，平均租金5；先求平均需求1再取min得1辆、误算租金10。示例仅说明期望与min一般不能交换，不冒充原题泊松参数或实验。终点：库存截断会丢弃高需求超额部分，不能用来弥补无需求日。
   - type: source
-    ref: L03/U09/S02; l03-slides/pdf_page/38,39; teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+    ref: L03/U09/S02; l03-slides/pdf_page/38,39; courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt
     summary: 重新核p38原图：横轴B库存、纵轴A库存，0–20形成21×21策略查表，区域数字为移车动作，不是价值或概率。π0全0为每晚不移车，π1…π4为外层估值/提升后的策略，不是经过天数或估值内循环次数。+5区为A→B移5辆，右下V4曲面才是价值。p39另有A→B首辆免费与超10车停车费扩展，hw3任务对应原版不自动加入。提出-3含义检查，未作答不升级掌握，保留先前min/均值问题的证据。
   - type: observation
     ref: L03/U09/U09-policy-map-check/student-answer

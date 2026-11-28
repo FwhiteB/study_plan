@@ -33,7 +33,7 @@ def read_yaml(path):
     return obj
 
 
-def validate_course(course_id='rl-demo', root=ROOT, overrides=None, check_sources=False):
+def validate_course(course_id, root=ROOT, overrides=None, check_sources=False):
     """Return (errors, warnings). Overrides stage YAML objects without writing files."""
     root = Path(root).resolve()
     errors, warnings = [], []
@@ -345,7 +345,7 @@ def validate_course(course_id='rl-demo', root=ROOT, overrides=None, check_source
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('course_id', nargs='?', default='rl-demo')
+    parser.add_argument('course_id', help='course directory name under courses/')
     parser.add_argument('--check-sources', action='store_true', help='also hash available local source files')
     args = parser.parse_args()
     errors, warnings = validate_course(args.course_id, check_sources=args.check_sources)

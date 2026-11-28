@@ -1,0 +1,5 @@
+n,num_seeds,steps_per_seed,final_mean,final_seed_std,final_min_seed_mean,final_max_seed_mean,success_rate,learning_curve_mean
+1,1,100000,116.3,0.0,116.3,116.3,0.0,84.4
+3,1,100000,119.55,0.0,119.55,119.55,0.0,381.14
+5,1,100000,235.2,0.0,235.2,235.2,0.05,316.25
+10,1,100000,440.0,0.0,440.0,440.0,0.75,272.64

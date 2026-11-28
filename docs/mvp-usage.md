@@ -1,6 +1,6 @@
 # 怎么使用这个教师型 AI
 
-更新日期：2026-11-19。下面的提示词发到**打开本项目目录的 Codex 聊天输入框**。标为“终端”的命令才在终端执行；日常学习主要通过聊天完成。
+更新日期：2026-11-28。下面的提示词发到**打开本项目目录的 Codex 聊天输入框**。标为“终端”的命令才在终端执行；日常学习主要通过聊天完成。
 
 你现在可以按这个顺序操作：**首次导入现有课程资料 → 新会话开始某一课 → 在该会话直接问答 → 暂停并保存 → 下次从文件恢复。**
 
@@ -12,22 +12,20 @@
 
 | 路径/名称                           | 当前用途                                                       |
 | ----------------------------------- | -------------------------------------------------------------- |
-| `teaching_material/README.md`     | 你对课程、资料范围和后续补充方式的说明                         |
-| `teaching_material/slides/`       | 当前第2–9讲的8份PDF；后续继续补充                             |
-| `teaching_material/labs/`         | hw1–hw7；包含任务说明、实现、实验报告、结果及重复打包文件     |
-| `courses/reinforcement-learning/` | 本指南建议使用的正式课程记录目录，**需首次导入后才生成** |
-| `courses/rl-mc-pilot/`            | 之前已经准备好的蒙特卡洛单课试点，独立保留                     |
-| `courses/rl-demo/`                | 虚构结构样例，不作为本门课的教学资料                           |
+| `courses/reinforcement-learning/materials/README.md`     | 你对课程、资料范围和后续补充方式的说明                         |
+| `courses/reinforcement-learning/materials/slides/`       | 当前第2–9讲的8份PDF；后续继续补充                             |
+| `courses/reinforcement-learning/materials/labs/`         | hw1–hw7；包含任务说明、实现、实验报告、结果及重复打包文件     |
+| `courses/reinforcement-learning/` | 正式课程目录；已完成资料规划，包含L02和进行中的L03学习记录 |
 
 正式课程统一使用 `course_id: reinforcement-learning`，这样以后换会话、增加课件都能找到同一份记录。课时ID由Planner按资料核实；本次文件名对应L02–L09，第四讲蒙特卡洛学习对应L04，不能把教材“第5章”当成第五讲。
 
 README中教材目前写的是“应该是Sutton的书”，因此教材身份和版次仍需核对。缺少第1讲或尚未发布的后续课件，不妨碍先使用现有材料。
 
-本次只检查了资料组织与Lab任务说明，**没有执行整门课的导入分析**。首次导入完成前，不能假定正式课程地图或所有课时计划已经存在。
+当前强化学习课程已导入；L03正在学习，直接使用第4.4节的恢复提示词。本指南的首次导入流程适用于新课程，现有课时应优先恢复已保存记录。
 
 ## 2. 现在第一次使用：先发送这段导入提示词
 
-保持编辑器打开本项目根目录，在Codex中新建一个用于课程规划的会话，复制下面整段发送：
+当前强化学习课程无需重新初始化。准备新课程或首次导入资料时，在项目根目录的规划会话使用下面的模板，按实际情况替换course_id与路径：
 
 ```text
 使用 $course-planner，为我的强化学习课建立正式课程记录。
@@ -36,16 +34,16 @@ README中教材目前写的是“应该是Sutton的书”，因此教材身份�
 /home/white/work/study_plan/AI-Course-Tutor-Codex-A-v1.1
 
 course_id：reinforcement-learning
-课程说明：teaching_material/README.md
-课件目录：teaching_material/slides/
-Lab目录：teaching_material/labs/
+课程说明：courses/reinforcement-learning/materials/README.md
+课件目录：courses/reinforcement-learning/materials/slides/
+Lab目录：courses/reinforcement-learning/materials/labs/
 
 先读取仓库入口规则和课程说明，再清点现有资料。本课程仍在进行，
 后续会继续补充课件；请只分析已提供材料，保留缺失项，不补编全学期内容。
 
 请完成：
 1. 目录不存在时，用本地工具初始化课程和空学习容器；已存在则增量处理，
-   保留所有有效学习记录。rl-mc-pilot作为独立试点保留。
+   保留所有有效学习记录。
 2. 清点并分批阅读现有课件，记录真实来源路径、指纹、页数和课时ID。
    关键图、公式和案例要核对原页；无法核实的内容明确标记。
 3. 审查Lab目录，区分任务说明、环境/样例、已有实现、报告和实验结果。
@@ -79,7 +77,7 @@ Lab目录：teaching_material/labs/
 使用 $lesson-tutor，开始 reinforcement-learning 的 L04（蒙特卡洛学习）。
 
 请读取课程地图、学生资料、已有进度和本课原始课件：
-teaching_material/slides/4 蒙特卡洛学习.pdf
+courses/reinforcement-learning/materials/slides/4 蒙特卡洛学习.pdf
 
 若本课尚无计划，先按规范建立并校验本课plan.yaml、state.yaml和summary.md。
 若已有计划与状态，核对来源版本后从保存位置继续，保留既有记录。
@@ -97,15 +95,6 @@ teaching_material/slides/4 蒙特卡洛学习.pdf
 ```
 
 开始某课不代表你已掌握前面的课。前置背景需要根据你的自报和实际表现处理。
-
-**想立刻体验已准备的单课试点，也可以单独发送：**
-
-```text
-使用 $lesson-tutor，开始 rl-mc-pilot 的 L04，核对现有计划、状态和原始PDF，
-只开始当前需要学习的第一个认知单元。
-```
-
-试点与正式课程保存到不同目录；选定后，后续继续使用相同course_id。试点记录不会自动合并到正式课程。
 
 ## 4. 学习过程中怎么说
 
@@ -185,6 +174,21 @@ AI应当自行读取、更新和校验必要文件。你不用每轮手动编辑
 
 同一会话中也能说“开始L03”，但已在上下文里的L02内容不能通过该指令清除；希望新课较少受旧过程影响时，使用新会话。此提示词用于启动单课Tutor，不触发大AI重规划。
 
+### 4.4 目录整理后，继续尚未学完的L03
+
+课程资料现位于 `courses/reinforcement-learning/materials/`，其中 `slides/` 放课件、`labs/` 放Lab；`course.yaml`中的location均相对于项目根目录。L02/L03的计划和状态保留，L03迁移前后都停在U12/S02，待答检查点为 `U12-gpi-consistency-check`。后续实际位置以state.yaml为准。
+
+在原教学会话或同项目的新会话发送：
+
+```text
+使用 $lesson-tutor，恢复 reinforcement-learning 的 L03。
+目录已经整理，请重新读取更新后的Skill及本课course.yaml来源索引，
+按索引定位本课材料，沿用现有plan.yaml和state.yaml。
+先核对并处理pending_checkpoint，再按next_action继续；保留未解决问题。
+```
+
+Tutor应使用现有进度恢复，不把迁移视为新课，不自动重新规划整课或将本课标记为完成。旧会话里出现的旧路径由索引中的现有location替代。
+
 ## 5. 暂停与第二天恢复
 
 准备结束当天学习时，在当前教学会话发送：
@@ -226,7 +230,7 @@ AI应当自行读取、更新和校验必要文件。你不用每轮手动编辑
 
 ```text
 现在进入 reinforcement-learning 的 L04 相关Lab辅导。
-材料在 teaching_material/labs/hw4/hw4-soupbubble+blackjack/。
+材料在 courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/。
 
 先读任务描述.txt，确认与本课理论的关系，并区分原环境、已有实现和提交副本。
 这次先辅导SoapBubble。请先解释目标和最低前置知识，再给我一个可以独立尝试的小步骤；
@@ -247,12 +251,12 @@ AI应当自行读取、更新和校验必要文件。你不用每轮手动编辑
 
 ## 7. 老师发了新课件，或者你补充了Lab
 
-将资料放进相应目录，必要时更新 `teaching_material/README.md`。然后新建或回到规划会话发送：
+将资料放进相应目录，必要时更新 `courses/reinforcement-learning/materials/README.md`。然后新建或回到规划会话发送：
 
 ```text
 使用 $course-planner，增量更新 reinforcement-learning。
-我在 teaching_material/slides/ 和 teaching_material/labs/ 中补充或更新了资料，
-课程说明见 teaching_material/README.md。
+我在 courses/reinforcement-learning/materials/slides/ 和 courses/reinforcement-learning/materials/labs/ 中补充或更新了资料，
+课程说明见 courses/reinforcement-learning/materials/README.md。
 
 先比较已有索引与实际来源，找出新增、修改或移动的文件；
 保留学习进度、证据和有效计划，只分析受影响材料及知识联系。
@@ -323,7 +327,7 @@ python3 scripts/validate.py reinforcement-learning --check-sources
 python3 scripts/course.py resume reinforcement-learning L04
 ```
 
-校验通过表示结构和所检查的来源版本一致，resume显示文件里的恢复点；这些命令本身不启动教师或开展教学。当前已建立的试点可将course_id替换为rl-mc-pilot检查。
+校验通过表示结构和所检查的来源版本一致，resume显示文件里的恢复点；这些命令本身不启动教师或开展教学。新课程将course_id替换为对应目录名。
 
 如果提示找不到Skill，在聊天里明确要求读取项目内相应 `.agents/skills/<skill-name>/SKILL.md` 并按该流程执行。若当前会话无法读写本地文件，需要回到能访问本项目的Codex环境后再保存；不能仅凭聊天文字声称持久化成功。
 

@@ -62,6 +62,8 @@ def initialize(root, course_id, title):
     common = {'schema_version': '1.0', 'course_id': course_id}
     # Exclusive directory creation: never merge with or overwrite existing records.
     base.mkdir(parents=True, exist_ok=False)
+    for directory in ('slides', 'labs'):
+        (base / 'materials' / directory).mkdir(parents=True)
     files = {
         'course.yaml': {**common, 'title': title, 'materials_status': 'missing', 'sources': [], 'lessons': []},
         'student-progress.yaml': {**common, 'concepts': [], 'lessons': []},

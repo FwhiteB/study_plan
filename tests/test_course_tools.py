@@ -23,7 +23,7 @@ class CourseToolsTest(unittest.TestCase):
         self.root = Path(self.tmp.name)
         for directory in ('tutor', 'docs'):
             shutil.copytree(ROOT / directory, self.root / directory)
-        shutil.copytree(ROOT / 'courses/rl-demo', self.root / 'courses/rl-demo')
+        shutil.copytree(ROOT / 'tests/fixtures/courses/rl-demo', self.root / 'courses/rl-demo')
         self.state_path = self.root / 'courses/rl-demo/lessons/L05/state.yaml'
 
     def test_initialize_empty_course_and_refuse_overwrite(self):

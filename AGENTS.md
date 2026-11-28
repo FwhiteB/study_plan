@@ -29,6 +29,7 @@
 - 恢复课时可先运行 `python3 scripts/course.py resume <course_id> <lesson_id>`；既有状态更新优先使用 `save-state` 校验、递增版本并读回。首次生成计划和涉及其他文件时仍遵循原有职责与写后校验要求。
 - 开发采取最小可运行、简单可测试的方案；常规工程细节自行决定，不因完善文件设计延迟开发。大/小 AI 的职责与教学策略保持既定规范。
 
-- `prompts/00-HANDOFF-TO-CODEX.md`：把本设计合并到已有仓库。
+- 课程按 `courses/<course_id>/` 分开；课件与Lab放入该课的 `materials/slides/`、`materials/labs/`，索引location以项目根目录为基准。通用Skill和稳定教学偏好在根目录共享。
+- `README.md`：当前目录、远程同步范围及使用入口。
 - `docs/codex-A-operations.md`：手动运行 Planner 与 Tutor 的具体步骤。
 - `docs/codex-A-test-guide.md`：无 API 测试。

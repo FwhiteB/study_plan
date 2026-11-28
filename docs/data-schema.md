@@ -14,6 +14,9 @@ AI-Course-Tutor/
 │   └── student-profile.yaml         # 跨课程稳定偏好（小 AI 更新需证据）
 ├── courses/
 │   └── <course_id>/
+│       ├── materials/                # 本课小体量课件、Lab与课程说明
+│       │   ├── slides/
+│       │   └── labs/
 │       ├── course.yaml              # 课程 ID、资源清单、课时索引（大 AI）
 │       ├── course-map.md            # 全局知识/重点/联系（大 AI）
 │       ├── student-progress.yaml    # 课程级掌握记录（小 AI）
@@ -32,7 +35,7 @@ AI-Course-Tutor/
     └── validate.py                  # 基础 YAML 和跨文件校验
 ```
 
-**文件所有权**：大 AI 写 `course.yaml` / `course-map.md`；小 AI 写课时相关文件/学习状态/反馈；共享 `teaching-policy.md` 只能经显式规范修订。源课件 PPT/PDF/录音保存在授权的云盘或受控目录，仓库只保存索引，不自动复制受限资料到公开位置。推荐 GitHub **私人仓库**。
+**文件所有权**：大 AI 写 `course.yaml` / `course-map.md`；小 AI 写课时相关文件/学习状态/反馈；共享 `teaching-policy.md` 只能经显式规范修订。源课件 PPT/PDF/录音保存在授权的云盘或受控目录，索引location以项目根目录为基准。本课小体量授权资料可放在materials/并同步到**私人仓库**；大体量或仅本地资料放source-files/。不自动上传资料到公开位置。
 
 ## 2. 文件格式约定
 
@@ -136,7 +139,7 @@ summary: '能够正确解释 TD 目标与旧价值估计的差'
 
 ## 7. 示例文件与可执行验证
 
-请查看仓库中的 `courses/rl-demo/`：**全部为虚构结构示例，并非用户老师的真实课件或页码**。`scripts/validate.py` 对 YAML 结构、交叉 ID 和状态引用提供基础检查；其成功不代表教学内容经科学审查。
+请查看仓库中的 `tests/fixtures/courses/rl-demo/`：**全部为虚构结构示例，并非用户老师的真实课件或页码**。`scripts/validate.py` 对 YAML 结构、交叉 ID 和状态引用提供基础检查；其成功不代表教学内容经科学审查。
 
 ## 8. 最小版本执行约定（2026-11-17，兼容1.0）
 
@@ -145,4 +148,5 @@ summary: '能够正确解释 TD 目标与旧价值估计的差'
 - 计划的 `source_fingerprint` 优先使用 `{source_id: fingerprint}` 映射；兼容单来源字符串。没有已知来源版本的演示计划允许null。已知版本与计划不符必须复核。
 - `state.plan_revision` 必须等于计划的revision。新建状态revision从0开始，`save-state`成功保存后加1；候选文件保留读到的旧revision。
 - 来源定位的 `verified` 仅表示相应位置已核验，不表示课件中的所有科学论断已审定。较高掌握层级要求具备有效 `observation` 字段的证据；程序只能检查形式，不能证明证据真实或充分。
-- `rl-mc-pilot` 为真实PDF的单课准备示例，学习状态仍为未开始。其概念ID先在计划和未学习进度中保持一致，课程关系继续使用Markdown；暂不增加独立图谱格式。
+- 正式课程只放在 `courses/<course_id>/`。虚构数据放tests/fixtures/，不供正常课程选择；过期的未使用单课试点已移除。课程关系继续使用Markdown，不增加独立图谱服务。
+- 单纯移动资料时更新来源location及文本路径引用；文件字节未变则保留fingerprint。本课plan/state的ID、revision、检查点与学生掌握证据不因目录迁移重置。

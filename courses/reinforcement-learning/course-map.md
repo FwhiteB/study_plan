@@ -187,7 +187,7 @@ hw3、hw6的README命令仍假设源码在README同目录，实际主要源码�
 
 开始L04时，可在新教学会话发送：
 
-> 使用 $lesson-tutor，开始 reinforcement-learning 的 L04（蒙特卡洛学习）。读取课程地图、学生资料和已有状态，核对 teaching_material/slides/4 蒙特卡洛学习.pdf；若无本课计划，先建立并校验。简短确认回报、v/q 和策略的前置背景，然后只讲第一个认知目标并等待我回答；回复前保存并读回状态。不要迁移 rl-mc-pilot 的学习记录。
+> 使用 $lesson-tutor，开始 reinforcement-learning 的 L04（蒙特卡洛学习）。读取课程地图、学生资料和已有状态，核对 courses/reinforcement-learning/materials/slides/4 蒙特卡洛学习.pdf；若无本课计划，先建立并校验。简短确认回报、v/q 和策略的前置背景，然后只讲第一个认知目标并等待我回答；回复前保存并读回状态。不要迁移 rl-mc-pilot 的学习记录。
 
 ## 本次本地校验
 

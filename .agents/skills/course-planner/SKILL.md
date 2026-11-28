@@ -7,9 +7,15 @@ description: 全课程层面的“大 AI”。当用户要导入一门新课程�
 
 本 Skill 是一次**有明确输入和文件产出**的规划工作流；不是常驻代理，也不会自动调用其他会话。不使用 API/Agents SDK。遵守仓库的 `AGENTS.md`、`tutor/teaching-policy.md`、`docs/data-schema.md`、`docs/execution-protocol.md`。
 
+## 课程目录与来源定位
+
+- 每门课统一在 `courses/<course_id>/`，默认从本课 `materials/README.md`、`materials/slides/`、`materials/labs/` 清点来源；共用教学规范和学生稳定偏好保留在根目录tutor/。
+- 来源location相对于项目根目录。已有课程以本课course.yaml的实际索引为准；不要沿用聊天里的旧目录或从其他课程猜测同名文件。
+- 目录迁移时核对原文件指纹，只更新位置及必要路径引用；字节未变则保留来源版本，不重置学生进度或重建已有单课计划。发现内容变化再标记受影响计划供Tutor复核。
+
 ## 启动：先确定输入与工作范围
 
-1. 识别 `course_id`，确认用户提供的本课程来源目录。没有真实来源时**停止对真实教学内容的推断**，只报告缺失的课程材料；`rl-demo` 绝不能用于替代老师课件。
+1. 识别 `course_id`，确认用户提供的本课程来源目录。没有真实来源时**停止对真实教学内容的推断**，只报告缺失的课程材料；tests/fixtures中的虚构数据绝不能用于替代老师课件。
 2. 检查已有 `course.yaml`、`course-map.md`、`global-feedback.yaml`、`student-progress.yaml` 和当前 Git 工作区变动；尊重已有有效数据，不能覆盖学生历史。
 3. 列出可访问的来源、格式、版本/哈希、课时归属和实际页数/幻灯片数；对于 PPT/PDF 的图表、公式和图片要实际检查，不确定时明确标记。
 4. 优先检查课程总论、Syllabus、教学目标和 Lab；如缺少，则依据课程文件作**有标记的推断**。
@@ -34,6 +40,6 @@ description: 全课程层面的“大 AI”。当用户要导入一门新课程�
 
 - 写入/更新：`course.yaml`、`course-map.md`；必要时审核 `global-feedback.yaml`。
 - 不无授权修改：`state.yaml`、`student-progress.yaml`、个人笔记、Lab 提交成果。
-- 运行 `python scripts/validate.py <course_id>`（若本课 尚未建立单课计划，要允许未开始课时为空；发现验证器不兼容时修正验证器而不是编造 plan）。
+- 运行 `python3 scripts/validate.py <course_id>`（若本课 尚未建立单课计划，要允许未开始课时为空；发现验证器不兼容时修正验证器而不是编造 plan）。
 - 检查产物后汇报：处理了哪些课件、重要全局关联、来源缺口、预计给小 AI 的下一课指示、仍需人工核实的项目。
 - 用户没有主动要求进入课堂时，**不要开始正式逐轮讲课**。

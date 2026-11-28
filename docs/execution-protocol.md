@@ -89,3 +89,9 @@
 同一时刻每课只安排一个会话写入。现有状态优先用save-state做候选校验、revision/摘要检查、单文件替换及读回；其他文件保持现有直接写入与课程校验流程。多文件部分失败如实报告，当前不提供事务或并发锁。
 
 回复发送中断时，已保存的位置不能证明学生已收到讲解。恢复时结合当前消息与pending_checkpoint核对，不据此制造掌握证据。global-feedback只形成待处理记录，仍由用户手动启动Planner审核。
+
+## 12. 按课程组织与目录迁移
+
+- 课程文件统一在 `courses/<course_id>/`，课件/作业资料在本课materials/slides、materials/labs；按course.yaml解析以项目根目录为基准的location。共用Skill和稳定偏好保留在根目录。
+- 资料位置变更先核对指纹，更新索引和必要的证据路径引用；文件未变时不改来源版本，不重建本课计划或重置状态。新旧会话都优先读取当前索引，不沿用聊天中的旧路径。
+- 运行中的课时按原state恢复，保留pending_checkpoint、return_stack与open_questions。迁移是工程维护，不构成讲授或掌握进展。

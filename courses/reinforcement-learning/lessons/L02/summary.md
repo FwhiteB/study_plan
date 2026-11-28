@@ -4,7 +4,7 @@
 
 ## 来源与主线
 
-来源：`l02-slides`，`teaching_material/slides/2 有限马尔科夫决策过程（FMDP）.pdf`，84个PDF物理页。版本指纹与实际核图范围保存在plan.yaml；不使用混乱的页脚课次编号。
+来源：`l02-slides`，`courses/reinforcement-learning/materials/slides/2 有限马尔科夫决策过程（FMDP）.pdf`，84个PDF物理页。版本指纹与实际核图范围保存在plan.yaml；不使用混乱的页脚课次编号。
 
 主线：交互与状态表示 → 联合环境模型 → 奖励表达目标 → 长期回报 → 策略与价值 → Bellman期望/最优关系 → 动作选择 → 精确求解的限制。
 

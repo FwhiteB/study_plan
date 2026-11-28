@@ -47,7 +47,7 @@
 
 ## D. 测试实施顺序
 
-1. 先跑 `python scripts/validate.py`（只检验基础文件结构和内部引用）。
+1. 先跑 `python3 scripts/validate.py reinforcement-learning`（只检验基础文件结构和内部引用）。
 2. 用一节真实课件手工审查：来源、单位粒度、例子与教学顺序。
 3. 运行 T03/T04/T06/T10 测试，验证关键的“反馈→继续/纠错/返回”。
 4. 模拟关闭会话、重新开启，验证 E04/E06/E07。

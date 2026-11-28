@@ -1,0 +1,12 @@
+{
+  "n": 5,
+  "seed": 0,
+  "steps": 300000,
+  "updates": 300000,
+  "episodes": 1259,
+  "final_mean": 450.93,
+  "final_std": 79.54398217338633,
+  "final_success_rate": 0.6,
+  "learning_curve_mean": 365.64166666666665,
+  "elapsed_seconds": 4.892716443000609
+}

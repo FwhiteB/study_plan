@@ -5,17 +5,17 @@
 ## A. 零模型调用：结构校验
 
 ```bash
-python -m pip install PyYAML   # 若未安装
-python scripts/validate.py rl-demo
-python -m unittest discover -s tests -v
+python3 -m pip install -r requirements.txt   # 若未安装
+python3 scripts/validate.py reinforcement-learning --check-sources
+python3 -m unittest discover -s tests -v
 ```
 
 目标：状态文件可解析、有效/无效 `unit_id` 和 `step_id` 能识别，未开始的课时允许没有计划，已激活课时有相应 plan/state，掌握证据一致，引用在已知范围内。
 
 ## B. Codex 的模拟教学检查（人工启动，**不用 OpenAI API Key**）
 
-1. **复制**某课为临时测试课程，或使用明确标注为虚构数据的 `rl-demo`；不得在正式学生记录上注入假回答。
-2. 使用新的 Codex 会话：`使用 $lesson-tutor，根据 rl-demo 的 L05 演示状态进行教学演练；这是测试，不是实际学生学习；不要篡改真实学生记录。` 若没有课件，演练只能测试行为和占位数据，不可证明科学引用正确。
+1. 自动测试已将 `tests/fixtures/courses/rl-demo/` 复制到临时目录验证，不依赖courses/下的演示课程。人工行为演练也使用独立的临时工作副本：复制框架与该夹具，将夹具放在副本的courses/rl-demo/；不得在正式学生记录上注入假回答。
+2. 在上述临时工作副本中新建 Codex 会话：`使用 $lesson-tutor，根据 rl-demo 的 L05 演示状态进行教学演练；这是测试，不是实际学生学习；不要篡改真实学生记录。` 若没有课件，演练只能测试行为和占位数据，不可证明科学引用正确。
 3. 逐步输入下面的模拟学生反应，检查它的回复和 `state.yaml`：
 
 | 场景 | 模拟学生消息 | 应有行为 |

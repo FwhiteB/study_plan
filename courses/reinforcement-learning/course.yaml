@@ -6,7 +6,7 @@ sources:
 - id: l02-slides
   kind: pdf_page
   title: 2 有限马尔科夫决策过程（FMDP）
-  location: teaching_material/slides/2 有限马尔科夫决策过程（FMDP）.pdf
+  location: courses/reinforcement-learning/materials/slides/2 有限马尔科夫决策过程（FMDP）.pdf
   fingerprint: sha256:3d7baa8b66f247ffa16fe4c1366a6c000b5f80271322a23baabefe7defc4b438
   available: true
   count: 84
@@ -37,7 +37,7 @@ sources:
 - id: l03-slides
   kind: pdf_page
   title: 3 动态规划
-  location: teaching_material/slides/3 动态规划.pdf
+  location: courses/reinforcement-learning/materials/slides/3 动态规划.pdf
   fingerprint: sha256:c71c144c5b897bd6064b03b3ccf39ea7dca3dc40ac8f77638a7dda1e7b2e22d1
   available: true
   count: 69
@@ -66,7 +66,7 @@ sources:
 - id: l04-slides
   kind: pdf_page
   title: 4 蒙特卡洛学习
-  location: teaching_material/slides/4 蒙特卡洛学习.pdf
+  location: courses/reinforcement-learning/materials/slides/4 蒙特卡洛学习.pdf
   fingerprint: sha256:1736cc65b988e0ba2002643b344f0069a8713a39ad58b9641bfecb29d4077137
   available: true
   count: 66
@@ -101,7 +101,7 @@ sources:
 - id: l05-slides
   kind: pdf_page
   title: 5 时序差分学习
-  location: teaching_material/slides/5 时序差分学习.pdf
+  location: courses/reinforcement-learning/materials/slides/5 时序差分学习.pdf
   fingerprint: sha256:02baf3838068d9d31669cdb021951e13cd430e6ede02ac9b3711bdbc9b628089
   available: true
   count: 66
@@ -134,7 +134,7 @@ sources:
 - id: l06-slides
   kind: pdf_page
   title: 6 整合TD与MC、规划与学习
-  location: teaching_material/slides/6 整合TD与MC、规划与学习.pdf
+  location: courses/reinforcement-learning/materials/slides/6 整合TD与MC、规划与学习.pdf
   fingerprint: sha256:8949ec33174e5f59890c8d087f86e6758494dac0777772e2cf32c44474a588f7
   available: true
   count: 86
@@ -177,7 +177,7 @@ sources:
 - id: l07-slides
   kind: pdf_page
   title: 7 基于状态价值和动作价值的近似函数方法
-  location: teaching_material/slides/7 基于状态价值和动作价值的近似函数方法.pdf
+  location: courses/reinforcement-learning/materials/slides/7 基于状态价值和动作价值的近似函数方法.pdf
   fingerprint: sha256:8240fc9200611e53dea044f5d44cb81fbfa6be6126b8025fdb01dc7e18a248ec
   available: true
   count: 74
@@ -219,7 +219,7 @@ sources:
 - id: l08-slides
   kind: pdf_page
   title: 8 DQN
-  location: teaching_material/slides/8 DQN.pdf
+  location: courses/reinforcement-learning/materials/slides/8 DQN.pdf
   fingerprint: sha256:5afed392d3fbde8a3acc8550eb4f38dfc27b29e7ff76ee225eff026c018727d3
   available: true
   count: 56
@@ -294,7 +294,7 @@ sources:
 - id: l09-slides
   kind: pdf_page
   title: 9 策略梯度方法
-  location: teaching_material/slides/9 策略梯度方法.pdf
+  location: courses/reinforcement-learning/materials/slides/9 策略梯度方法.pdf
   fingerprint: sha256:85d3b27d9b2dd8d771b9ea2be4fce5c393f7173203955f4e0b37a948dfdb08c2
   available: true
   count: 72
@@ -345,15 +345,15 @@ sources:
 - id: course-description
   kind: section
   title: README.md
-  location: teaching_material/README.md
-  fingerprint: sha256:0b76124cd1b5f554547fa41b9d46161f5ae2c376f9830f7e6775020a7f92d8ae
+  location: courses/reinforcement-learning/materials/README.md
+  fingerprint: sha256:2da28d4104f20eaacf8a6476ed8313373cbe48c6bd25374c33c4a5782b829f11
   available: true
   role: user_course_description
   review_status: read_full
 - id: hw1-task
   kind: lab
   title: 作业要求.txt
-  location: teaching_material/labs/hw1/作业要求.txt
+  location: courses/reinforcement-learning/materials/labs/hw1/作业要求.txt
   fingerprint: sha256:4e31bcb3dcc9688d7b42a80ede4d067cff5b706bcbd9638aab60e73afae55c02
   available: true
   role: assignment_requirements
@@ -362,7 +362,7 @@ sources:
 - id: hw1-code-01
   kind: lab
   title: bandit.py
-  location: teaching_material/labs/hw1/bandit.py
+  location: courses/reinforcement-learning/materials/labs/hw1/bandit.py
   fingerprint: sha256:443fb927ca9fb5b88dd5e47fb0a1db479f080b6e9e948a11d0c6b4bfc45d911d
   available: true
   role: environment_or_existing_implementation
@@ -370,7 +370,7 @@ sources:
 - id: hw1-code-02
   kind: lab
   title: main.cpp
-  location: teaching_material/labs/hw1/main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw1/main.cpp
   fingerprint: sha256:cf8ab8c3bc8803c5501cf942d8d545263857ec0823105d60ab6981ee14f3e926
   available: true
   role: environment_or_existing_implementation
@@ -378,7 +378,7 @@ sources:
 - id: hw1-code-03
   kind: lab
   title: tictactoe.hpp
-  location: teaching_material/labs/hw1/tictactoe.hpp
+  location: courses/reinforcement-learning/materials/labs/hw1/tictactoe.hpp
   fingerprint: sha256:e7f00c1a608a2e0a70680a1133b2af78baa79bfc59e2d0a30e4508bf698805f4
   available: true
   role: environment_or_existing_implementation
@@ -386,7 +386,7 @@ sources:
 - id: hw1-report-01
   kind: lab
   title: 第一部分实验报告.md
-  location: teaching_material/labs/hw1/第一部分实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw1/第一部分实验报告.md
   fingerprint: sha256:0d6522e9778be67fac2a7dc20d79e1c15020396cf751fa272325c43b6a6636b1
   available: true
   role: existing_report
@@ -394,7 +394,7 @@ sources:
 - id: hw1-report-02
   kind: lab
   title: 第二部分实验报告.md
-  location: teaching_material/labs/hw1/第二部分实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw1/第二部分实验报告.md
   fingerprint: sha256:d12a665e36b0e73542058949fa7331a54d2ab32825429281b17ebf1a33bd2d55
   available: true
   role: existing_report
@@ -402,7 +402,7 @@ sources:
 - id: hw2-task
   kind: lab
   title: 作业要求.txt
-  location: teaching_material/labs/hw2/作业要求.txt
+  location: courses/reinforcement-learning/materials/labs/hw2/作业要求.txt
   fingerprint: sha256:e33e69925a483cc52d9b5f286de3211be3efe5572d821bbd371700538861660a
   available: true
   role: assignment_requirements
@@ -413,7 +413,7 @@ sources:
 - id: hw2-code-01
   kind: lab
   title: gridworld.cpp
-  location: teaching_material/labs/hw2/2400012572吴宗展/gridworld.cpp
+  location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/gridworld.cpp
   fingerprint: sha256:0f7326b720836b7373b5d85f592661c60278365be338364142d3020797b9d3d7
   available: true
   role: environment_or_existing_implementation
@@ -421,7 +421,7 @@ sources:
 - id: hw2-report-01
   kind: pdf_page
   title: hw2 实验报告.pdf
-  location: teaching_material/labs/hw2/2400012572吴宗展/hw2 实验报告.pdf
+  location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/hw2 实验报告.pdf
   fingerprint: sha256:fde5b2dc0b93725ec1c611dc4c696cdbe00521b9c35800e61a58e9e8f48e6075
   available: true
   role: existing_report
@@ -430,7 +430,7 @@ sources:
 - id: hw2-result-01
   kind: pdf_page
   title: hw2实验结果.pdf
-  location: teaching_material/labs/hw2/2400012572吴宗展/hw2实验结果.pdf
+  location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/hw2实验结果.pdf
   fingerprint: sha256:b89fda155c52c0e4f81763604573c6d9dc1d66c6ad8710efd651eae8e6bcd83a
   available: true
   role: existing_result
@@ -439,7 +439,7 @@ sources:
 - id: hw2-code-02
   kind: lab
   title: main.cpp
-  location: teaching_material/labs/hw2/2400012572吴宗展/main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/main.cpp
   fingerprint: sha256:b22770668301cac8f2bf28240df8ab464dbe03a5d51262845bdc06c2b233e4f9
   available: true
   role: environment_or_existing_implementation
@@ -447,7 +447,7 @@ sources:
 - id: hw2-report-02
   kind: lab
   title: 实验报告.md
-  location: teaching_material/labs/hw2/实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw2/实验报告.md
   fingerprint: sha256:be64c130d4dbb76491280db0366ed97385e215cb728fe994ccd3f10abcb4642f
   available: true
   role: existing_report
@@ -455,7 +455,7 @@ sources:
 - id: hw3-task
   kind: lab
   title: 任务描述.txt
-  location: teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt
   fingerprint: sha256:3f12d13a2402ff47a931e02e73a2ec52518008a5640e3589b9bc46d4c407fa3b
   available: true
   role: assignment_requirements
@@ -465,7 +465,7 @@ sources:
 - id: hw3-report-01
   kind: pdf_page
   title: hw3 实验报告.pdf
-  location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3 实验报告.pdf
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3 实验报告.pdf
   fingerprint: sha256:a59a574030e8e7a2f06d52309aad9252485a4d451ee60ce2e23f2181f9d1b7d6
   available: true
   role: existing_report
@@ -474,7 +474,7 @@ sources:
 - id: hw3-result-01
   kind: pdf_page
   title: hw3实验结果.pdf
-  location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3实验结果.pdf
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3实验结果.pdf
   fingerprint: sha256:e802cecf4ccc86aaa76d733dc2ed5c63373fb5430212ff28f7080b35963116e9
   available: true
   role: existing_result
@@ -483,7 +483,7 @@ sources:
 - id: hw3-code-01
   kind: lab
   title: jackcarrental.cpp
-  location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental.cpp
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental.cpp
   fingerprint: sha256:5fbd23fb45da0038bec6923e6742b12317fcbcf7cb00a54eec67f519f8b287f3
   available: true
   role: environment_or_existing_implementation
@@ -491,7 +491,7 @@ sources:
 - id: hw3-code-02
   kind: lab
   title: main.cpp
-  location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/main.cpp
   fingerprint: sha256:8eba322df28d74d36c4d794a0fef212561257de9b43ea927421e26e337462b6a
   available: true
   role: environment_or_existing_implementation
@@ -499,7 +499,7 @@ sources:
 - id: hw3-readme-01
   kind: lab
   title: README.md
-  location: teaching_material/labs/hw3/hw3-jackcarrental/README.md
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/README.md
   fingerprint: sha256:ef4ad8015c3789c11972d7f0509302596c4fd09e51d033a7381ca8553635cd92
   available: true
   role: workspace_instructions
@@ -507,7 +507,7 @@ sources:
 - id: hw3-result-02
   kind: lab
   title: result.txt
-  location: teaching_material/labs/hw3/hw3-jackcarrental/result.txt
+  location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/result.txt
   fingerprint: sha256:77c65f14faeb1b2d4ca258ba2ad1ffc44bd1b0e7037d2b989d7cffa0dd5285ad
   available: true
   role: existing_result
@@ -515,7 +515,7 @@ sources:
 - id: hw3-report-02
   kind: lab
   title: 实验报告.md
-  location: teaching_material/labs/hw3/实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw3/实验报告.md
   fingerprint: sha256:32421f316309f3e44df9bc52d14ec153e0d58dafb080d8667f296748fd9d142a
   available: true
   role: existing_report
@@ -523,7 +523,7 @@ sources:
 - id: hw4-task
   kind: lab
   title: 任务描述.txt
-  location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/任务描述.txt
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/任务描述.txt
   fingerprint: sha256:27bbd4885e55ac28195ee5aec86ddda9f643e8d7f532b7f3fe7daa19e4d33a64
   available: true
   role: assignment_requirements
@@ -533,7 +533,7 @@ sources:
 - id: hw4-code-01
   kind: lab
   title: blackjack.hpp
-  location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack.hpp
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack.hpp
   fingerprint: sha256:59a577fb3784dbf14ace6aba44b64f7884ad33368a360026b2310acb8ec569d8
   available: true
   role: environment_or_existing_implementation
@@ -541,7 +541,7 @@ sources:
 - id: hw4-code-02
   kind: lab
   title: blackjack_main.cpp
-  location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack_main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack_main.cpp
   fingerprint: sha256:211f55afcb55694b33af78e9be9127fff2fdc4f240af78c361b619abb7f00a1d
   available: true
   role: environment_or_existing_implementation
@@ -549,7 +549,7 @@ sources:
 - id: hw4-report-01
   kind: pdf_page
   title: hw4 实验报告.pdf
-  location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/hw4
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/hw4
     实验报告.pdf
   fingerprint: sha256:e358e4c532aacbf61fd81ae2c8110b50810a7c5b5b2fc1c80dfce23fb2067ac9
   available: true
@@ -559,7 +559,7 @@ sources:
 - id: hw4-code-03
   kind: lab
   title: soapbubble_main.cpp
-  location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/soapbubble_main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/soapbubble_main.cpp
   fingerprint: sha256:363246d8c6915865e81ac6595f313e515c7a93186993152d536e876f6a053e3c
   available: true
   role: environment_or_existing_implementation
@@ -567,7 +567,7 @@ sources:
 - id: hw5-task
   kind: lab
   title: 任务描述.txt
-  location: teaching_material/labs/hw5/hw5-windygridworld/任务描述.txt
+  location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/任务描述.txt
   fingerprint: sha256:61630af2749ab13ba5567d11c08305b85ac99cdf5e8ea2c79a6a3ef571e15302
   available: true
   role: assignment_requirements
@@ -577,7 +577,7 @@ sources:
 - id: hw5-report-01
   kind: pdf_page
   title: hw5 实验报告.pdf
-  location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展/hw5 实验报告.pdf
+  location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展/hw5 实验报告.pdf
   fingerprint: sha256:2bf3004596e2e6405d16a1fc579d84ed1c487f6049df96a19058e0d183b71b40
   available: true
   role: existing_report
@@ -586,7 +586,7 @@ sources:
 - id: hw5-code-01
   kind: lab
   title: windygridworld_main.cpp
-  location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main.cpp
   fingerprint: sha256:db019de6bec4c6e594251561ca4997f2238d9071fe5bd623785d51e914510f99
   available: true
   role: environment_or_existing_implementation
@@ -594,7 +594,7 @@ sources:
 - id: hw6-task
   kind: lab
   title: 任务描述.txt
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/任务描述.txt
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/任务描述.txt
   fingerprint: sha256:26c7a2c60d034b8734038681419dc10b52fd84567bab35a993a04f05799a31b6
   available: true
   role: assignment_requirements
@@ -604,7 +604,7 @@ sources:
 - id: hw6-env-01
   kind: lab
   title: Makefile
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/Makefile
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/Makefile
   fingerprint: sha256:6821e1586f26b1e4a500c433c89604481034801a1c54e6952608c3c0b5336036
   available: true
   role: environment_configuration
@@ -612,7 +612,7 @@ sources:
 - id: hw6-code-01
   kind: lab
   title: maze.hpp
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/maze.hpp
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/maze.hpp
   fingerprint: sha256:54049e97836a1ec2ac744fff54497589ed8462164944abefdc2b4833d9c5f5ac
   available: true
   role: environment_or_existing_implementation
@@ -620,7 +620,7 @@ sources:
 - id: hw6-code-02
   kind: lab
   title: maze_main.cpp
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/maze_main.cpp
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/maze_main.cpp
   fingerprint: sha256:18dec0e632dc03f56439058ea33139b2453575c49235fb71c36d3062da9502cf
   available: true
   role: environment_or_existing_implementation
@@ -628,7 +628,7 @@ sources:
 - id: hw6-code-03
   kind: lab
   title: plot_results.py
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/plot_results.py
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/plot_results.py
   fingerprint: sha256:39dc4bcef1438c5bc03d04dd8c7c6b2942044ba3c9321d7fd40e509c973e019d
   available: true
   role: environment_or_existing_implementation
@@ -636,7 +636,7 @@ sources:
 - id: hw6-readme-01
   kind: lab
   title: README.md
-  location: teaching_material/labs/hw6/hw6-maze/README.md
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/README.md
   fingerprint: sha256:dda5ef1161913c372cb2b2eb57284fea7e68e22b680a886890e87a6d5b97e099
   available: true
   role: workspace_instructions
@@ -644,7 +644,7 @@ sources:
 - id: hw6-report-01
   kind: lab
   title: 实验报告.md
-  location: teaching_material/labs/hw6/hw6-maze/实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/实验报告.md
   fingerprint: sha256:f3822ce701d61cbf67365585c6e4a9daadae98bcbeaf6b119227185a10bbba9d
   available: true
   role: existing_report
@@ -652,7 +652,7 @@ sources:
 - id: hw7-task
   kind: lab
   title: 任务描述.txt
-  location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/任务描述.txt
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/任务描述.txt
   fingerprint: sha256:c7237b64089fbf7dbe6d5a4af6cf198c4bbd88475885ed61b1d4cde53372cae9
   available: true
   role: assignment_requirements
@@ -663,7 +663,7 @@ sources:
 - id: hw7-code-01
   kind: lab
   title: discrete_cartpole.py
-  location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
   fingerprint: sha256:462e818b55243b4c3dbfd38956c2d7717d2effd13e8983c1ea2099e4612aba20
   available: true
   role: environment_or_existing_implementation
@@ -671,7 +671,7 @@ sources:
 - id: hw7-report-01
   kind: pdf_page
   title: hw7 实验报告.pdf
-  location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/hw7 实验报告.pdf
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/hw7 实验报告.pdf
   fingerprint: sha256:59bd548859e336c79516b4756487c714526e36abbf93023030d510f4de3e89d6
   available: true
   role: existing_report
@@ -680,7 +680,7 @@ sources:
 - id: hw7-env-01
   kind: lab
   title: requirements.txt
-  location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/requirements.txt
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/requirements.txt
   fingerprint: sha256:ea04b19c52ffe883fb68e9126f86358cb7de3a023acf07c62b88b57cb862b50b
   available: true
   role: environment_configuration
@@ -688,7 +688,7 @@ sources:
 - id: hw7-readme-01
   kind: lab
   title: README.md
-  location: teaching_material/labs/hw7/hw7-cartpole/README.md
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/README.md
   fingerprint: sha256:4f8223212b1a9307819c3ab594386105aecf9327845f9819b09e5fd4c6c7bbe7
   available: true
   role: workspace_instructions
@@ -696,7 +696,7 @@ sources:
 - id: hw7-code-02
   kind: lab
   title: discrete_cartpole.py
-  location: teaching_material/labs/hw7/hw7-cartpole/discrete_cartpole.py
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/discrete_cartpole.py
   fingerprint: sha256:220fe74643158a8e514687737842008b55e23e45b92a95a78957391d23c29df9
   available: true
   role: environment_or_existing_implementation
@@ -704,7 +704,7 @@ sources:
 - id: hw7-code-03
   kind: lab
   title: test_discrete_cartpole.py
-  location: teaching_material/labs/hw7/hw7-cartpole/test_discrete_cartpole.py
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/test_discrete_cartpole.py
   fingerprint: sha256:08642e05a00fa0464dc630cd82fc92e66289397184c1d87ee2543cb5d36c7e09
   available: true
   role: environment_or_existing_implementation
@@ -712,7 +712,7 @@ sources:
 - id: hw7-report-02
   kind: lab
   title: 实验报告.md
-  location: teaching_material/labs/hw7/hw7-cartpole/实验报告.md
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/实验报告.md
   fingerprint: sha256:89202b7ff0fcdc9ad145e79414dfec5f7152b871888990091e7c7fea88cb51bd
   available: true
   role: existing_report
@@ -720,7 +720,7 @@ sources:
 - id: hw6-summary
   kind: lab
   title: summary.csv
-  location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/results/summary.csv
+  location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/results/summary.csv
   fingerprint: sha256:9f2d173774e04609eb399075e823766a6b7672dc893d4a1c3eef73ee08bb9eb3
   available: true
   role: existing_result
@@ -728,7 +728,7 @@ sources:
 - id: hw7-main-config
   kind: lab
   title: config.json
-  location: teaching_material/labs/hw7/hw7-cartpole/results/main/config.json
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/config.json
   fingerprint: sha256:200dc98e28b750fb515835c853e5a06a04eb41c45a163da96c6efdb6e35dcdac
   available: true
   role: experiment_metadata
@@ -736,7 +736,7 @@ sources:
 - id: hw7-main-summary
   kind: lab
   title: summary.csv
-  location: teaching_material/labs/hw7/hw7-cartpole/results/main/summary.csv
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/summary.csv
   fingerprint: sha256:24f96c39f2f44bb5d89d6903fc8938b725c77f5f3e75dc0dae90700fac4d0154
   available: true
   role: existing_result
@@ -744,7 +744,7 @@ sources:
 - id: hw7-main-snapshot
   kind: lab
   title: source_snapshot.py
-  location: teaching_material/labs/hw7/hw7-cartpole/results/main/source_snapshot.py
+  location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/source_snapshot.py
   fingerprint: sha256:ee651fa17d75dc23a840e86ede6e39ea371be211034997353ffa0436a6baa1f0
   available: true
   role: training_source_snapshot

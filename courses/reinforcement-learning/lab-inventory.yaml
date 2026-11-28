@@ -10,1753 +10,1753 @@ skipped_directory_names:
 - __pycache__
 artifact_count: 322
 archives:
-- path: teaching_material/labs/hw2/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展.zip
   members: 5
   identical_content_files: 5
   archive_only_or_different: []
-- path: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展.zip
   members: 5
   identical_content_files: 5
   archive_only_or_different: []
-- path: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展.zip
   members: 4
   identical_content_files: 4
   archive_only_or_different: []
-- path: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展.zip
   members: 3
   identical_content_files: 3
   archive_only_or_different: []
-- path: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展.zip
   members: 10
   identical_content_files: 10
   archive_only_or_different: []
-- path: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展.zip
+- path: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展.zip
   members: 110
   identical_content_files: 110
   archive_only_or_different: []
-- path: teaching_material/labs/hw7/hw7-cartpole/hw7_cartpole_提交.zip
+- path: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/hw7_cartpole_提交.zip
   members: 136
   identical_content_files: 136
   archive_only_or_different: []
 files:
-- location: teaching_material/labs/.gitignore
+- location: courses/reinforcement-learning/materials/labs/.gitignore
   lab_id: null
   role: metadata_or_executable_not_run
   bytes: 8
   fingerprint: sha256:79f5cbbb1f9d9911c93bb5a422b92cfcdce33145e3cef0ff9871df11fcbac94a
-- location: teaching_material/labs/hw1/bandit.py
+- location: courses/reinforcement-learning/materials/labs/hw1/bandit.py
   lab_id: hw1
   role: environment_or_existing_implementation
   bytes: 2012
   fingerprint: sha256:443fb927ca9fb5b88dd5e47fb0a1db479f080b6e9e948a11d0c6b4bfc45d911d
   source_id: hw1-code-01
-- location: teaching_material/labs/hw1/bandit_comparison.png
+- location: courses/reinforcement-learning/materials/labs/hw1/bandit_comparison.png
   lab_id: hw1
   role: existing_experiment_artifact
   bytes: 93408
   fingerprint: sha256:fa900c3baf497f902f0d7de5aeda1427ef2e8b59b1ba3cd082a4d1306d19f7a1
-- location: teaching_material/labs/hw1/main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw1/main.cpp
   lab_id: hw1
   role: environment_or_existing_implementation
   bytes: 3928
   fingerprint: sha256:cf8ab8c3bc8803c5501cf942d8d545263857ec0823105d60ab6981ee14f3e926
   source_id: hw1-code-02
-- location: teaching_material/labs/hw1/tictactoe
+- location: courses/reinforcement-learning/materials/labs/hw1/tictactoe
   lab_id: hw1
   role: metadata_or_executable_not_run
   bytes: 33528
   fingerprint: sha256:e97b0d5ed74b3d60694c3eba0c4fb4586773e7c807ff81b4ec29c52540dfb61c
-- location: teaching_material/labs/hw1/tictactoe.hpp
+- location: courses/reinforcement-learning/materials/labs/hw1/tictactoe.hpp
   lab_id: hw1
   role: environment_or_existing_implementation
   bytes: 7097
   fingerprint: sha256:e7f00c1a608a2e0a70680a1133b2af78baa79bfc59e2d0a30e4508bf698805f4
   source_id: hw1-code-03
-- location: teaching_material/labs/hw1/作业要求.txt
+- location: courses/reinforcement-learning/materials/labs/hw1/作业要求.txt
   lab_id: hw1
   role: assignment_requirements
   bytes: 1442
   fingerprint: sha256:4e31bcb3dcc9688d7b42a80ede4d067cff5b706bcbd9638aab60e73afae55c02
   source_id: hw1-task
-- location: teaching_material/labs/hw1/第一部分实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw1/第一部分实验报告.md
   lab_id: hw1
   role: existing_report
   bytes: 1947
   fingerprint: sha256:0d6522e9778be67fac2a7dc20d79e1c15020396cf751fa272325c43b6a6636b1
   source_id: hw1-report-01
-- location: teaching_material/labs/hw1/第二部分实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw1/第二部分实验报告.md
   lab_id: hw1
   role: existing_report
   bytes: 3134
   fingerprint: sha256:d12a665e36b0e73542058949fa7331a54d2ab32825429281b17ebf1a33bd2d55
   source_id: hw1-report-02
-- location: teaching_material/labs/hw2/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展.zip
   lab_id: hw2
   role: duplicate_archive_skipped
   bytes: 187183
   fingerprint: sha256:a4f64f2f22c8f4a8fae1745901a8fa19e3680313a3d9862ff8e28d00b13735d7
-- location: teaching_material/labs/hw2/作业要求.txt
+- location: courses/reinforcement-learning/materials/labs/hw2/作业要求.txt
   lab_id: hw2
   role: assignment_requirements
   bytes: 336
   fingerprint: sha256:e33e69925a483cc52d9b5f286de3211be3efe5572d821bbd371700538861660a
   source_id: hw2-task
-- location: teaching_material/labs/hw2/实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw2/实验报告.md
   lab_id: hw2
   role: existing_report
   bytes: 5046
   fingerprint: sha256:be64c130d4dbb76491280db0366ed97385e215cb728fe994ccd3f10abcb4642f
   source_id: hw2-report-02
-- location: teaching_material/labs/hw2/2400012572吴宗展/gridworld.cpp
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/gridworld.cpp
   lab_id: hw2
   role: environment_or_existing_implementation
   bytes: 2733
   fingerprint: sha256:0f7326b720836b7373b5d85f592661c60278365be338364142d3020797b9d3d7
   source_id: hw2-code-01
-- location: teaching_material/labs/hw2/2400012572吴宗展/hw2 实验报告.pdf
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/hw2 实验报告.pdf
   lab_id: hw2
   role: existing_report
   bytes: 342027
   fingerprint: sha256:fde5b2dc0b93725ec1c611dc4c696cdbe00521b9c35800e61a58e9e8f48e6075
   source_id: hw2-report-01
-- location: teaching_material/labs/hw2/2400012572吴宗展/hw2实验结果.pdf
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/hw2实验结果.pdf
   lab_id: hw2
   role: existing_result
   bytes: 6889
   fingerprint: sha256:b89fda155c52c0e4f81763604573c6d9dc1d66c6ad8710efd651eae8e6bcd83a
   source_id: hw2-result-01
-- location: teaching_material/labs/hw2/2400012572吴宗展/main
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/main
   lab_id: hw2
   role: metadata_or_executable_not_run
   bytes: 16544
   fingerprint: sha256:c0d9bc8bd79c0baf8eb00ab39cb39f9bae270d1d43064dbf42716a6281646896
-- location: teaching_material/labs/hw2/2400012572吴宗展/main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw2/2400012572吴宗展/main.cpp
   lab_id: hw2
   role: environment_or_existing_implementation
   bytes: 1870
   fingerprint: sha256:b22770668301cac8f2bf28240df8ab464dbe03a5d51262845bdc06c2b233e4f9
   source_id: hw2-code-02
-- location: teaching_material/labs/hw3/实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw3/实验报告.md
   lab_id: hw3
   role: existing_report
   bytes: 2447
   fingerprint: sha256:32421f316309f3e44df9bc52d14ec153e0d58dafb080d8667f296748fd9d142a
   source_id: hw3-report-02
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展.zip
   lab_id: hw3
   role: duplicate_archive_skipped
   bytes: 126518
   fingerprint: sha256:3b8e0f16b48d3d61edd7422f6e476775eb1a09b2d69b29f330f8584b2be5ace9
-- location: teaching_material/labs/hw3/hw3-jackcarrental/README.md
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/README.md
   lab_id: hw3
   role: workspace_instructions
   bytes: 3538
   fingerprint: sha256:ef4ad8015c3789c11972d7f0509302596c4fd09e51d033a7381ca8553635cd92
   source_id: hw3-readme-01
-- location: teaching_material/labs/hw3/hw3-jackcarrental/result.txt
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/result.txt
   lab_id: hw3
   role: environment_configuration_or_auxiliary
   bytes: 2553
   fingerprint: sha256:77c65f14faeb1b2d4ca258ba2ad1ffc44bd1b0e7037d2b989d7cffa0dd5285ad
   source_id: hw3-result-02
-- location: teaching_material/labs/hw3/hw3-jackcarrental/任务描述.txt
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/任务描述.txt
   lab_id: hw3
   role: assignment_requirements
   bytes: 974
   fingerprint: sha256:3f12d13a2402ff47a931e02e73a2ec52518008a5640e3589b9bc46d4c407fa3b
   source_id: hw3-task
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3 实验报告.pdf
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3 实验报告.pdf
   lab_id: hw3
   role: existing_report
   bytes: 218817
   fingerprint: sha256:a59a574030e8e7a2f06d52309aad9252485a4d451ee60ce2e23f2181f9d1b7d6
   source_id: hw3-report-01
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3实验结果.pdf
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/hw3实验结果.pdf
   lab_id: hw3
   role: existing_result
   bytes: 12754
   fingerprint: sha256:e802cecf4ccc86aaa76d733dc2ed5c63373fb5430212ff28f7080b35963116e9
   source_id: hw3-result-01
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental
   lab_id: hw3
   role: metadata_or_executable_not_run
   bytes: 26960
   fingerprint: sha256:502d5bafa5257ec3609de982e94abd7b64a0a04d9a5c2bb19741b82736b598f7
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental.cpp
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/jackcarrental.cpp
   lab_id: hw3
   role: environment_or_existing_implementation
   bytes: 4954
   fingerprint: sha256:5fbd23fb45da0038bec6923e6742b12317fcbcf7cb00a54eec67f519f8b287f3
   source_id: hw3-code-01
-- location: teaching_material/labs/hw3/hw3-jackcarrental/2400012572吴宗展/main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw3/hw3-jackcarrental/2400012572吴宗展/main.cpp
   lab_id: hw3
   role: environment_or_existing_implementation
   bytes: 11302
   fingerprint: sha256:8eba322df28d74d36c4d794a0fef212561257de9b43ea927421e26e337462b6a
   source_id: hw3-code-02
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展.zip
   lab_id: hw4
   role: duplicate_archive_skipped
   bytes: 181243
   fingerprint: sha256:bd5477351335003707d468ff02030746bd815334a1685753d90266d1b818397e
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/blackjack
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/blackjack
   lab_id: hw4
   role: metadata_or_executable_not_run
   bytes: 26584
   fingerprint: sha256:7b41f4ca18bad6e8d6108dd595fc4df5ca48864f00ad5ad81aaab4453830da6e
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/soapbubble
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/soapbubble
   lab_id: hw4
   role: metadata_or_executable_not_run
   bytes: 27160
   fingerprint: sha256:a50e4fb9bdb77aae7be2c568f1014a04072a3076ec2fd8d8a5e500d0977ecd0d
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/任务描述.txt
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/任务描述.txt
   lab_id: hw4
   role: assignment_requirements
   bytes: 1070
   fingerprint: sha256:27bbd4885e55ac28195ee5aec86ddda9f643e8d7f532b7f3fe7daa19e4d33a64
   source_id: hw4-task
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack.hpp
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack.hpp
   lab_id: hw4
   role: environment_or_existing_implementation
   bytes: 8087
   fingerprint: sha256:59a577fb3784dbf14ace6aba44b64f7884ad33368a360026b2310acb8ec569d8
   source_id: hw4-code-01
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack_main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/blackjack_main.cpp
   lab_id: hw4
   role: environment_or_existing_implementation
   bytes: 7877
   fingerprint: sha256:211f55afcb55694b33af78e9be9127fff2fdc4f240af78c361b619abb7f00a1d
   source_id: hw4-code-02
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/hw4
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/hw4
     实验报告.pdf
   lab_id: hw4
   role: existing_report
   bytes: 327705
   fingerprint: sha256:e358e4c532aacbf61fd81ae2c8110b50810a7c5b5b2fc1c80dfce23fb2067ac9
   source_id: hw4-report-01
-- location: teaching_material/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/soapbubble_main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/2400012572吴宗展/soapbubble_main.cpp
   lab_id: hw4
   role: environment_or_existing_implementation
   bytes: 5990
   fingerprint: sha256:363246d8c6915865e81ac6595f313e515c7a93186993152d536e876f6a053e3c
   source_id: hw4-code-03
-- location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展.zip
   lab_id: hw5
   role: duplicate_archive_skipped
   bytes: 145308
   fingerprint: sha256:1e1a9f59f122c9ec1dc83de83ae5db0df5fb59a6efa11be5414c0e5893041d93
-- location: teaching_material/labs/hw5/hw5-windygridworld/任务描述.txt
+- location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/任务描述.txt
   lab_id: hw5
   role: assignment_requirements
   bytes: 321
   fingerprint: sha256:61630af2749ab13ba5567d11c08305b85ac99cdf5e8ea2c79a6a3ef571e15302
   source_id: hw5-task
-- location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展/hw5 实验报告.pdf
+- location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展/hw5 实验报告.pdf
   lab_id: hw5
   role: existing_report
   bytes: 246201
   fingerprint: sha256:2bf3004596e2e6405d16a1fc579d84ed1c487f6049df96a19058e0d183b71b40
   source_id: hw5-report-01
-- location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main
+- location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main
   lab_id: hw5
   role: metadata_or_executable_not_run
   bytes: 56016
   fingerprint: sha256:7d793b78bf67bcb412a92c18871704b6be282eb90ab413a559027c820e3f1b78
-- location: teaching_material/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw5/hw5-windygridworld/2400012572吴宗展/windygridworld_main.cpp
   lab_id: hw5
   role: environment_or_existing_implementation
   bytes: 8046
   fingerprint: sha256:db019de6bec4c6e594251561ca4997f2238d9071fe5bd623785d51e914510f99
   source_id: hw5-code-01
-- location: teaching_material/labs/hw6/hw6-maze/.gitignore
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/.gitignore
   lab_id: hw6
   role: metadata_or_executable_not_run
   bytes: 36
   fingerprint: sha256:98094cceb45919f3f3cfd8da714b04d87ba90fa121fdff36cbafec1b11e35cae
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展.zip
   lab_id: hw6
   role: duplicate_archive_skipped
   bytes: 262911
   fingerprint: sha256:6f6d6ce56b53e310845b9f926d4e19fe725e64d72f9de92212d9dad6a4f9a7ec
-- location: teaching_material/labs/hw6/hw6-maze/README.md
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/README.md
   lab_id: hw6
   role: workspace_instructions
   bytes: 2009
   fingerprint: sha256:dda5ef1161913c372cb2b2eb57284fea7e68e22b680a886890e87a6d5b97e099
   source_id: hw6-readme-01
-- location: teaching_material/labs/hw6/hw6-maze/实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/实验报告.md
   lab_id: hw6
   role: existing_report
   bytes: 6203
   fingerprint: sha256:f3822ce701d61cbf67365585c6e4a9daadae98bcbeaf6b119227185a10bbba9d
   source_id: hw6-report-01
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/Makefile
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/Makefile
   lab_id: hw6
   role: metadata_or_executable_not_run
   bytes: 261
   fingerprint: sha256:6821e1586f26b1e4a500c433c89604481034801a1c54e6952608c3c0b5336036
   source_id: hw6-env-01
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/maze
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/maze
   lab_id: hw6
   role: metadata_or_executable_not_run
   bytes: 52888
   fingerprint: sha256:2e46fdd841ee4b96cdb503688e7f7490afe30a6f15e53ab30a4e8b3edae27136
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/maze.hpp
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/maze.hpp
   lab_id: hw6
   role: environment_or_existing_implementation
   bytes: 4795
   fingerprint: sha256:54049e97836a1ec2ac744fff54497589ed8462164944abefdc2b4833d9c5f5ac
   source_id: hw6-code-01
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/maze_main.cpp
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/maze_main.cpp
   lab_id: hw6
   role: environment_or_existing_implementation
   bytes: 8164
   fingerprint: sha256:18dec0e632dc03f56439058ea33139b2453575c49235fb71c36d3062da9502cf
   source_id: hw6-code-02
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/plot_results.py
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/plot_results.py
   lab_id: hw6
   role: environment_or_existing_implementation
   bytes: 5339
   fingerprint: sha256:39dc4bcef1438c5bc03d04dd8c7c6b2942044ba3c9321d7fd40e509c973e019d
   source_id: hw6-code-03
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/任务描述.txt
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/任务描述.txt
   lab_id: hw6
   role: assignment_requirements
   bytes: 434
   fingerprint: sha256:26c7a2c60d034b8734038681419dc10b52fd84567bab35a993a04f05799a31b6
   source_id: hw6-task
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/results/blocking.png
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/results/blocking.png
   lab_id: hw6
   role: existing_experiment_artifact
   bytes: 121669
   fingerprint: sha256:bb369ca1c9f203d9515107c7e3179b60762adfc3d538f24bc34a3bb5c9b479fd
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/results/mazes.png
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/results/mazes.png
   lab_id: hw6
   role: existing_experiment_artifact
   bytes: 31460
   fingerprint: sha256:dfe8ee4d0835bd1040fd2b452e6836854a096a42ebbf7b332e97d72cda456450
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/results/shortcut.png
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/results/shortcut.png
   lab_id: hw6
   role: existing_experiment_artifact
   bytes: 111270
   fingerprint: sha256:c4b962c56dbc1af08f3cb8787cb4090a28ea11b1f58317fc1ddbe6d01b97047b
-- location: teaching_material/labs/hw6/hw6-maze/2400012572吴宗展/results/summary.csv
+- location: courses/reinforcement-learning/materials/labs/hw6/hw6-maze/2400012572吴宗展/results/summary.csv
   lab_id: hw6
   role: existing_experiment_artifact
   bytes: 688
   fingerprint: sha256:9f2d173774e04609eb399075e823766a6b7672dc893d4a1c3eef73ee08bb9eb3
   source_id: hw6-summary
-- location: teaching_material/labs/hw7/hw7-cartpole/.gitignore
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/.gitignore
   lab_id: hw7
   role: metadata_or_executable_not_run
   bytes: 41
   fingerprint: sha256:b0b18f5bf7184f205a45032e7a3034fffc852f9c6ad28ae26bb839e2893b5ddd
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展.zip
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展.zip
   lab_id: hw7
   role: duplicate_archive_skipped
   bytes: 2689940
   fingerprint: sha256:70e84cd5fca29b3495eb0ea48b43f5fc5017239fddbabf6c6167b5182a9e6376
-- location: teaching_material/labs/hw7/hw7-cartpole/README.md
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/README.md
   lab_id: hw7
   role: workspace_instructions
   bytes: 4097
   fingerprint: sha256:4f8223212b1a9307819c3ab594386105aecf9327845f9819b09e5fd4c6c7bbe7
   source_id: hw7-readme-01
-- location: teaching_material/labs/hw7/hw7-cartpole/discrete_cartpole.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/discrete_cartpole.py
   lab_id: hw7
   role: environment_or_existing_implementation
   bytes: 20272
   fingerprint: sha256:220fe74643158a8e514687737842008b55e23e45b92a95a78957391d23c29df9
   source_id: hw7-code-02
-- location: teaching_material/labs/hw7/hw7-cartpole/hw7_cartpole_提交.zip
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/hw7_cartpole_提交.zip
   lab_id: hw7
   role: duplicate_archive_skipped
   bytes: 2201606
   fingerprint: sha256:5fd7e3b34692ef8273ad242bc54496c964e1cbc68254973097b463981ac2c9d9
-- location: teaching_material/labs/hw7/hw7-cartpole/test_discrete_cartpole.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/test_discrete_cartpole.py
   lab_id: hw7
   role: environment_or_existing_implementation
   bytes: 6258
   fingerprint: sha256:08642e05a00fa0464dc630cd82fc92e66289397184c1d87ee2543cb5d36c7e09
   source_id: hw7-code-03
-- location: teaching_material/labs/hw7/hw7-cartpole/实验报告.md
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/实验报告.md
   lab_id: hw7
   role: existing_report
   bytes: 5264
   fingerprint: sha256:89202b7ff0fcdc9ad145e79414dfec5f7152b871888990091e7c7fea88cb51bd
   source_id: hw7-report-02
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
   lab_id: hw7
   role: environment_or_existing_implementation
   bytes: 20355
   fingerprint: sha256:462e818b55243b4c3dbfd38956c2d7717d2effd13e8983c1ea2099e4612aba20
   source_id: hw7-code-01
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/hw7 实验报告.pdf
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/hw7 实验报告.pdf
   lab_id: hw7
   role: existing_report
   bytes: 999209
   fingerprint: sha256:59bd548859e336c79516b4756487c714526e36abbf93023030d510f4de3e89d6
   source_id: hw7-report-01
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/requirements.txt
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/requirements.txt
   lab_id: hw7
   role: environment_configuration_or_auxiliary
   bytes: 68
   fingerprint: sha256:ea04b19c52ffe883fb68e9126f86358cb7de3a023acf07c62b88b57cb862b50b
   source_id: hw7-env-01
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/任务描述.txt
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/任务描述.txt
   lab_id: hw7
   role: assignment_requirements
   bytes: 815
   fingerprint: sha256:c7237b64089fbf7dbe6d5a4af6cf198c4bbd88475885ed61b1d4cde53372cae9
   source_id: hw7-task
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/config.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/config.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1248
   fingerprint: sha256:7493ab0c3022e9bea8aa0014f182aa3d1ee2a4752b28679f572913f2b3dcff4c
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/final_comparison.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/final_comparison.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 42148
   fingerprint: sha256:d52e9a516c217f4a5b59109dd2d45aaf0b4eb1f786b3b653a6e6ab286fd16068
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/individual_seed_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/individual_seed_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 585668
   fingerprint: sha256:abc65588d00ae6bdd067ca2a0cbdb11c35c59a757a7cc81649cd3bdd2f4d5f95
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/learning_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/learning_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 410319
   fingerprint: sha256:7125a9921900e156895e8c227974895116636366d793faf9f97e913ce3d3c6f0
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/source_snapshot.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/source_snapshot.py
   lab_id: hw7
   role: training_snapshot
   bytes: 20355
   fingerprint: sha256:462e818b55243b4c3dbfd38956c2d7717d2effd13e8983c1ea2099e4612aba20
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/summary.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/summary.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 494
   fingerprint: sha256:24f96c39f2f44bb5d89d6903fc8938b725c77f5f3e75dc0dae90700fac4d0154
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1478
   fingerprint: sha256:fb6572a70e987f4e796e7f809eed925158ed61dd39324fe0466ef135abc5d01a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1812
   fingerprint: sha256:a457bc9c767a28e4196fa078f360d0fb43eb78295de2e7464410135be65b3cd4
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:fc77f90a8a883f31df524b0ce3455ab2f7ca286888612e893d76a5708e146ea9
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 12250
   fingerprint: sha256:1aeb19637db6ad185f0af5d5fa93fe91b4f6087516ad9832afcebeafba737d64
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 89275
   fingerprint: sha256:c776824248f7b4ec683a059715fa439d6d08d36d197b8ac1764408393b9027a7
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1547
   fingerprint: sha256:fd5b85545262b902c58711dbbb35fa3ed9308a442c256f94ed40107c2eacdda6
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1812
   fingerprint: sha256:96e2266c59e0e11294e02204282d2bbe48b25ffe92915822b2e5e2f3c4b27928
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 259
   fingerprint: sha256:e3b6a9c279d9a29ae50bd1dcba788e3e216ff09cfab467579949f7069cd43afe
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 15387
   fingerprint: sha256:dfaeac51bac0e232bcaf4537d66fbf0f93067cc50966480794d27cc0d4495c16
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 96470
   fingerprint: sha256:251262115b55c9fc962f1978b903c713a8db2605230efc6fd6b859006cff22c1
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1551
   fingerprint: sha256:2ca2f1f20dcb66af57f0870a45e10a2a0dfee89dcee9f014eb1afdceeb41ae95
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:eaca4108b7812918347d529cf1a4f6c8f2b8745030091d8a32334268dc6c98d2
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:69afcadba61b688aeb77f5f577b43f24b4a1f8f427b108844ead9f540e8f1e75
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 15090
   fingerprint: sha256:66f9a3e72b9430e3048f49fd3d216aec0d7e6c639e3b11f8d8344e704dd7d15d
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 107596
   fingerprint: sha256:7cb6978ff82d4d6ae5907b580ae97932f1d79ea7f36e9d422cac568dea0c8dd0
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1490
   fingerprint: sha256:fbdd67870d7e6d6e81144637843a1e32200f20c5976dd225a5b1fc08651522ae
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1813
   fingerprint: sha256:6fd13a104acafe3e9d3b2929daa19fae1e5f581d2906caf09fb5506eb51dbb09
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 260
   fingerprint: sha256:bcf385e0ea139e2499e4a108ca4437b20dc8010c3bdd8765125548a89b86d873
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 13546
   fingerprint: sha256:884559f063cb5fa5fe7ead7f181d13e2a20f9322ae9dd29d90c208c9f33ee8d6
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 95535
   fingerprint: sha256:ffc8e2204429c94db173614dacd8d31377c14d40f7220857e29f7f5b8faa0613
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1454
   fingerprint: sha256:a0ac16dc5feb1428c2c3cab4be51e5e0e0124487ed2b05454d98009964250a16
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:eb5b95aac7d58d7f0457419d09f8f27377e297331cf3a066c07265a1e53112be
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:a242cd25be683502c13b850830424e4093850f3f5970dfe567a26a61213bd137
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11056
   fingerprint: sha256:dcc3498faa4842ccfa9f5e301045cd83929eb4ab59877b864ad937021121320d
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 73350
   fingerprint: sha256:8be9778cc113954f84afa420ebc0ff7fe214195a6d93b957e28fea800d4dff03
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1497
   fingerprint: sha256:7f324a3e6e904f874441ce97046fc6c21d349e468a8d72f2cc523c745b11f1d8
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1791
   fingerprint: sha256:7f788fa8c9f9410d15f591b97e63f75df2ea2c6fe0c81766d9175f2f06f9fc25
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 246
   fingerprint: sha256:a6328681a1ce38ccfc1f5e1457f85adffd1c46fb1eff1c4c2eb131e429082575
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9322
   fingerprint: sha256:bf9864ecd6a4477bdded21e135cd0985300dd1cff196ce7afba31246cfc43e50
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 220450
   fingerprint: sha256:40b8bf7af44e129c314a507bc738a6b13f2659cafcadccf918f2c8e814127ca9
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1521
   fingerprint: sha256:8f8754b47194419d2298eabdf5dac387d4da7991de63b86826ce971bcc97240f
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:000c2da20fcb9b330601fad7560bd011ffb723f3b15626fb5941d01f62b4aa74
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 247
   fingerprint: sha256:9681cdd9a1abebc06c627a05b4941dfa1c546fed60e38b9529de2e0347dd1045
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11248
   fingerprint: sha256:fa7fb616b31fac72721ef585ac55fee8c74b097a0a0453cbb012897e8319617b
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 105532
   fingerprint: sha256:8b7a86581aab91484d25234a091ebb286502335cd69bb06e9e31447e00480b9c
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1231
   fingerprint: sha256:6035a4de69def4ebe5f4af4604bb03120e28bdf3968e46924da3cac834520e05
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4460c088d20f2214d61ca850522bdbbedd7ce3f8d651a1d2a53ef0a2e03103f5
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 241
   fingerprint: sha256:4833e07f114e3deb47393b63bbb6ae6c647388725b69a4b59dba29beccad94b9
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 7159
   fingerprint: sha256:4c7c1673ec089a93edc5165821fa6a2c6a5add1610d9a214f9b7f4d13d6c8d58
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 100445
   fingerprint: sha256:cf1929233599a7699f9d78ae53b0f371cc86b857254b7481abc24fec40dd2d43
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1536
   fingerprint: sha256:c89501011a26747b8b355c31e42d26234b7d97547203cf00a1781704f2d5e391
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1813
   fingerprint: sha256:f30b224e32537f8583c3a01c5adfdf41e42cac0718b44d6166ed320d50704e4f
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 246
   fingerprint: sha256:0d1cdb0169674d0266d528c5ffb3d69baadb3d49f852658c0a352d4c18f197eb
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9905
   fingerprint: sha256:49481566adad38e3066b25592945bc9d9615e15472f26c81bc3b10814f3d3ff6
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 165397
   fingerprint: sha256:84d0f8bd8a96fafb15a781790501ccd5b144d55a703ed8999acd4e883487a8e3
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1513
   fingerprint: sha256:cccdc52685e1434b90284d68eb376b0591fba7b29d8a388530c72171d8a4d9b2
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:5a856c58588df0de6a07a401a0a472d19012c00f012adefd691eba9303e4478f
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:d00bc2084e29360f1bb0b79ad0829ed16c681791badd5871b5d6fd98bfa46925
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11688
   fingerprint: sha256:3a6500a0d4c949c6df44de06f3206805ebed2dc450b792b2ae4e6e796ab72e40
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 93215
   fingerprint: sha256:1c7fc553e03612862a273fe5c02ed244c6629c19b5af047836f26dd7492607ed
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1421
   fingerprint: sha256:985f39af70447d178862ced27c22eb063e526f8302bbec04721b215438119538
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4460c088d20f2214d61ca850522bdbbedd7ce3f8d651a1d2a53ef0a2e03103f5
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 231
   fingerprint: sha256:60afc713da47d1318a895293188d83e0df13731366948a106d6b1774b58388c8
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9678
   fingerprint: sha256:0ee56ab80217d8ff467efae1b10f504a5850ac0436374737ddb59c02a9fcf417
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 76238
   fingerprint: sha256:f7019bc8c90f34979be4e525e832fe4172feceae238f1869709f74ab424e567b
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1320
   fingerprint: sha256:0aefe779c50080aec98a689c04ec9d3ac624a127f3d2a1f04ebd14618e51043c
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1811
   fingerprint: sha256:f5e54f0b9888d6f419648b6b2e1dc1fbd90549ba0c67717ba51b10c1309a6d36
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:b8ef314452b2fc691e0cb4ea4eff0a13d02e9e5c801344e9713c92e32cbe7340
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9579
   fingerprint: sha256:69dc55b08dfac9b0d95cb4342dc57d9fd13f6a0e7089e45b383df9caef96ff1a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 78343
   fingerprint: sha256:1e152603631f22fdeae6c28ebc4480648b739f177c112781dfb96364c96fd8d7
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1322
   fingerprint: sha256:18f718f03d54245b3bb4a86d5da8e8b2fcd1c672c58330eba58e83e09e2b18ef
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:3a662a22d2f528f5409a45ae8a26cbf9cb38d6af20d449ff533143365ba9d214
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:0f3cd401e1b5e84757f8dc0f325fcad0fc8e1ecaae30d461619e231f7dd17bdb
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9875
   fingerprint: sha256:3c9554ba6f65966aa4f39f4d28ea6e3c09fbaee1ba47f090848284d4ea9182a4
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 71793
   fingerprint: sha256:7e638d6097cdfde80ae579b17794b270f412073166f9ceaf226dda7c7c98ca56
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1458
   fingerprint: sha256:86d90b8fa1e512c901262dddeb672d8bb0024ae9b4e6c4d1dd694fbe02a02e0b
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:ea2ff218880f1275e858d1666f4223eccafe5a094a2e526ad350b8167223bcf8
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:fd37dcf07ab287f176e64249a7d4d909fd11dc89c4522d1becdf5d50ec54e093
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11778
   fingerprint: sha256:7705a05e16f825b1e4b92fb10a8edd1c5b4a8c33be641dca5b927df482e89398
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 89974
   fingerprint: sha256:6005cddd6b32cefeb600afa514f7f9c6b6c347db75c3e9b402ba98810aeddbfa
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1361
   fingerprint: sha256:ff2c30392b3d4361381b43246177cd1b0d6e13e98d70eef80bf42f6e197a09fb
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4d33226dca7d66567ffcca5ecd0de19e72e642c9b09ce1b8c2896f0fb21d707e
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 254
   fingerprint: sha256:92f00e352b7d85f977487edbfa7a30a03efb521fffa93b180c183dc22e553c51
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10858
   fingerprint: sha256:fd9f646a823fad20bb774985073c6f7cda979b7a76a89fa1738e0d1f4ad6aa6b
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 73446
   fingerprint: sha256:0e477d626eae942583d93996d50f28e89417bad607032c249890393baa7b2c3a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1384
   fingerprint: sha256:67dce49e6a7845bc7ef973045801d64625f72503f92b136f5a9cbc731a03e711
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:f342487095de1cc83592a92b7fdbbce1b79f2a1b51b277036d9c84c395e5be5c
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:c7ac47820f2d86ef30918a15e1cb4fe9db26b81d5bc027e76e78119cbfa538aa
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11362
   fingerprint: sha256:6845c9e99715c3e7d04535055770fd69fa19973e7ac1a1c7335988ec024a1e1b
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 72822
   fingerprint: sha256:dc2088f78b93efe261aa2def08a6e7213d0ec07a2cd2b409c503dd9de4706c24
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1375
   fingerprint: sha256:f94572253bdf97755be4fb14d9beff8a09c5a4a33978ff993a53f4a0c7aecb39
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:5ba0cbd49222d36ee9648c3a567fd2ac2d9d82852f4fe79f6005c2f9fb3c5779
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 259
   fingerprint: sha256:a6a2f533bf92f4fbba300936a94949fb57acde50b8c595a3fae2fb62758b918f
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10672
   fingerprint: sha256:8fd53fcae1888b58154dfe2482ea7e621c345a57ab85cdd0463d996a28ea6ba6
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75468
   fingerprint: sha256:5be44c6bc2a5f4eeaf248284fa6ec87590ca8fd57c842f529f73ac58e1bbe080
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1371
   fingerprint: sha256:c471f10838cf29f843ee7db6b6b8201d9e46be28315a40097b8c9ef81631a91a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:2bd3c2a748ebb05efef5dadf927c70a03e4219400fb70bc303852d6dc354b644
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:26000b90d27941e54fed1424180fe04a22e3cef66a0a03b6ec48193884d22ff7
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11707
   fingerprint: sha256:cefbc46cdaec91d8e907dbe48c44e80c27b679d8bf6bc300c11764b81dfef13c
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75929
   fingerprint: sha256:5de050d227ec18ae6fe8614213228e21a21bc67b5cfddf5fe4e365f151f7db33
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1421
   fingerprint: sha256:4f27535859068a9786757d77a8e24b73b82c66d394cc1b153633efcb914ad5f6
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1774
   fingerprint: sha256:3f9b28497272477ed532a15f5159c1f5cb1670039c6e1670863ef9b617e27122
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:8af3c2d12e881a393ca425b97defb9df28e85f2460b80b71969033001255b1be
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11921
   fingerprint: sha256:2f803b19f5e150df2558c4dd0f4ca39c83c65cd7f3f45b735f25af85c96730e4
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 83118
   fingerprint: sha256:53dc4e65c79ac83c14b35dc8ac5e15f53f05c69ddfa8408571e1646315927568
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1418
   fingerprint: sha256:6a74449db37af42df69e60eb942532130a566acfa3f24a8f2d80085c1c1fc21a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:c590d7c67536bf5ab993f4108793f6aa7fd17cb1b454eb3665a0479aaf48d76a
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 246
   fingerprint: sha256:4d38ce6d6039caf3daa413559c312ce7abc83c5a275847f185058cadb7b82136
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10457
   fingerprint: sha256:7478b94c8a897234ab8cd32da3b7ce0ee1cfce0aa5beab86a0d0d6a76badceca
-- location: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 82869
   fingerprint: sha256:ac707b65199032ea29bbeef70aff488db297b431c7f69ed28cb7f2ba2762a784
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/config.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/config.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1241
   fingerprint: sha256:200dc98e28b750fb515835c853e5a06a04eb41c45a163da96c6efdb6e35dcdac
   source_id: hw7-main-config
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/final_comparison.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/final_comparison.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 42174
   fingerprint: sha256:361c5ad467c95c4bee4accd25ea779c61c365d765cd0698ff2fc8cb2acd1dd0b
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/individual_seed_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/individual_seed_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 583386
   fingerprint: sha256:6894793ac809d4aa3c506de14d76995dc51c9c2ad2a639e9cde225d9dbbd7ca4
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/learning_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/learning_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 409248
   fingerprint: sha256:09507c5bab29c0623a6a8cae1d811cfa95518ea3e6703fac6df3d9b37cbde7b4
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/source_snapshot.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/source_snapshot.py
   lab_id: hw7
   role: training_snapshot
   bytes: 18653
   fingerprint: sha256:ee651fa17d75dc23a840e86ede6e39ea371be211034997353ffa0436a6baa1f0
   source_id: hw7-main-snapshot
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/summary.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/summary.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 494
   fingerprint: sha256:24f96c39f2f44bb5d89d6903fc8938b725c77f5f3e75dc0dae90700fac4d0154
   source_id: hw7-main-summary
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/summary.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed0/evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/summary.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1478
   fingerprint: sha256:fb6572a70e987f4e796e7f809eed925158ed61dd39324fe0466ef135abc5d01a
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed0/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1812
   fingerprint: sha256:a457bc9c767a28e4196fa078f360d0fb43eb78295de2e7464410135be65b3cd4
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed0/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:82991d7a495cfd13fcac576c5f59b89553fc1f0e9c469488df948fd1aeb02389
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 12250
   fingerprint: sha256:1aeb19637db6ad185f0af5d5fa93fe91b4f6087516ad9832afcebeafba737d64
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed0/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 89281
   fingerprint: sha256:57a6c0edf363734623e76f7f57fa04a40e5a8d00f5e98d25ed57963922b2ef3a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1547
   fingerprint: sha256:fd5b85545262b902c58711dbbb35fa3ed9308a442c256f94ed40107c2eacdda6
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed1/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1812
   fingerprint: sha256:96e2266c59e0e11294e02204282d2bbe48b25ffe92915822b2e5e2f3c4b27928
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed1/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 259
   fingerprint: sha256:d52f864a9da730f4b2c132e81747f9749193fc829cca9a4fe4607e725591c7d0
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 15387
   fingerprint: sha256:dfaeac51bac0e232bcaf4537d66fbf0f93067cc50966480794d27cc0d4495c16
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed1/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 96468
   fingerprint: sha256:e20e43ab2315c3e85015de69beee7f697f1a9204e6ce4f69140d8856ffc23db2
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1551
   fingerprint: sha256:2ca2f1f20dcb66af57f0870a45e10a2a0dfee89dcee9f014eb1afdceeb41ae95
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed2/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:eaca4108b7812918347d529cf1a4f6c8f2b8745030091d8a32334268dc6c98d2
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed2/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:7fcf79c310b29c847da436f6c71ddc19df69efb6cdd2c6a869fe4ca6cefc1c39
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 15090
   fingerprint: sha256:66f9a3e72b9430e3048f49fd3d216aec0d7e6c639e3b11f8d8344e704dd7d15d
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed2/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 107588
   fingerprint: sha256:2c8d1840cd3064ce3ed6c54e0ab61861c0aa43452ec57563cea33c785cca989f
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1490
   fingerprint: sha256:fbdd67870d7e6d6e81144637843a1e32200f20c5976dd225a5b1fc08651522ae
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed3/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1813
   fingerprint: sha256:6fd13a104acafe3e9d3b2929daa19fae1e5f581d2906caf09fb5506eb51dbb09
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed3/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 260
   fingerprint: sha256:1047b58957ef1418eeaf3126dbfed46c07715daf1a590d5a121b4875f32c1538
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 13546
   fingerprint: sha256:884559f063cb5fa5fe7ead7f181d13e2a20f9322ae9dd29d90c208c9f33ee8d6
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed3/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 95523
   fingerprint: sha256:1d6a90697c89684fd3ed05d2d52652cf2310c727a5bba713df44dfad892b0114
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1454
   fingerprint: sha256:a0ac16dc5feb1428c2c3cab4be51e5e0e0124487ed2b05454d98009964250a16
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed4/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:eb5b95aac7d58d7f0457419d09f8f27377e297331cf3a066c07265a1e53112be
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed4/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:b553d07b9f61198bd0f6d7c8d99a0708da2206461fae73c8cee4efcc5e01157a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11056
   fingerprint: sha256:dcc3498faa4842ccfa9f5e301045cd83929eb4ab59877b864ad937021121320d
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n10_seed4/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n10_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n10_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 73351
   fingerprint: sha256:2309334ead3e2954a073b81c417d5edd9fb395da4a51d8ab4aef9dba3f02e2ed
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1497
   fingerprint: sha256:7f324a3e6e904f874441ce97046fc6c21d349e468a8d72f2cc523c745b11f1d8
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed0/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1791
   fingerprint: sha256:7f788fa8c9f9410d15f591b97e63f75df2ea2c6fe0c81766d9175f2f06f9fc25
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed0/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 246
   fingerprint: sha256:5f392016e543acd0835d750872f2e13ed9ffcbd0d086d776ce66810089488a5c
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9322
   fingerprint: sha256:bf9864ecd6a4477bdded21e135cd0985300dd1cff196ce7afba31246cfc43e50
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed0/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 220449
   fingerprint: sha256:170e2f4a6f86f8577c1b40d663f2be736f819b123299c45b3414e0838bf5d0de
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1521
   fingerprint: sha256:8f8754b47194419d2298eabdf5dac387d4da7991de63b86826ce971bcc97240f
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed1/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:000c2da20fcb9b330601fad7560bd011ffb723f3b15626fb5941d01f62b4aa74
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed1/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 247
   fingerprint: sha256:8ba08419903d6469856c72b65b76bfdf7831a1c7d61d750764e5c7cc55392535
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11248
   fingerprint: sha256:fa7fb616b31fac72721ef585ac55fee8c74b097a0a0453cbb012897e8319617b
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed1/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 105530
   fingerprint: sha256:bec0ff752b3e0ae19d77179e9c390f11342ae78f4f31fa98842f0745d3480e2b
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1231
   fingerprint: sha256:6035a4de69def4ebe5f4af4604bb03120e28bdf3968e46924da3cac834520e05
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed2/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4460c088d20f2214d61ca850522bdbbedd7ce3f8d651a1d2a53ef0a2e03103f5
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed2/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 241
   fingerprint: sha256:1f221b73272b17f2583a5d216f8d5e2cdfc150f1dd9216ea9146072b804960d6
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 7159
   fingerprint: sha256:4c7c1673ec089a93edc5165821fa6a2c6a5add1610d9a214f9b7f4d13d6c8d58
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed2/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 100434
   fingerprint: sha256:0269a4d1c1a13e6cead7c74e2f9e52a08081037d394757b8a823d7401e564e30
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1536
   fingerprint: sha256:c89501011a26747b8b355c31e42d26234b7d97547203cf00a1781704f2d5e391
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed3/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1813
   fingerprint: sha256:f30b224e32537f8583c3a01c5adfdf41e42cac0718b44d6166ed320d50704e4f
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed3/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 246
   fingerprint: sha256:59e170fafedae4ec3233e94509eda35017734123998145cdb6d22c6db2b1a713
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9905
   fingerprint: sha256:49481566adad38e3066b25592945bc9d9615e15472f26c81bc3b10814f3d3ff6
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed3/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 165401
   fingerprint: sha256:fc65aa2f0f947d3b5680536fbe544dc2adc6fc3ffd37f93aaee8bef1edf3d3bb
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1513
   fingerprint: sha256:cccdc52685e1434b90284d68eb376b0591fba7b29d8a388530c72171d8a4d9b2
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed4/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:5a856c58588df0de6a07a401a0a472d19012c00f012adefd691eba9303e4478f
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed4/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:99d7a51b9317ef0936784eddb1cfb96a44b864de1cfbe9a048d15043f4a1941a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11688
   fingerprint: sha256:3a6500a0d4c949c6df44de06f3206805ebed2dc450b792b2ae4e6e796ab72e40
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n1_seed4/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n1_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 93228
   fingerprint: sha256:7c674d39e457bd8a3cb99a0997d1611764d496aecaece58ffc2371bf6f901944
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1421
   fingerprint: sha256:985f39af70447d178862ced27c22eb063e526f8302bbec04721b215438119538
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed0/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4460c088d20f2214d61ca850522bdbbedd7ce3f8d651a1d2a53ef0a2e03103f5
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed0/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n1_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 231
   fingerprint: sha256:76c6c6537362069f72800e4ec098874b085a8200914dbc1e171105d91d5d5812
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9678
   fingerprint: sha256:0ee56ab80217d8ff467efae1b10f504a5850ac0436374737ddb59c02a9fcf417
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed0/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 76234
   fingerprint: sha256:7ee1b728784f9c9911644c8625326ff58931f8d53c97c6fce4e96ccfbe75ff61
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1320
   fingerprint: sha256:0aefe779c50080aec98a689c04ec9d3ac624a127f3d2a1f04ebd14618e51043c
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed1/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1811
   fingerprint: sha256:f5e54f0b9888d6f419648b6b2e1dc1fbd90549ba0c67717ba51b10c1309a6d36
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed1/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:994afd0368a9d329137322c3f27fca59485108ca52c9f3b9a82a56618aae1aca
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9579
   fingerprint: sha256:69dc55b08dfac9b0d95cb4342dc57d9fd13f6a0e7089e45b383df9caef96ff1a
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed1/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 78348
   fingerprint: sha256:6d20dfb86fc4549a110a363f96a2bc12749d251099f416fcb0b4796398003087
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1322
   fingerprint: sha256:18f718f03d54245b3bb4a86d5da8e8b2fcd1c672c58330eba58e83e09e2b18ef
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed2/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:3a662a22d2f528f5409a45ae8a26cbf9cb38d6af20d449ff533143365ba9d214
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed2/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:4edbf12934fa880306da39116a9392ad198cac612a2165e6e614d5f1e4d748fe
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9875
   fingerprint: sha256:3c9554ba6f65966aa4f39f4d28ea6e3c09fbaee1ba47f090848284d4ea9182a4
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed2/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 71800
   fingerprint: sha256:11c209c6d1d0e09d5e3c2a0dc7d39affa453187463f4bf26980c05a76827e162
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1458
   fingerprint: sha256:86d90b8fa1e512c901262dddeb672d8bb0024ae9b4e6c4d1dd694fbe02a02e0b
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed3/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:ea2ff218880f1275e858d1666f4223eccafe5a094a2e526ad350b8167223bcf8
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed3/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:b259df437ec7945a3e88bdcfbf0fc485712095f5e696970109baeeafb4b4188f
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11778
   fingerprint: sha256:7705a05e16f825b1e4b92fb10a8edd1c5b4a8c33be641dca5b927df482e89398
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed3/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 89979
   fingerprint: sha256:b83a0eddacac5d13a287d6fe903153e6f92c78c9e6442e8fccb8a8e04f73975c
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1361
   fingerprint: sha256:ff2c30392b3d4361381b43246177cd1b0d6e13e98d70eef80bf42f6e197a09fb
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed4/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:4d33226dca7d66567ffcca5ecd0de19e72e642c9b09ce1b8c2896f0fb21d707e
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed4/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 256
   fingerprint: sha256:080008996eee56b9142ce9f33a16d2a3512cc6fa7030fcab3916f6bc9ee57fea
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10858
   fingerprint: sha256:fd9f646a823fad20bb774985073c6f7cda979b7a76a89fa1738e0d1f4ad6aa6b
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n3_seed4/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n3_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n3_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 73445
   fingerprint: sha256:6cdc79e33c192f67323ad7b1b72c50d63ba9c8dc3be874019ea6eaac83de5420
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed0/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1384
   fingerprint: sha256:67dce49e6a7845bc7ef973045801d64625f72503f92b136f5a9cbc731a03e711
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed0/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed0/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:f342487095de1cc83592a92b7fdbbce1b79f2a1b51b277036d9c84c395e5be5c
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed0/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed0/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:336bd10341dda8fd7cc1c88a8c2864d8ba351ee54f869faa51573b429527186d
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed0/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11362
   fingerprint: sha256:6845c9e99715c3e7d04535055770fd69fa19973e7ac1a1c7335988ec024a1e1b
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed0/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed0/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed0/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 72822
   fingerprint: sha256:0442b552e66d1f13b45d9693ed700eeb95355286d098558e3a44b3eea9d86fce
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed1/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1375
   fingerprint: sha256:f94572253bdf97755be4fb14d9beff8a09c5a4a33978ff993a53f4a0c7aecb39
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed1/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed1/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:5ba0cbd49222d36ee9648c3a567fd2ac2d9d82852f4fe79f6005c2f9fb3c5779
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed1/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed1/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:9576ea73dfc95b1a7e2bf47a66a604fef7a20f63fe8ab294b14fc43f8289d10b
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed1/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10672
   fingerprint: sha256:8fd53fcae1888b58154dfe2482ea7e621c345a57ab85cdd0463d996a28ea6ba6
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed1/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed1/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed1/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75478
   fingerprint: sha256:a152f4f5e9265d0d3b5e16f5f120c79f764c235d89545c29ebbbec0d48e3fe25
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed2/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1371
   fingerprint: sha256:c471f10838cf29f843ee7db6b6b8201d9e46be28315a40097b8c9ef81631a91a
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed2/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed2/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:2bd3c2a748ebb05efef5dadf927c70a03e4219400fb70bc303852d6dc354b644
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed2/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed2/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 258
   fingerprint: sha256:ac4db01308fcac0718f215dea8bfdd67c07ded43a268bf2c11fc080355fc9627
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed2/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11707
   fingerprint: sha256:cefbc46cdaec91d8e907dbe48c44e80c27b679d8bf6bc300c11764b81dfef13c
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed2/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed2/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed2/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75932
   fingerprint: sha256:2a1abcb074a7c7b3ab03756b63ce79997703a9a5fb7fafbf61fb5866a0268c66
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed3/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1421
   fingerprint: sha256:4f27535859068a9786757d77a8e24b73b82c66d394cc1b153633efcb914ad5f6
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed3/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed3/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1774
   fingerprint: sha256:3f9b28497272477ed532a15f5159c1f5cb1670039c6e1670863ef9b617e27122
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed3/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed3/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 257
   fingerprint: sha256:9e89e66ae4b1f8b8fa686e02befc729fefd290f62facee286d9293c4630883a6
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed3/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 11921
   fingerprint: sha256:2f803b19f5e150df2558c4dd0f4ca39c83c65cd7f3f45b735f25af85c96730e4
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed3/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed3/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed3/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 83121
   fingerprint: sha256:1ff434abeb9c8214a4b21284d99389a198bfd9f6cb051477b18c7919952f3876
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed4/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1418
   fingerprint: sha256:6a74449db37af42df69e60eb942532130a566acfa3f24a8f2d80085c1c1fc21a
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed4/final_evaluation.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed4/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1817
   fingerprint: sha256:c590d7c67536bf5ab993f4108793f6aa7fd17cb1b454eb3665a0479aaf48d76a
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/final_evaluation.csv
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed4/metrics.json
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed4/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 247
   fingerprint: sha256:9514736c539c5e21fa7413799eef49f730f71c9cfa0cbe3d57ffb9804983cb98
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed4/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10457
   fingerprint: sha256:7478b94c8a897234ab8cd32da3b7ce0ee1cfce0aa5beab86a0d0d6a76badceca
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/q_table.npz
-- location: teaching_material/labs/hw7/hw7-cartpole/results/main/n5_seed4/training.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/reproduction/n5_seed4/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/main/n5_seed4/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 82871
   fingerprint: sha256:6c7b2eb7394b5176e5f18990b73f0035fb6c97f07db70db104a0dac5303d2664
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/config.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/config.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1046
   fingerprint: sha256:13286f15812985dbf6c8757ebb7a4d308b086ef3b8f0f61c512edac217765320
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/final_comparison.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/final_comparison.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 37378
   fingerprint: sha256:737bb6af4405c4edb1323715a7e53e92344feeecb2654e25b63bb3545762c869
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/learning_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/learning_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 179854
   fingerprint: sha256:f4e221b3117656d91a092f0d491f95f482a416d707ad17a8d406fa0d00941dd1
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/summary.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/summary.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 311
   fingerprint: sha256:196cd9c0f94ab381f47fe318d09794a6ca4a3efe1475fa9638c2f8eb43314f05
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 578
   fingerprint: sha256:119dd56a6ee3c650f542a36d088919793d489651e60989cccd0c6a22ed7ea99b
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 376
   fingerprint: sha256:37fc7bf252f551d219a5b6c300cd2ed1f0c854084826445382e64d961961b8f1
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 247
   fingerprint: sha256:69b5d48aa62aa13f0b4184109bac3cc73ac49d0a1a2c830054670bc189ea5213
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 10084
   fingerprint: sha256:1f1bcbb9f832cdaae2b19fe1f90503c39a3187f1dd11ab281080404fa4b1f590
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n10_seed99/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 44445
   fingerprint: sha256:847f5c93bf1721c1b36db481851629b1327ecd6b9e7eeaf17ba137347b07094f
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 564
   fingerprint: sha256:3ce2df57cf6db9a541d7c82ce129180b411efa34abd8bc0faffe4836b25460cc
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 370
   fingerprint: sha256:4031d738156b8dabea5d66132c1bf2b650563ccd456d8d2734c057ac3d512afa
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 244
   fingerprint: sha256:1b32a0fffb46653c5f36f19532e850b522a90b4152450cbaad8973924c9254a9
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 8587
   fingerprint: sha256:15e01b37cda520ef9bce4013aa854dc0e2e127108d4ec615ee8038ec3a586103
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n1_seed99/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 112018
   fingerprint: sha256:55b68cb861d396b6c8ce02c61c0e439024848d405aaa71efb5953d3019c989ee
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 536
   fingerprint: sha256:4cf2f65c77a53e415cb9569fbf2c601112fb38f2e59160ee317bacc38678b6ef
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 367
   fingerprint: sha256:2b2c00b77a11fd51c2b10d8883dcb7b32e89282668b995c0a525ff9350a1bc70
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 245
   fingerprint: sha256:85b13355d2f4a364192fac07d2863299ebfcae513237d715c7220615f32a7506
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 7469
   fingerprint: sha256:73819feaa47f66b10f607d2f91a40bcf132ef9816d58381f1af60758f1563eb3
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n3_seed99/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 43730
   fingerprint: sha256:274e118de967eb125e32beb0c02537f6d1c0af0bdfa49baf3d41e32dd88f0886
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 552
   fingerprint: sha256:819cc676b57e47b3b257d3d9385520abef3c55b8fc9b1172d8516ab573d48972
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 377
   fingerprint: sha256:4ddbd5b8c77fc89c928d47e465573f97aecdb8548f4a8e0d7576002d0c9879cf
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 245
   fingerprint: sha256:a0ba86e08bbc694a3803213fd28f112bb17e6e079df8b6560b7d6ec3d78df85c
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 9168
   fingerprint: sha256:81693387dd88b61079bf7e006709b2c88b8052976e8d2b8e99a3f580016962e0
-- location: teaching_material/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/pilot/n5_seed99/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 43316
   fingerprint: sha256:08c02c779d54378f226b6dadca99c3f6019e101b2c0c8618bb703c17fa34686b
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/config.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/config.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 1122
   fingerprint: sha256:b147677ecc7e61e81db425a6318435f650fc56c8a4c0f5d7909f39f417a7709a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/final_comparison.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/final_comparison.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 36078
   fingerprint: sha256:5e030a7e4cd9f5b653076b6535d7683dc68eb753e1319689c02ac2b391b53bfa
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/individual_seed_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/individual_seed_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 72048
   fingerprint: sha256:72a13989cca1d3aaaf2fe9452086eb0bd7348ca6fa170d1e595efda99d99d862
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/learning_curves.png
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/learning_curves.png
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 68224
   fingerprint: sha256:b1112d0707f8727a94acb62a7f369870ada7832eb3bd2408007e6f068aec4b8f
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/source_snapshot.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/source_snapshot.py
   lab_id: hw7
   role: training_snapshot
   bytes: 20355
   fingerprint: sha256:462e818b55243b4c3dbfd38956c2d7717d2effd13e8983c1ea2099e4612aba20
-  identical_bytes_to: teaching_material/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/summary.csv
+  identical_bytes_to: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/2400012572吴宗展/discrete_cartpole.py
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/summary.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 287
   fingerprint: sha256:2729b95024c0707d14753365ca314f30128784138ca0b1db9b8f320e2f2006b2
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 141
   fingerprint: sha256:cceba0ff7ff1e85b801ea68f2e8f150c8b525f70f7e7b082ef317079cc13afe0
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75
   fingerprint: sha256:77459b51ff2cf02285d47c23d5939055a57fc94ecdabb838352f1489664bb6ba
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 241
   fingerprint: sha256:3c79da8d94afdc45505767110c72aaa21b4dc4905431b51d069a512a5a9a3cb2
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2825
   fingerprint: sha256:66031c718b15d0995112e955db3c9973a2ca6f776b0326f7a3f99fd3171231cc
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n1_seed42/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2674
   fingerprint: sha256:3cfbe545327cd0cd6bb2e8bd568186521f7c9505fdfbc5644b85b8e685d15b90
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 143
   fingerprint: sha256:5ee86594aa7edf6c69ac1133b61ef9d4061ff714fa7aeed939dbed4ad2ef66a5
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 76
   fingerprint: sha256:ce04e27259826c11849cc6ba8e9c29d75a15eb3bd350a22010a83fe04bd5264a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 254
   fingerprint: sha256:339e0a83c47c74d782b12baccaea2bb782a531b17b4a6dbfc544283a07dbdee4
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2792
   fingerprint: sha256:145c52ea258ee2bcf7fde408e68bdae11bcbc38d14e067d82f22f5bbfa43fde2
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n3_seed42/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2308
   fingerprint: sha256:1c682ee04a81f25af76f68f0fd636a1fcfce2247a025309a94ecae057feb709c
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 147
   fingerprint: sha256:63343905d20f9ab1671c34f784ab74e31fd09bc30213c5d5bbe4fea714b44432
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/final_evaluation.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/final_evaluation.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 75
   fingerprint: sha256:9f4d0b7928e02111b52012657d0552963705ea3ce5fb1bd58d3b83bd098cf71a
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/metrics.json
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/metrics.json
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 241
   fingerprint: sha256:2cb4451e786b072930766cbdd69bec03b29a76438c2525df0f6ddd568340ad00
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/q_table.npz
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/q_table.npz
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2564
   fingerprint: sha256:a0f89bf7eb27e2515172d63cc1d8e15bd7541d062351a9ac03a716decb51b319
-- location: teaching_material/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/training.csv
+- location: courses/reinforcement-learning/materials/labs/hw7/hw7-cartpole/results/smoke/n5_seed42/training.csv
   lab_id: hw7
   role: existing_experiment_artifact
   bytes: 2462

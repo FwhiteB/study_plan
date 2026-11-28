@@ -19,7 +19,7 @@ class ValidatorTest(unittest.TestCase):
         for directory in ('scripts', 'tutor', 'docs'):
             shutil.copytree(ROOT / directory, self.root / directory,
                             ignore=shutil.ignore_patterns('__pycache__'))
-        shutil.copytree(ROOT / 'courses/rl-demo', self.root / 'courses/rl-demo')
+        shutil.copytree(ROOT / 'tests/fixtures/courses/rl-demo', self.root / 'courses/rl-demo')
         self.course = self.root / 'courses/rl-demo'
 
     def tearDown(self):
@@ -27,7 +27,7 @@ class ValidatorTest(unittest.TestCase):
 
     def check(self):
         return subprocess.run(
-            [sys.executable, str(self.root / 'scripts/validate.py')],
+            [sys.executable, str(self.root / 'scripts/validate.py'), 'rl-demo'],
             cwd=self.root, capture_output=True, text=True)
 
     def edit(self, relative, modify):

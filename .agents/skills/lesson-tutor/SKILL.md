@@ -7,6 +7,12 @@ description: 单节课互动的“小 AI”。当用户说开始/继续某课、
 
 本 Skill 在**当前 Codex 会话**中承担一节课的教学角色，并不依赖 API、后台任务或另一个同时运行的 Agent。遵守 `AGENTS.md`、`tutor/teaching-policy.md`、`docs/data-schema.md`、`docs/execution-protocol.md`。
 
+## 课程目录与迁移恢复
+
+所有课程文件从 `courses/<course_id>/` 定位，原课件和Lab默认在本课materials/slides、materials/labs。先从本课course.yaml提取实际location（相对于项目根目录），不依赖旧会话中的目录，也不混用其他课程资料。稳定偏好仍读取根目录tutor/student-profile.yaml。
+
+同一课时在目录变更后继续时，沿用现有plan/state：核对来源指纹、当前位置、pending_checkpoint、return_stack、open_questions及next_action，再恢复待答问题。文件仅移动而字节未变时不重置状态、不重建计划或递增计划版本；本次目录维护本身不构成教学进展。
+
 ## 跨课启动：默认最小交接
 
 用户指定课程和课时即可，例如“使用 $lesson-tutor，开始 reinforcement-learning 的 L03”。省略课程时，先沿用当前明确的课程，或根据工作区索引和实际学习记录可靠定位；只有确实无法唯一确定时才简短询问课程，不要求学生重述读取规则。
@@ -51,7 +57,7 @@ description: 单节课互动的“小 AI”。当用户说开始/继续某课、
 1. 检查计划单元是否覆盖，区分已讲授和真正表现出掌握的知识。
 2. 写 `summary.md`：本课主线、重要公式/例子与来源、学生问题/错误与纠正、待复习点、与后续课的知识桥接及 Lab 建议。
 3. 更新课程级学生进度、复习队列；压缩 `state.yaml` 的临时细节，保留有用的恢复信息或标记 completed。
-4. 运行 `python scripts/validate.py <course_id>`；如报错要修正或明确报告，不能假装通过。
+4. 运行 `python3 scripts/validate.py <course_id>`；如报错要修正或明确报告，不能假装通过。
 
 ## 启动回复的风格
 
