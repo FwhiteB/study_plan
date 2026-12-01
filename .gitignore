@@ -1,6 +1,6 @@
 # Personal learning repository: small course PDFs, Lab sources/reports and learning
-# records are tracked. Use a PRIVATE remote; original materials remain local until
-# you explicitly commit/push. Large/local-only material belongs in source-files/.
+# records are tracked. The user accepts this repository being public; uploads
+# still require an explicit sync/push request. Local-only files use source-files/.
 courses/*/source-files/
 private/
 

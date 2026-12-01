@@ -40,3 +40,44 @@ items:
   - L03/U09/U09-flow-check/student-answer
   - L03/U09/U09-check/student-answer
   - L03/U09/S01/AI-mean-substitution-counterexample
+- id: L03-policy-improvement-reasoning
+  concept_id: policy-improvement
+  reason: 旧策略延续的一步比较为何支持完整新策略，及准确估值与全状态贪心两种一致性的证明已讲；学生能判断单点相等不足、非贪心不能停，但尚未独立说明完整理由。自然回访逐状态替换与折扣/适当终止条件，区分精确估值与信息尚未传播。
+  prompt_type: self_explanation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L03/U06/S02/student-question
+  - L03/U06/U06-stability-check/student-answer
+  - L03/U12/U12-gpi-consistency-check/student-answer
+- id: L03-evaluation-granularity
+  concept_id: policy-iteration
+  reason: 学生要求暂存提升后估值需几轮/是否同概率的问题；已解释固定新π多轮估值、可沿用旧V、新π不必旧均匀策略，以及值迭代的一步最优备份。尚未独立复述，用小例比较一次扫描与求准vπ。
+  prompt_type: self_explanation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L03/U07/discussion/evaluation-sweeps-after-improvement/student-question
+  - L03/U07/discussion/evaluation-sweeps-after-improvement; l03-slides/pdf_page/30,41,44
+- id: L03-trajectory-bootstrap-boundary
+  concept_id: dp-update-scheduling
+  reason: 学生此前正确识别未知模型的一步样本加后继估值为TD；L04/U04又正确判断完整G作目标、平均读取旧V不算自举，但请求详细原因，未独立说明判据。助手已推导增量均值并区分历史样本压缩与目标借估值补未来。保留pending，后续用不同目标自然检索理由，不立即重复分类或以更新时间命名。
+  prompt_type: transfer
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L03/U04/discussion/update-order-versus-trajectory/user-question
+  - L03/U12/U12-coverage-check/student-answer
+  - L03/U12/U12-check/student-answer
+  - L03/U12/S03/bootstrap-target-clarification
+  - L04/U04/U04-check/student-answer
+  - L04/U04/S02; l04-slides/pdf_page/18,37
+- id: L03-iteration-work-comparison
+  concept_id: dp-efficiency
+  reason: 学生要求保留PI一外层多次更新与VI一扫描一次更新的比较。已区分价值写入次数、确定性π下单动作估值、VI每状态全动作比较及累计工作量；尚无独立复述，不仅凭扫描数断言整体速度。
+  prompt_type: self_explanation
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L03/U12/discussion/iteration-versus-sweep/student-question
+  - L03/U12/discussion/iteration-versus-sweep

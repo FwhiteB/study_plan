@@ -1,0 +1,4 @@
+interface:
+  display_name: "单课教师与 GitHub 同步"
+  short_description: "在Codex和Work中逐步学习，并按需拉取进度、保存推送和比较合并"
+  default_prompt: "使用 $lesson-tutor，先拉取最新进度，再恢复当前课时。"

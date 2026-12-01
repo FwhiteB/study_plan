@@ -1,11 +1,11 @@
 # AI Course Tutor
 
-在Codex中手动使用两个仓库级Skill：course-planner负责课程规划，lesson-tutor负责单课互动。Markdown/YAML保存学习记录，Python工具做本地检查。无需独立API、后端或Agent编排。
+使用两个教学Skill：course-planner负责课程规划；lesson-tutor负责单课互动，并内含用户主动请求的GitHub同步流程，也支持网页版Work。日常学习与同步只使用lesson-tutor这一个入口。Markdown/YAML保存学习记录，Python工具做本地检查。无需独立API、后端或Agent编排。
 
 ## 目录
 
 ```text
-.agents/skills/                 # 所有课程共用的两个Skill
+.agents/skills/                 # 共用的两个教学Skill；lesson-tutor内含同步流程
 tutor/                         # 通用教学规范、学生稳定偏好
 courses/
 └── reinforcement-learning/    # 每门课程各有一个目录
@@ -59,7 +59,9 @@ python3 scripts/course.py init my-course --title '课程名称'
 
 ## 远程同步
 
-本仓库包含个人学习证据和课程资料，使用**私有远程仓库**。
+用户已明确接受本仓库现有课程资料和个人学习记录公开；私有化不是同步前置条件。凭据、忽略目录及无关资料仍不上传。
+
+在lesson-tutor会话里说“先拉取最新进度，再恢复本课”“暂停并同步”或“双向同步”即可；只想查看时说“检查同步”。同步时比较双方提交；无冲突则整合，有文本或教学语义冲突时展示差异后确认，不强推。Work的首次加载与合并后的插件包见 [使用指南第4.5节](docs/mvp-usage.md#45-同一个lesson-tutor学习保存与github同步)。
 
 - 同步：框架、Skill、所有课程记录，以及小体量课件、Lab源码/报告和必要实验数据。
 - 忽略但本地保留：.vscode、虚拟环境、缓存、编译产物、模型文件和重复ZIP。

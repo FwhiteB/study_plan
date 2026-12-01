@@ -1,0 +1,15 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L04
+revision: 10
+plan_revision: 4
+mode: checking
+current:
+  unit_id: U05
+  step_id: S02
+  objective: 通过第一步条件期望与唯一边值解说明出口高度期望等于离散内点高度，辨认出口概率权重。
+return_stack: []
+pending_checkpoint: U05-exit-distribution-check
+open_questions: []
+next_action: 处理U05-exit-distribution-check：一般不能对所有边界点等权平均，需按从此起点首次到达各边界的概率加权；据实际回答留证据，再收束U05并进入U06未知模型下为何直接估计qπ及探索覆盖。
+last_checkpoint_at: '2026-11-28T07:55:36+00:00'

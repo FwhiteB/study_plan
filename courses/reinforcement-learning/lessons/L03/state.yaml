@@ -1,17 +1,18 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
 lesson_id: L03
-revision: 32
+revision: 38
 plan_revision: 13
-mode: checking
+mode: completed
 current:
   unit_id: U12
-  step_id: S02
-  objective: 覆盖判断方向正确；已讲GPI估值与贪心提升的两种一致性，等待只满足准确估值是否能停止的判断。
+  step_id: S03
+  objective: L03核心与支撑单元U01–U12讲授及课末整理完成；可选U13未讲，Lab未开展，掌握证据与待复习问题已分别保存。
 return_stack: []
-pending_checkpoint: U12-gpi-consistency-check
+pending_checkpoint: null
 open_questions:
-- U04插问已在U12/S01回访模型备份与轨迹调度；学生正确判断永久遗漏状态不能保证全表最优，但尚未独立解释两者区别。在线一步/完整回合样本更新仍保留到L04/L05。
-- U07插问已在U10与U12/S02回访：标准迭代式策略迭代固定新π多轮估值，值迭代使用一次最优备份并整体反复，GPI允许不同粒度。新π不必是旧等概率策略。独立理解证据尚缺，继续保留。
-next_action: 检查U12-gpi-consistency-check：准确估值只满足V=vπ，若π尚非对V贪心仍需提升，不能判定最优。随后进入U12/S03，按p58–63讨论总计算量与状态维度，区分模型已知与自举两个维度；不据回答推断已掌握全部GPI收敛。
-last_checkpoint_at: '2026-11-25T09:02:44+00:00'
+- U04轨迹与更新、自举边界：已能识别一步样本TD；目标借估值的判据由助手澄清，待迁移验证。见L03-trajectory-bootstrap-boundary，衔接L04/L05。
+- U07提升后重新估值的轮数及新策略概率：已讲标准多轮与截断差异，独立理解未确认。见L03-evaluation-granularity。
+- U12 PI/VI每轮更新次数与总计算量：学生要求保留，已解释但尚未独立复述。见L03-iteration-work-comparison。
+next_action: L03核心已结束；依学生后续选择复习保留问题、辅导hw2/hw3或按需读可选U13。仅在学生指定开始L04时按更新后的lesson-tutor最小交接流程启动；先读本课summary的桥接与相关review，不从继续或文件存在推断掌握，不自动开启新课。
+last_checkpoint_at: '2026-11-28T06:43:11+00:00'

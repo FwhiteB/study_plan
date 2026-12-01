@@ -1,0 +1,880 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L04
+title: 蒙特卡洛学习
+revision: 4
+source_fingerprint:
+  l04-slides: sha256:1736cc65b988e0ba2002643b344f0069a8713a39ad58b9641bfecb29d4077137
+page_system: 1-based physical PDF pages
+planning_basis:
+- type: source
+  ref: course-map.md#l04; l04-slides/pdf_page/2-65
+  summary: 按本课全量文字与关键图式创建单课计划；不迁移独立试点。
+- type: observation
+  ref: student-progress.yaml; L02/L03 summary minimal handoff
+  summary: 回报计算、v/q与固定策略有既有证据；随机变量记法与自举边界待自然回访，不开场复测全部旧问题。
+visual_review:
+  pages:
+  - 6
+  - 8
+  - 10
+  - 12
+  - 16
+  - 18
+  - 19
+  - 20
+  - 28
+  - 32
+  - 34
+  - 36
+  - 38
+  - 42
+  - 43
+  - 49
+  - 54
+  - 57
+  - 59
+  - 60
+  - 63
+  - 64
+  scope: 关键图/式结构已看，p8/p34另核单页；实际逐式讲解前按需看足分辨率。p63-64未逐式审定。
+source_cautions:
+- p5/7表述需分清奖励与回报、随机回报与其期望；MC不要求奖励仅在终点发生。
+- p12有/无usable ace各100状态，不能以一类状态数更多解释收敛差异。
+- p34及p43把旧策略延续的一步q加权和直接等同新策略v，通常不成立；使用正确策略提升推理。
+- p50-54有限频数不必精确服从概率配比；单次误差、统计偏差、方差分别说明。
+- soft不等于均匀随机；固定ε下约束最优不等于无探索最优；常规发牌不自动提供ES。
+units:
+- id: U01
+  title: 从模型求期望到完整回合采样
+  objective: 固定策略时，用完整实际回报的样本均值估计状态价值，分清单次回报与价值。
+  priority: core
+  concept_ids:
+  - mc-return-averaging
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 2
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 4
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 5
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 7
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 8
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 18
+  steps:
+  - id: S01
+    goal: 建立完整回合平均的直觉
+    approach: 承接L03模型已知的估值；本轮先固定π。AI新增迷宫例：同一起点、固定策略、γ=1、三次回合总回报2、-1、5，均值2。
+  - id: S02
+    goal: 明确预测目标与采样条件
+    approach: 结合vπ(s)=Eπ[G|S=s]解释样本均值；实际奖励可逐步发生，需要完整回合是为得到完整G；有限样本非精确价值。
+    checkpoint_id: U01-check
+  examples:
+  - name: AI新增迷宫回合2、-1、5（非教师原题）
+    placement: during
+    purpose: 用三个完整回合区分回报样本、均值估计和真价值。
+    source_refs: []
+  anticipated_difficulties:
+  - 把单次G、其分布与均值混同；误以为MC只适用于终点给奖励。
+  checkpoints:
+  - id: U01-check
+    kind: check
+    prompt: 均值暂为2，下一回合的实际回报一定是2吗？为什么？
+    expected_evidence: 说明2是对长期平均的估计，单次G仍可不同；不以助手给出的均值计算作为学生证据。
+  bridges:
+  - U02访问口径；U04目标不依赖后继估值；L05部分实际奖励加自举。
+- id: U02
+  title: 首次访问与每次访问
+  objective: 明确一个回合重复访问时纳入哪些回报及平均的样本单位。
+  priority: core
+  concept_ids:
+  - mc-visit-estimators
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 8
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 15
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 16
+  steps:
+  - id: S01
+    goal: 辨别访问时刻与回报
+    approach: 画单状态循环轨迹；正向首次访问与倒序第一次处理不是同一回事。
+  - id: S02
+    goal: 应用两种统计口径
+    approach: p16十步+1、γ=1，首次10，每次(10+…+1)/10=5.5；强调同回合样本相关。
+    checkpoint_id: U02-check
+  examples:
+  - name: 课件Exercise 5.5
+    placement: during
+    purpose: 让重复访问导致的样本口径差异显形。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 8
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 15
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 16
+  anticipated_difficulties:
+  - 把同一回合的所有回报当成十个独立回合；从后往前误认首次。
+  checkpoints:
+  - id: U02-check
+    kind: check
+    prompt: p16这一个十步回合，首次访问与每次访问各纳入几个回报？
+    expected_evidence: 分别1和10，并能说明从不同访问时刻到终止的剩余回报。
+  bridges:
+  - U10倒序实现的首次访问条件。
+- id: U03
+  title: Blackjack固定策略预测
+  objective: 先说明规则、状态与固定策略，再解读曲面中的价值与采样误差。
+  priority: core
+  concept_ids:
+  - mc-blackjack-prediction
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 9
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 10
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 11
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 12
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 13
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 14
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 15
+  steps:
+  - id: S01
+    goal: 建立任务背景
+    approach: 玩家对庄家；hit/stick；A可计1或11；有usable ace指可计11且不爆；无限牌堆。
+  - id: S02
+    goal: 确定预测问题
+    approach: 赢+1/输-1/平0、γ=1；三变量共200状态；固定玩家20/21停牌、庄家17起停牌。
+  - id: S03
+    goal: 解释曲面与重复访问
+    approach: 核单页图轴，比较1万/50万；稀有访问与样本量，不照抄p12的两类状态数不同解释。
+    checkpoint_id: U03-state-visit-check
+  examples:
+  - name: 课件21点价值曲面
+    placement: during
+    purpose: 把抽象均值映射到胜负和状态条件。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 9
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 10
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 11
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 12
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 13
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 14
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 15
+  anticipated_difficulties:
+  - 未介绍规则即读图；把usable ace理解为A永远固定11；p12错误归因为状态数差异。
+  checkpoints:
+  - id: U03-check
+    kind: check
+    prompt: 固定玩家20/21才停牌时，估出的V是在评价谁的策略？
+    expected_evidence: 评价这个固定玩家策略，不自动等于最优策略或本场得分。
+  - id: U03-state-visit-check
+    kind: transfer
+    prompt: 在同一批21点牌局数据上，首次访问与每次访问MC会得到不同的状态价值估计吗？为什么？
+    expected_evidence: 同一回合不重复完整状态，因此对每个状态两种方法收集相同的回报样本，估计相同；不推广到会重复状态的其他任务。
+  bridges:
+  - U07同一任务从预测转为控制；hw4 Blackjack。
+- id: U04
+  title: MC、DP与自举的边界
+  objective: 用更新目标而非更新时间判断自举，理解可采样与可计算完整分布的区别。
+  priority: core
+  concept_ids:
+  - mc-dp-bootstrap-comparison
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 6
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 17
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 18
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 37
+    note: 按学生追问提前用普通增量均值解释读取旧值不等于自举；加权实现仍留U12。
+  steps:
+  - id: S01
+    goal: 比较回溯图
+    approach: DP一步展开求期望并借后继估值，MC沿一条实际路径至终止。
+  - id: S02
+    goal: 回访L03暂存问题
+    approach: 给完整G和r+γV(s′)两类目标；旧V用于平均不意味着自举；部分状态估值不必先求全表。 学生请求详细原因时，提前推导普通增量均值(nV_n+G)/(n+1)，说明旧值是历史回报的压缩；U12仍处理后续加权与倒序实现。
+    checkpoint_id: U04-check
+  examples:
+  - name: 课件MC/DP回溯图
+    placement: during
+    purpose: 拆开经验来源、备份长度、目标是否自举三个维度。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 6
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 17
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 18
+  anticipated_difficulties:
+  - 按回合结束后才更新或是否读取旧V命名自举。
+  checkpoints:
+  - id: U04-check
+    kind: check
+    prompt: 平均更新读取旧V，但目标是完整实测G，这算自举吗？
+    expected_evidence: 不算，判据是目标是否使用已有价值估计补未来。
+  bridges:
+  - L05一步样本与自举。
+- id: U05
+  title: 肥皂泡的随机游走预测
+  objective: 在离散调和近似中，把内点高度转化为首次到边界高度的期望。
+  priority: support
+  concept_ids:
+  - mc-soapbubble
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 19
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 20
+  steps:
+  - id: S01
+    goal: 交代边界与任务
+    approach: 不规则圈固定高度，求内点；网格相邻高度平均是本例的离散模型。
+  - id: S02
+    goal: 比较两种求解
+    approach: DP反复邻域平均；MC从目标点随机游走至边界、平均出口高度，先核图再联系hw4。 用第一步条件期望推导m(s)为邻居m的平均，边界m(b)=h(b)；在有限连通网格每内点可达边界时解唯一，因此m=h。检索为何不能一般地对所有边界点等权平均。
+    checkpoint_id: U05-exit-distribution-check
+  examples:
+  - name: 课件例5.2肥皂泡
+    placement: during
+    purpose: 展示只需少数目标点时采样的用途；不宣称所有MC都更快或网格式对任意曲面精确。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 19
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 20
+  anticipated_difficulties:
+  - 把边界高度当每一步奖励；把离散调和模型无条件当任意肥皂膜精确方程。
+  checkpoints:
+  - id: U05-check
+    kind: check
+    prompt: 从同一内点游走三次到边界，为什么要平均出口高度？
+    expected_evidence: 这些是同一随机出口高度变量的样本，用均值估计初始点对应的期望。
+  - id: U05-exit-distribution-check
+    kind: transfer
+    prompt: 求某内点高度时，能否直接把所有边界点的高度等权平均，代替随机游走？为什么？
+    expected_evidence: 一般不能；从该起点首次到达各边界点的概率不同，应按出口概率加权。随机游走的出口频率自然体现该分布，特殊对称情况下才可能等权。
+  bridges:
+  - hw4 SoapBubble；L03网格估值。
+- id: U06
+  title: 动作价值与持续探索
+  objective: 明确未知模型下直接估计qπ(s,a)如何支持选动作，以及未访问动作无法可靠比较。
+  priority: core
+  concept_ids:
+  - mc-action-value-exploration
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 22
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 23
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 24
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 25
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 26
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 27
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 28
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 29
+  steps:
+  - id: S01
+    goal: 从v转向q
+    approach: q首步指定a、后续跟π；按状态动作对统计回报；无需从V通过未知p推导动作效果。
+  - id: S02
+    goal: 解释覆盖和探索性起步
+    approach: 每对起始概率正是ES的假设，有限回合不保证全部已访问；soft不等于均匀随机。
+  - id: S03
+    goal: 连接ε-soft与ε-greedy
+    approach: 沿用L03已有解释证据，简要检索最低概率与剩余概率分配、并列规则及可达状态覆盖。
+    checkpoint_id: U06-check
+  examples:
+  - name: 课件动作估值、探索性起步与ε-greedy
+    placement: during
+    purpose: 说明估值对象和数据覆盖共同决定能否改策略。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 22
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 23
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 24
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 25
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 26
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 27
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 28
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 29
+  anticipated_difficulties:
+  - 把正概率当有限样本保证；把所有soft策略当均匀；把qπ当q*。
+  checkpoints:
+  - id: U06-check
+    kind: check
+    prompt: 一个确定性策略始终不选动作B，单靠这些回合能可靠估计B的价值吗？
+    expected_evidence: 不能，需有访问该状态动作对的机制，不能把初始化Q当证据。
+  bridges:
+  - U07 MC ES与U08持续探索。
+- id: U07
+  title: MC控制与探索性起步
+  objective: 把完整回合估值与贪心提升组合成GPI，并区分一步旧策略延续与完整新策略价值。
+  priority: core
+  concept_ids:
+  - mc-es-control
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 31
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 32
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 33
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 34
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 35
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 36
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 37
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 38
+  steps:
+  - id: S01
+    goal: 复用GPI结构
+    approach: 先理想准确估值再提升，继而每回合增量交替；有限采样不能套用精确单调保证。
+  - id: S02
+    goal: 读ES伪代码与Blackjack策略图
+    approach: 首步ES后跟π；每回合统计Q并更新π；原始发牌随机不自动等于任意状态动作ES。
+  - id: S03
+    goal: 澄清p34证明
+    approach: q_old(s,π_new(s))≥v_old(s)是一步比较，不能直接写成v_new；用Bellman迭代/策略提升定理完成论证。
+    checkpoint_id: U07-check
+  examples:
+  - name: 课件MC ES与Blackjack控制图
+    placement: during
+    purpose: 连接L03的估值提升与新的经验来源。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 31
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 32
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 33
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 34
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 35
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 36
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 37
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 38
+  anticipated_difficulties:
+  - 照搬p34首项等号；把一次含噪Q改进当精确保证。
+  checkpoints:
+  - id: U07-check
+    kind: check
+    prompt: q_old(s,π_new(s))在首步之后还跟哪一个策略？
+    expected_evidence: 旧策略；v_new则后续也跟新策略，二者通常不相等。
+  bridges:
+  - U08 ε-soft控制；p34问题已提pending全局反馈。
+- id: U08
+  title: 无需ES的on-policy控制
+  objective: 在自然起点下用ε-greedy保持探索，同时评估和改进实际采样策略。
+  priority: core
+  concept_ids:
+  - mc-on-policy-control
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 40
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 41
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 42
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 43
+  steps:
+  - id: S01
+    goal: 先定义on/off-policy
+    approach: 按被评价的策略和生成数据的策略是否相同判断，随机或确定不是定义。
+  - id: S02
+    goal: 读ε-soft控制
+    approach: 一回合内固定行为策略，结束后更新Q和ε-greedy；固定ε通常是约束类内最优，非无探索的最优。
+  - id: S03
+    goal: 比较受约束的一步提升
+    approach: 以同一q_old比较概率加权；p43不把一步旧q的加权和当新策略真价值。
+    checkpoint_id: U08-check
+  examples:
+  - name: 课件ε-soft first-visit MC control
+    placement: during
+    purpose: 让探索需求落实到每回合行为与策略更新。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 40
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 41
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 42
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 43
+  anticipated_difficulties:
+  - 把on-policy当不探索；把固定ε结论扩大为无约束最优；p43一步式误写完整价值。
+  checkpoints:
+  - id: U08-check
+    kind: check
+    prompt: 固定ε>0时，收敛后的ε-greedy还会探索吗？
+    expected_evidence: 会，非贪心动作仍有正概率；不能直接等同无约束的确定性最优。
+  bridges:
+  - U09行为/目标分离。
+- id: U09
+  title: Off-policy问题与覆盖
+  objective: 区分目标π与行为b，理解直接平均b数据通常估计vb及覆盖条件。
+  priority: core
+  concept_ids:
+  - mc-off-policy-coverage
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 45
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 46
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 47
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 48
+  steps:
+  - id: S01
+    goal: 解释为何两种策略
+    approach: 学习目标和数据来源分离；可利用其他策略数据，但环境须一致。
+  - id: S02
+    goal: 用左右一步例说明分布不同
+    approach: 课件左+1右0，b各半、π只左；普通平均给vb=.5，目标为1；说明π>0蕴含b>0。
+    checkpoint_id: U09-check
+  examples:
+  - name: 课件左右动作终止例
+    placement: during
+    purpose: 用最短路径展示分布错配。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 45
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 46
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 47
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 48
+  anticipated_difficulties:
+  - 把别人的数据直接平均当目标价值；把覆盖只理解为状态覆盖。
+  checkpoints:
+  - id: U09-check
+    kind: check
+    prompt: 若目标会选某动作、行为永不选，还能只靠b的数据评估该动作后果吗？
+    expected_evidence: 不能；覆盖缺失不能用无穷权重弥补。
+  bridges:
+  - U10概率比；L06多步off-policy。
+- id: U10
+  title: 轨迹重要性采样比
+  objective: 从同环境路径概率比推到动作概率比，明确区间和条件。
+  priority: core
+  concept_ids:
+  - mc-importance-ratio
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 49
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 50
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 51
+  steps:
+  - id: S01
+    goal: 展开路径概率
+    approach: 条件初始状态，同环境转移相消；涉及奖励可用联合环境模型，不能因不写奖励而暗示任意奖励环境。
+  - id: S02
+    goal: 用小轨迹计算权重
+    approach: ρ(t:T-1)=∏π/b；目标更常见的轨迹上调，零概率下调；不是改变真实数据或行为策略。
+  - id: S03
+    goal: 澄清有限样本
+    approach: p50–51按精确频数配比是演示，有限随机频数不必等于N乘真实概率。
+    checkpoint_id: U10-check
+  examples:
+  - name: 课件三动作重加权例
+    placement: during
+    purpose: 从一步频数直觉接多步乘积。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 49
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 50
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 51
+  anticipated_difficulties:
+  - 比值颠倒；有限样本频数当真概率；忽略相同环境和支持条件。
+  checkpoints:
+  - id: U10-check
+    kind: check
+    prompt: 同环境中为什么路径比能消去转移概率？
+    expected_evidence: 给定同一s,a的环境机制相同，所以对应因子相消，不要求知道其数值。
+  bridges:
+  - U11普通/加权估计；L06乘积区间。
+- id: U11
+  title: 普通与加权重要性采样
+  objective: 区分分母N与Σρ、有限样本偏差和方差，以及有效权重为零的情况。
+  priority: core
+  concept_ids:
+  - mc-importance-estimators
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 52
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 53
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 54
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 55
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 56
+  steps:
+  - id: S01
+    goal: 比较公式与极端例
+    approach: OIS=ΣρG/N；WIS=ΣρG/Σρ；课件稀有动作例说明单次估计可能剧烈。
+  - id: S02
+    goal: 解释统计性质
+    approach: 固定策略与合适可积条件下普通无偏但方差可能大/无限；加权有限样本有偏、通常更稳且一致；Σρ=0暂不更新。
+  - id: S03
+    goal: 读误差实验图
+    approach: 再核p55原图后解释平均误差趋势，有限实验不能证明普适收敛速度。
+    checkpoint_id: U11-check
+  examples:
+  - name: 课件稀有动作收益1/2例与Blackjack误差图
+    placement: during
+    purpose: 让权重总和波动及归一化直观可见。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 52
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 53
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 54
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 55
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 56
+  anticipated_difficulties:
+  - 把单次大误差称估计器有偏；误称WIS无偏；把加权均值的值域界当普适偏差界。
+  checkpoints:
+  - id: U11-check
+    kind: check
+    prompt: 两条样本权重1、3，回报2、4，OIS与WIS各是多少？
+    expected_evidence: OIS=7，WIS=3.5；能指出两种分母。
+  bridges:
+  - U12增量加权均值。
+- id: U12
+  title: 增量均值与倒序回报
+  objective: 不保存全部回报，利用计数或累计权重实现相同均值；辨别状态与动作价值权重区间。
+  priority: core
+  concept_ids:
+  - mc-incremental-prediction
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 36
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 37
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 57
+  steps:
+  - id: S01
+    goal: 推导普通增量均值
+    approach: N←N+1，V←V+(G−V)/N；由求和均值推导，无需提前全部回报列表。
+  - id: S02
+    goal: 推导加权增量
+    approach: C←C+W，Q←Q+(W/C)(G−Q)；G倒序γG+R；Q当前动作条件化，权重从后续动作开始。
+  - id: S03
+    goal: 核first/every-visit细节
+    approach: 读p57every-visit预测伪码；若first-visit需要检查时间t以前是否出现。
+    checkpoint_id: U12-check
+  examples:
+  - name: 课件Exercise 5.4与增量off-policy预测
+    placement: during
+    purpose: 减少存储，同时保留与批量统计一致性。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 36
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 37
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 57
+  anticipated_difficulties:
+  - C先后顺序颠倒；用当前A_t的比值修正已经条件化A_t的Q；倒序误识别首次。
+  checkpoints:
+  - id: U12-check
+    kind: check
+    prompt: 若旧累计权重C=2，新权重W=1，为什么步长是1/3？
+    expected_evidence: 新总权重3，新样本在加权均值中占1/3；不是把概率W直接当步长。
+  bridges:
+  - U13控制中的W何时更新；hw4实现。
+- id: U13
+  title: Off-policy MC控制
+  objective: 读懂确定性贪心目标策略下倒序Q更新、动作不一致时break及行为概率分母。
+  priority: core
+  concept_ids:
+  - mc-off-policy-control
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 58
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 59
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 60
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 61
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 62
+  steps:
+  - id: S01
+    goal: 解释两个策略的角色
+    approach: soft行为采样，确定性贪心目标；覆盖仍不足以无条件保证最优，需持续访问与适当条件。
+  - id: S02
+    goal: 逐行核对倒序伪代码
+    approach: 更新G/C/Q/π后判A是否目标动作；不一致则更早后缀权重为零；一致才W除以采样时b(A|S)。
+  - id: S03
+    goal: 讨论效率与边界
+    approach: p60分子1仅在匹配分支成立；长回合与稀有后缀使方差和利用率恶化；p61棋例只是课件类比非算法证明。
+    checkpoint_id: U13-check
+  examples:
+  - name: 课件off-policy控制和Exercise 5.11
+    placement: during
+    purpose: 把比值区间、动作条件和控制策略连起来。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 58
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 59
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 60
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 61
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 62
+  anticipated_difficulties:
+  - 误称π对任何实际动作概率都是1；先break导致当前Q漏更新。
+  checkpoints:
+  - id: U13-check
+    kind: check
+    prompt: 为什么非贪心动作出现时先更新当前Q，才中止更早更新？
+    expected_evidence: 当前Q已条件化当前动作，权重只管后续；更早目标的后缀才含这个概率为零的动作。
+  bridges:
+  - L06多步off-policy；L09行为/目标区分。
+- id: U14
+  title: 星号扩展与本课整合
+  objective: 按兴趣处理折扣感知/逐决策采样，用目标、数据来源和自举总结全课。
+  priority: optional
+  concept_ids:
+  - mc-advanced-importance
+  source_status: verified
+  source_refs:
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 63
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 64
+  - source_id: l04-slides
+    source_kind: pdf_page
+    locator: 65
+  steps:
+  - id: S01
+    goal: 按需选择扩展
+    approach: p63–64星号仅定位核图，逐式讲授前重看单页并验推导；不要求本轮完成。
+  - id: S02
+    goal: 总结与桥接
+    approach: 比较DP模型期望、MC完整G、L05一步目标；区分已讲与有学生证据；Lab先读任务再分级提示。
+    checkpoint_id: U14-check
+  examples:
+  - name: 课件星号扩展的γ=0边界
+    placement: during
+    purpose: 从最简单边界理解减少无关权重的原因。
+    source_refs:
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 63
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 64
+    - source_id: l04-slides
+      source_kind: pdf_page
+      locator: 65
+  anticipated_difficulties:
+  - 把边际期望关系错误当独立性；混淆权重与折扣；未审公式直接讲解。
+  checkpoints:
+  - id: U14-check
+    kind: check
+    prompt: γ=0时评估vπ(s)，未来动作的概率比还应影响当前一步奖励的期望吗？
+    expected_evidence: 不应，当前奖励只需当前动作分布修正；能解释逐决策截短权重的动机。
+  bridges:
+  - L05无需等完整回合；L06重要性采样；L09 MC回报。
+lab_links:
+- source_id: hw4-task
+  location: courses/reinforcement-learning/materials/labs/hw4/hw4-soupbubble+blackjack/任务描述.txt
+  units:
+  - U03
+  - U05
+  - U06
+  - U07
+  - U12
+  status: not_started
+  approach: 先读任务与已有代码，分级提示；不从已有实现或报告推断掌握。

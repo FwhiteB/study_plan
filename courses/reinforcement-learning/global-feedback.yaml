@@ -12,3 +12,15 @@ items:
   - l02-slides/pdf_page/81
   suggested_action: 撤回原修改建议，无需修改课件或课程地图公式；该条保留为误读更正记录。状态保持pending，留待Planner确认关闭，不由Tutor改为accepted/rejected。
   status: pending
+- id: L04-policy-improvement-one-step-equality
+  raised_by_lesson: L04
+  type: source_formula_correction
+  severity: medium
+  description: 核p34单页原式：v_(πnew)(s)=q_(πold)(s,πnew(s))通常不成立，左侧后续执行新策略，右侧后续仍是旧策略。p43同类混用影响L03→L04的策略提升桥接。应先证明T_πnew
+    v_old≥v_old，再在折扣/适当终止条件下推出v_new≥v_old。
+  evidence_refs:
+  - l04-slides/pdf_page/34
+  - l04-slides/pdf_page/43
+  - L04/plan.yaml/U07
+  suggested_action: Planner核对并在L04指导中注明一步旧策略延续与完整新策略价值的区别；保留原始课件，Tutor按正确推理讲授。
+  status: pending

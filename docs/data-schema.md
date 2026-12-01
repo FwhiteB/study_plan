@@ -35,7 +35,7 @@ AI-Course-Tutor/
     └── validate.py                  # 基础 YAML 和跨文件校验
 ```
 
-**文件所有权**：大 AI 写 `course.yaml` / `course-map.md`；小 AI 写课时相关文件/学习状态/反馈；共享 `teaching-policy.md` 只能经显式规范修订。源课件 PPT/PDF/录音保存在授权的云盘或受控目录，索引location以项目根目录为基准。本课小体量授权资料可放在materials/并同步到**私人仓库**；大体量或仅本地资料放source-files/。不自动上传资料到公开位置。
+**文件所有权**：大 AI 写 `course.yaml` / `course-map.md`；小 AI 写课时相关文件/学习状态/反馈；共享 `teaching-policy.md` 只能经显式规范修订。源课件 PPT/PDF/录音保存在授权的云盘或受控目录，索引location以项目根目录为基准。本课小体量授权资料可放在materials/并按用户选择同步；大体量或仅本地资料放source-files/。用户已接受本仓库现有资料与个人学习记录公开，其他资料不得据此未经授权公开。lesson-tutor内的同步子流程只保护、比较和传输既有记录，不生成教学判断或扩大各教学角色职责。
 
 ## 2. 文件格式约定
 

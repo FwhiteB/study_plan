@@ -495,6 +495,15 @@ concepts:
   - type: observation
     ref: L03/U12/U12-coverage-check/student-answer
     summary: 学生回答不能收敛到最优值，判断方向正确；反馈精确限定为不能保证全表收敛（非断言所有初始值必失败）。未提供理由，不据此认定已独立解释全部调度或模型与轨迹关系，保留exposed。
+  - type: source
+    ref: L03/U12/S03; l03-slides/pdf_page/63
+    summary: 课末桥接区分信息来源与更新目标：DP用已知模型计算全期望且目标借用后继V，MC从完整回合构造实际回报G而不借后继估值，TD用一步实际样本r+γV(s′)，无需已知转移概率却自举。自举按目标是否借用估值判断，非仅按是否等回合终止或是否读旧V更新平均。后两者只作预告，提出未知模型一步样本目标的分类小题，尚无学生回答。
+  - type: observation
+    ref: L03/U12/U12-check/student-answer
+    summary: 学生正确判断TD，并说明不知道转移概率、使用实际一步和估值更新V；同时主动追问自举到底依据实际一步还是已有估值。支持识别该样本目标的TD类别及无需已知模型，尚未独立明确自举的严格判据，不据此升级完整调度概念或认定已学完TD。
+  - type: inference
+    ref: L03/U12/S03/bootstrap-target-clarification
+    summary: 澄清自举的判据是更新目标是否借用了已有估值，实际一步说明样本来源。AI新增非终止后继例：观察奖励2到B、γ=.9、当前V(B)=5，目标2+.9×5=6.5；其中未来4.5来自估计。MC使用完整实际回报G为目标不自举，即使更新平均时仍读取旧V，也不因这个读操作成为自举。
   difficulties:
   - 需区分环境实际轨迹与DP价值表更新的计算顺序；本轮已说明，尚无学生独立复述或应用证据。
 - id: policy-improvement
@@ -651,14 +660,158 @@ concepts:
     summary: 学生独立说明γ=1所以不折扣，整回报仅在成功到100时为1，其他情形0，因此回报期望即成功概率。支持成功指示量与价值概率含义的解释，升explained；不推断已独立比较全部下注、证明策略唯一或实现求解。
   difficulties: []
 - id: generalized-policy-iteration
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
     ref: L03/U12/S02; l03-slides/pdf_page/56,57
     summary: 实际查看p57图，讲解GPI的两个方向：估值使V趋近当前策略vπ，提升使π对当前V贪心；改变一方通常破坏与另一方的一致性。标准充分估值策略迭代与一步最优备份值迭代有不同粒度，异步是状态更新调度可与这些安排结合。理想稳定点同时满足V=vπ与π对V贪心，在相应Bellman最优解条件下最优；不把任意截断调度一概宣称收敛。
+  - type: observation
+    ref: L03/U12/U12-gpi-consistency-check/student-answer
+    summary: 学生回答似乎不是最优、不能停止，判断方向正确，并主动要求详细解释原因；未给独立推导，掌握仍exposed，不由此认定已解释两种一致性。
+  - type: inference
+    ref: L03/U12/S02/accurate-evaluation-versus-optimality
+    summary: 针对待答题详细解释：V=vπ只保证按当前π的动作加权平均准确，若π在某状态给非最大qπ动作正概率，maxa qπ(s,a)>vπ(s)，在策略提升条件下仍有改进空间。AI新增一步终止例：A得2、B得5，当前π总选A，V=2完全准确却仍可改B得5。理想停止同时要求准确估值与对该值贪心，并列最大动作任选仍属贪心；未重讲完整提升证明。
   difficulties: []
 - id: dp-efficiency
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L03/U12/S03; l03-slides/pdf_page/58
+    summary: 开始效率比较：标准策略迭代一次外层迭代内含多轮估值，值迭代每次扫描做最优备份；不能仅以迭代轮数判断谁快，需比较达到相同精度的总工作量并考虑模型规模、初值与实现。p59状态维度与p63模型/自举两个维度尚待继续，不将课件线性规划比例作通则。
+  - type: observation
+    ref: L03/U12/discussion/iteration-versus-sweep/student-question
+    summary: 学生主动比较PI一次外层对各状态重复估值与VI一扫描每状态更新一次，要求保存返回点深入；问题支持注意到不同迭代粒度，不据提问判断已独立比较总成本。
+  - type: inference
+    ref: L03/U12/discussion/iteration-versus-sweep
+    summary: 以经典全扫描、迭代式PI为范围，设n状态、一次PI外层内做K轮估值：PI写V约Kn次，另做全状态策略提升；VI一扫描写V约n次。确定性PI每次评估只计算当前动作的后继期望，提升时再比较所有动作；VI每次V写入前就需比较全部动作，故写入次数不等于计算工作量。随机π评估需按其动作概率加权；异步不要求每次全扫描。总耗时仍需累计PI外层数与各轮K、VI总扫描数，不能由一次扫描结论判定整体快慢。
+  - type: source
+    ref: L03/U12/S03; l03-slides/pdf_page/59
+    summary: 讲解维数灾难：状态变量个数d与状态总数n不同；即使按显式状态表复用子问题，状态数随组合维度指数增长时，存储和遍历仍昂贵。不把p59未核的线性规划状态规模比例当通则，也不无条件复述完整求解复杂度。
+  - type: inference
+    ref: L03/U12/S03/inventory-dimension-example
+    summary: AI沿租车库存构造扩展示例，非课件新实验：假设d个地点库存均可独立取0–20且组合全可行，则状态数21^d；d=2为441、d=4为194481、d=10约1.67×10^13。仅访问每状态一次已需面对庞大组合数，DP复用不自动消除显式状态表的规模问题。未获学生理解证据，掌握保留exposed。
+  difficulties: []
+- id: mc-return-averaging
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L04/U01/S01; l04-slides/pdf_page/2,4,7,8
+    summary: 开场讲固定策略完整回报采样平均，AI三回合例2、-1、5；当时尚无学生回答。
+  - type: observation
+    ref: L04/U01/U01-check/student-answer
+    summary: 学生回答下一次不一定为2，给出估计均值可能不准确及即使是均值单次也不必相等两个理由。支持区分价值估计误差与单次回报波动；其“2不一定是平均值”的表述本轮规范为2是已见三个样本的准确均值，但不一定等于真实期望。未独立验证随机变量与分布记法或统计收敛条件。
+  - type: inference
+    ref: L04/U01/S02/sample-mean-formalization; l04-slides/pdf_page/7,8
+    summary: 用vπ(s)=Eπ[G_t|S_t=s]表示固定策略的真实期望，以V_n(s)=(1/n)ΣG_i表示n个相应完整回报的样本均值。MC用完整实测回报估计期望，无需先知道转移概率；完整回报可含中途奖励。未把助手形式化当学生独立推导证据。
+  difficulties: []
+- id: mc-visit-estimators
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U02/S01; l04-slides/pdf_page/8,15,16
+    summary: 解释每个回合内首次访问只取该状态最早访问后的完整回报，每次访问取所有访问后的完整回报，统一汇入各自样本集合求均值。AI缩短课件十步例为三步+1、γ=1，展示同一s三次访问剩余回报3、2、1，首次估计3、每次估计2；这些相关回报不是三个独立回合。原课件十步例各纳入几个回报的检查尚待回答。
+  - type: observation
+    ref: L04/U02/U02-check/student-answer
+    summary: 学生正确回答十步回合首次访问收集1个回报、每次访问收集10个回报。支持识别两种访问口径；没有独立给出回报序列或均值，不据此升级至explained/applied。
+  - type: source
+    ref: L04/U02/S02; l04-slides/pdf_page/16
+    summary: 助手收束原例：首次回报10；每次回报10至1，均值5.5；二者是同一有限样本的不同估计，无需相等。尚无学生对均值或收敛的独立推理。
+  difficulties: []
+- id: mc-blackjack-prediction
+  teaching_status: taught
+  mastery_level: explained
+  evidence:
+  - type: source
+    ref: L04/U03/S01; l04-slides/pdf_page/9,10
+    summary: 核p9/10单页后介绍简化21点背景：玩家对庄家、不超过21且较大者胜；要牌/停牌、2至9本点数及10/J/Q/K计10、A可计1或11；玩家爆牌立即输，停牌后庄家17起停牌，庄家爆牌则玩家胜，否则比较点数。一局一回合，过程奖励0、终局赢+1输-1平0，γ=1；用MC估计不同局面的平均最终得分。尚未讲三变量状态表示或固定玩家策略，尚无本例学生回答。
+  - type: source
+    ref: L04/U03/S02; l04-slides/pdf_page/10,11
+    summary: 核p10/11单页：无限牌堆假设下，以玩家点数12–21、庄家明牌A–10、usable ace真假表示200个决策状态；低于12默认要牌。解释usable
+      ace为A可计11且不爆、需要时改计1，AI新增A+6与10+7均17、再来10时前者改A为1仍17而后者27爆，说明第三变量必要性。固定玩家20/21停牌、其余要牌，估值对象是此π的各状态平均回报。U03-check等待学生判断当前策略价值与最优价值，不增加掌握层级。
+  - type: observation
+    ref: L04/U03/U03-check/student-answer
+    summary: 学生明确回答为庄家和玩家均固定策略产生的价值，而非最优策略价值。支持识别固定策略预测对象及对庄家规则的依赖；本轮规范玩家π是待评价策略，固定庄家规则并入环境。未独立验证三变量状态构造、曲面解读或MC实现，较广概念掌握仍exposed。
+  - type: source
+    ref: L04/U03/S03; l04-slides/pdf_page/10,11,12
+    summary: 重新核p11/12原图，读四曲面：上有/下无usable ace，左1万/右50万回合，平面轴玩家12–21与庄家A–10，曲面高度估计固定玩家策略价值。依据终局±1/0推得vπ(s)=Pπ(赢|s)−Pπ(输|s)，高度是平均净得分而非胜率。解释20/21处停牌且手牌强所以较高，更多回合下样本噪声通常减小；有/无usable
+      ace各100状态，不能按p12声称一类状态数更多，估计精度还受各状态实际访问次数等影响。尚未处理p15同回合无重复完整状态的练习。
+  - type: source
+    ref: L04/U03/S03; l04-slides/pdf_page/15; AI-usable-ace-example
+    summary: 核p15原图，解释一个回合内完整状态不重复：庄家明牌不变；usable ace保持为真时总点数随要牌增加，若A由11改1则标记变为假；在所考虑12–21决策区间一旦无可用A，之后总点数严格增加，不能恢复可用A。AI例A+6再抽10从(17,有)变(17,无)，点数相同但状态不同。待学生迁移判断同一批牌局first/every-visit是否得到相同估计；尚无本检查作答。
+  - type: observation
+    ref: L04/U03/U03-state-visit-check/student-answer
+    summary: 学生回答状态估值相同，因为不会重复访问，正确把同回合完整状态不重复联系到first/every-visit估计一致。结合此前明确双方固定策略而非最优策略，支持本例预测对象与样本口径的基本解释，记explained；未独立验证状态表示充分性、曲面推理、证明无重复或实现。
+  difficulties: []
+- id: mc-dp-bootstrap-comparison
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U04/S01-S02; l04-slides/pdf_page/6,17,18; AI-deterministic-target-example
+    summary: 核p6/18原图，用未来目标来源比较：DP用已知模型对r+γV(s′)求期望，以后继估值补未来；MC用实际路径至终止的完整G，目标不借后继价值。AI新增确定性单动作两步例：s经奖励2到u，再奖励3终止，γ=.9，完整G=4.7；若当前V(u)=10，DP对s备份目标为11。旧V(s)用于合并新回报的平均计算不自动是自举，判据是目标是否用已有估值补未来。U04-check尚待回答，不升级掌握或关闭L03相关复习项。
+  - type: observation
+    ref: L04/U04/U04-check/student-answer
+    summary: 学生判断应该不算自举，并主动请求详细原因及继续。分类正确，但未独立给出理由；不能据此认定已能独立解释判据，掌握仍exposed。
+  - type: source
+    ref: L04/U04/S02; l04-slides/pdf_page/18,37; AI-incremental-mean-derivation
+    summary: 按学生要求详细展开：V_n=(ΣG_i)/n，所以V_(n+1)=(nV_n+G_(n+1))/(n+1)=V_n+[G_(n+1)−V_n]/(n+1)。旧V_n只是历史完整回报的压缩，展开后全部由实测G构成；目标G不借估值补未观测未来。对照目标r+γV(u)，改动V(u)会改变自举目标而不会改变已记录G；判据不是更新式是否出现旧V，也不是目标有无随机误差。仅提前讲普通均值，不标U12全部已讲。
+  difficulties: []
+- id: mc-soapbubble
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U05/S01-S02; l04-slides/pdf_page/19,20
+    summary: 核p19/20原图，介绍铁丝圈边界高度已知、求肥皂膜内点高度的任务。在课件采用的离散调和近似中，内点高度为相邻点高度平均。DP式做法更新邻居的当前高度估计；MC从目标内点在平面网格等概率选邻居随机游走至边界，记录已知出口高度并在多次完整游走后平均。不需要沿途内点的高度估计，也不需要把沿途高度累加成回报；随机出口均值为何等于调和解的推导留下一步。未开始Lab或声称任意膜面精确调和。
+  - type: inference
+    ref: L04/U05/S02/first-step-exit-expectation; l04-slides/pdf_page/19,20
+    summary: 补齐课件出口均值等于离散高度的推理：设h为已知边界条件下邻居平均方程的解，m(s)=E_s[h(B)]为首次出口高度期望；等概率第一步给m(s)=Σ_(u邻居s)m(u)/d(s)，边界m(b)=h(b)。有限连通网格每内点可到边界、边界高度有限时，游走几乎必然终止且该边值问题唯一解，故m=h，样本均值估计m(s)。若表为RL，中途奖励0、进入边界获得h(B)后终止、γ=1，则完整G=h(B)；不会把沿途高度累加，也不把RL终止后价值设为非零。待学生说明为何不能一般地把所有边界点等权平均，未增加掌握证据。
+  difficulties: []
+- id: mc-action-value-exploration
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-es-control
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-on-policy-control
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-off-policy-coverage
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-importance-ratio
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-importance-estimators
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-incremental-prediction
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-off-policy-control
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: mc-advanced-importance
   teaching_status: not_taught
   mastery_level: unseen
   evidence: []
@@ -684,7 +837,7 @@ lessons:
   - U14
   learning_context: 学生要求L02作为本课程第一节，从零解释RL；未确认其数学背景。
 - id: L03
-  status: in_progress
+  status: taught
   completed_unit_ids:
   - U01
   - U02
@@ -697,3 +850,11 @@ lessons:
   - U09
   - U10
   - U11
+  - U12
+- id: L04
+  status: in_progress
+  completed_unit_ids:
+  - U01
+  - U02
+  - U03
+  - U04

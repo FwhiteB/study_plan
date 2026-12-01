@@ -43,6 +43,8 @@ python3 -m unittest discover -s tests -v
 
 ## Git与资料
 
-使用私人远程保存框架、课程记录、小体量PDF与Lab源码/报告。忽略编辑器目录、缓存、模型、编译产物和重复ZIP；不自动commit或push。迁移前Lab内部的Git历史保留在private/migration-backups/，未清空个人成果。
+用户已接受本仓库现有课程资料与学习记录公开，无需先私有化。框架、课程记录、小体量PDF与Lab源码/报告可以在明确同步请求下提交推送；凭据、编辑器目录、缓存、模型、编译产物、重复ZIP与private/仍忽略。迁移前Lab内部的Git历史保留在private/migration-backups/，未清空个人成果。
+
+检查/推送/拉取/比较合并都由lesson-tutor内的同步流程处理；普通教学不会每轮提交或后台同步。在同一个教学会话说“先拉取再恢复本课”“暂停并同步”即可，不必切换Skill。Work首次加载流程及合并后的插件包见[使用指南第4.5节](mvp-usage.md#45-同一个lesson-tutor学习保存与github同步)。
 
 另一台设备需要最新的课程状态和可访问的原始资料；脚本不会自动同步文件。
