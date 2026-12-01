@@ -1,15 +1,15 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
 lesson_id: L04
-revision: 10
+revision: 12
 plan_revision: 4
-mode: checking
+mode: paused
 current:
-  unit_id: U05
-  step_id: S02
-  objective: 通过第一步条件期望与唯一边值解说明出口高度期望等于离散内点高度，辨认出口概率权重。
+  unit_id: U06
+  step_id: S01
+  objective: 理解未知模型下直接按状态动作对估计qπ支持比较动作，并识别未执行动作的数据缺口。
 return_stack: []
-pending_checkpoint: U05-exit-distribution-check
+pending_checkpoint: U06-check
 open_questions: []
-next_action: 处理U05-exit-distribution-check：一般不能对所有边界点等权平均，需按从此起点首次到达各边界的概率加权；据实际回答留证据，再收束U05并进入U06未知模型下为何直接估计qπ及探索覆盖。
-last_checkpoint_at: '2026-11-28T07:55:36+00:00'
+next_action: 恢复时先处理U06-check：若玩家在某状态一直停牌，仅凭这些牌局能否可靠估计该状态要牌的价值？学生尚未作答；根据回答留证据，再进入U06/S02讲持续探索、探索性起步与soft策略，随后联系ε-soft/ε-greedy。
+last_checkpoint_at: '2026-12-01T11:29:25+00:00'

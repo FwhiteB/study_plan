@@ -761,8 +761,8 @@ concepts:
     summary: 按学生要求详细展开：V_n=(ΣG_i)/n，所以V_(n+1)=(nV_n+G_(n+1))/(n+1)=V_n+[G_(n+1)−V_n]/(n+1)。旧V_n只是历史完整回报的压缩，展开后全部由实测G构成；目标G不借估值补未观测未来。对照目标r+γV(u)，改动V(u)会改变自举目标而不会改变已记录G；判据不是更新式是否出现旧V，也不是目标有无随机误差。仅提前讲普通均值，不标U12全部已讲。
   difficulties: []
 - id: mc-soapbubble
-  teaching_status: in_progress
-  mastery_level: exposed
+  teaching_status: taught
+  mastery_level: explained
   evidence:
   - type: source
     ref: L04/U05/S01-S02; l04-slides/pdf_page/19,20
@@ -770,11 +770,20 @@ concepts:
   - type: inference
     ref: L04/U05/S02/first-step-exit-expectation; l04-slides/pdf_page/19,20
     summary: 补齐课件出口均值等于离散高度的推理：设h为已知边界条件下邻居平均方程的解，m(s)=E_s[h(B)]为首次出口高度期望；等概率第一步给m(s)=Σ_(u邻居s)m(u)/d(s)，边界m(b)=h(b)。有限连通网格每内点可到边界、边界高度有限时，游走几乎必然终止且该边值问题唯一解，故m=h，样本均值估计m(s)。若表为RL，中途奖励0、进入边界获得h(B)后终止、γ=1，则完整G=h(B)；不会把沿途高度累加，也不把RL终止后价值设为非零。待学生说明为何不能一般地把所有边界点等权平均，未增加掌握证据。
+  - type: observation
+    ref: L04/U05/U05-exit-distribution-check/student-answer
+    summary: 学生说明随机游走使不同边界点被选中的概率不同，因而不能等权平均，支持出口分布权重的基本解释。其“不能省去随机游走”被本轮限定：已知精确首次出口概率可直接加权求和，也可解邻域方程；模拟不是不可替代。未独立证明唯一性或完成Lab。
+  - type: inference
+    ref: L04/U05/exit-weight-refinement
+    summary: 写明h(s)=Σ_b P(B=b|S0=s)h(b)，随机出口频率体现该分布；邻居每步等概率不意味着全部边界点等概率。若出口概率已知可直接求和，模拟或DP是不同求解方式。
   difficulties: []
 - id: mc-action-value-exploration
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U06/S01; l04-slides/pdf_page/22,23
+    summary: 核p22/23原图，从预测vπ转向比较动作：V(s)汇总当前π下的平均回报，未知模型时不直接提供每个动作的效果；直接估计qπ(s,a)，从s首步指定a之后跟π，以经历同一(s,a)的完整回报均值估计Q(s,a)。以Blackjack同一局面先要牌/先停牌说明比较对象；不是只统计即时奖励，也不把qπ叫q*。U06-check以s总停牌时能否仅凭这些回合估计要牌价值来引出覆盖，尚无学生作答。
   difficulties: []
 - id: mc-es-control
   teaching_status: not_taught
@@ -858,3 +867,4 @@ lessons:
   - U02
   - U03
   - U04
+  - U05
