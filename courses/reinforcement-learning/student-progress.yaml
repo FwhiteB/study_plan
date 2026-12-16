@@ -784,46 +784,170 @@ concepts:
   - type: source
     ref: L04/U06/S01; l04-slides/pdf_page/22,23
     summary: 核p22/23原图，从预测vπ转向比较动作：V(s)汇总当前π下的平均回报，未知模型时不直接提供每个动作的效果；直接估计qπ(s,a)，从s首步指定a之后跟π，以经历同一(s,a)的完整回报均值估计Q(s,a)。以Blackjack同一局面先要牌/先停牌说明比较对象；不是只统计即时奖励，也不把qπ叫q*。U06-check以s总停牌时能否仅凭这些回合估计要牌价值来引出覆盖，尚无学生作答。
+  - type: observation
+    ref: L04/U06/U06-check/student-answer
+    summary: 学生回答“不能估计，因为根本没对应信息”，正确识别某状态总停牌时缺乏要牌动作的回报样本；仅支持数据覆盖必要性的解释，不证明已掌握ES、soft或MC控制。
+  - type: source
+    ref: L04/U06/S02; l04-slides/pdf_page/24,25
+    summary: 讲解探索性起步：每个回合随机选择起始状态动作对，各合法对起始概率正，随后按π行动；Blackjack可在模拟中指定初始局面和首步动作。正概率不保证有限回合已覆盖，现实重置约束使ES不易实现。soft策略尚未讲。
+  - type: source
+    ref: L04/U06/S02; l04-slides/pdf_page/27; resume-soft
+    summary: 恢复时回顾ES及已答数据缺口问题；介绍soft要求每个合法动作概率正，不要求均匀随机。AI Blackjack例要牌0.9/停牌0.1，对比ES通过起点探索和soft在决策中保留机会；不保证不可达状态覆盖。未获得新的学生回答，不升级掌握。
+  - type: source
+    ref: L04/U06/S03; l04-slides/pdf_page/28
+    summary: 核p28原图，介绍0<ε≤1及每个合法动作概率≥ε/|A(s)|；ε-greedy以ε均匀抽所有动作、1−ε选当前Q最大动作，唯一最大时概率1−ε+ε/n及ε/n。AI四动作ε=.2例为.85/.05/.05/.05；均匀探索也包含贪心动作。并列可均分利用概率；ε-greedy是ε-soft特例。学生尚无新作答，不新增掌握判断。
   difficulties: []
 - id: mc-es-control
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U07/S01; l04-slides/pdf_page/31-33
+    summary: 介绍MC控制的GPI：固定πk通过探索性起步采样完整回报估计qπk，再按Q贪心更新πk+1，重新采样估值；AI Blackjack两动作Q=-.3/.1例说明贪心换动作，不保证有限采样单调提升。区分ES保障起始覆盖与ε-greedy保留行动探索；提出U07-check，尚无学生回答。
+  - type: observation
+    ref: L04/U07/U07-check/student-answer
+    summary: 学生回答“应该是旧策略？”，正确识别估计qπk时首步后跟旧πk；回答简短且带疑问，仅支持该条件的识别，不升级整项掌握，不视作策略提升证明。
+  - type: source
+    ref: L04/U07/S01-S02; l04-slides/pdf_page/35,36
+    summary: 说明实际MC ES按回合交替：ES首步后跟本回合当前π至结束，利用完整回报更新访问过的Q并贪心更新相应π，下一回合跟更新后π。Q保留历史样本，策略变化时不是当前qπ的精确估值，不要求每次完全收敛，不保证每回合单调改进。尚未逐行解释首次访问倒序伪代码。
+  - type: observation
+    ref: L04/U07/S02/discussion/epsilon-greedy
+    summary: 学生询问回合首步之后的当前策略能否是ε-greedy，并明确要求回答后继续；这是策略形式的提问，不是掌握证明。
+  - type: source
+    ref: L04/U07/S02; l04-slides/pdf_page/36; AI-return-example
+    summary: 解释估计qπ的π可为ε-greedy，回合内按固定概率规则抽样；p36具体MC ES用确定性贪心π、ES提供探索，改用ε-greedy应同步更改策略提升规则。继续讲G从末尾0开始以G←R(t+1)+γG倒推，AI奖励0/0/1且γ=.9得到1/.9/.81；倒序仍只对正序首次出现的(s,a)纳入均值。未新增学生掌握判断。
+  - type: source
+    ref: L04/U07/S02; l04-slides/pdf_page/38
+    summary: 核p38图，解释左右为策略π*与状态价值v*（纠正文案称动作价值），上下为usable ace有无；非两套规则。初始20/21才停牌，学后无usable
+      ace玩家15、庄家6选停牌、庄家10选要牌。A可11转1降低爆牌风险。普通随机发牌不自动保证任意起始(s,a)覆盖；ES模拟还须随机首步动作。学生未作答不升级掌握。
+  - type: source
+    ref: L04/U07/S03; l04-slides/pdf_page/34; corrected-policy-improvement
+    summary: 重核p34原图指出首等号通常不成立：q旧(s,π新(s))首步新动作后跟旧，与全程新策略v新不同。给出精确q下每状态max q旧≥v旧，再用v旧(s)≤Eπ新[R1+γv旧(S1)]逐步展开，有限折扣MDP尾项消失得v新≥v旧；γ=1回合式须另有适当终止/可积条件。不将该保证套给有限样本Q，不新增掌握判断。
   difficulties: []
 - id: mc-on-policy-control
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U08/S01; l04-slides/pdf_page/40
+    summary: 定义on-policy按生成数据与被评估策略相同判定，随机/确定及跨回合更新不决定分类。AI Blackjack例按ε-greedy采样并估计同一ε-greedy后续回报为on-policy；按ε-greedy采样却评估纯贪心为off-policy，需要分布修正不直接平均。解释不靠ES可在行动中保留探索，不能保证不可达状态覆盖。尚未讲p42具体算法或验证学生理解。
+  - type: source
+    ref: L04/U08/S02; l04-slides/pdf_page/42
+    summary: 核p42算法：初始化ε-soft策略，完整回合固定π采样，按(s,a)首次访问后的回报更新均值Q，回合后仅对访问状态按最新Q重配ε-greedy概率；下一回合使用新π。AI两动作ε=.1例要牌.95/停牌.05，估值排名颠倒后概率互换。提出U08-check固定ε收敛后是否仍探索，学生尚未作答；不升级掌握。
+  - type: observation
+    ref: L04/U08/U08-check/student-answer
+    summary: 学生回答“不会”，正确识别固定ε时非贪心动作概率不会随Q稳定自动归零；仅为简短判断，不据此升级整个MC控制概念掌握。
+  - type: source
+    ref: L04/U08/S02; l04-slides/pdf_page/42; AI-fixed-epsilon-example
+    summary: 反馈两动作ε=.1非贪心概率仍.05；解释固定ε的优化是在每动作概率下界内找更好策略，非无约束最优。AI一步终止A奖励1/B奖励0，纯A价值1而ε-greedy价值.95。ε衰减须兼顾足够探索，不能仅凭趋0保证收敛；尚未讲p43提升证明。
+  - type: source
+    ref: L04/U08/S03; l04-slides/pdf_page/43; corrected-epsilon-soft-improvement
+    summary: 核p43原图，用π候选(a|s)=ε/n+r_a、r_a≥0、Σr=1−ε拆解同一旧q加权和；基础项相同，剩余项≤(1−ε)max q旧，故ε-greedy最大化受约束一步值。旧π也ε-soft时该一步值≥v旧，结合策略提升定理得v新≥v旧（适用条件同U07）。纠正p43将一步旧q加权直接等同完整新v的错误；不宣称本次更新胜过所有候选的最终v或有限样本单调。学生未作答不升级掌握。
   difficulties: []
 - id: mc-off-policy-coverage
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U09/S01-S02; l04-slides/pdf_page/45-48
+    summary: 定义行为b采样、目标π被评价，目标不必已最优。核p48左右一步终止奖励1/0例：b各半价值.5、π只左价值1，直接平均b回报通常估计vb而非vπ；样本更多不能修正分布错配。介绍覆盖π(a|s)>0⇒b(a|s)>0（相关状态，同环境），提出U09-check行为永不左能否评价只左目标，未作答。
+  - type: observation
+    ref: L04/U09/U09-check/student-answer
+    summary: 学生回答“不能评价”，正确判断b永远右时仅靠其数据无法评价只左目标；未给解释，仅记覆盖判断，不升级整个概念掌握。
   difficulties: []
 - id: mc-importance-ratio
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U10/one-step-introduction; l04-slides/pdf_page/48,49
+    summary: 先用左右一步例引入目标/行为概率比ρ=π(a|s)/b(a|s)，左权重2右0；按b平均ρG的期望为1，用Σb(π/b)E[G|s,a]=ΣπE[G|s,a]解释修正。有限样本不保证各半或估计恰为1，不修改实际奖励或b；尚未展开多步路径概率与相消。
+  - type: source
+    ref: L04/U10/S01-S02; l04-slides/pdf_page/49
+    summary: 从给定S_t的两步轨迹展开π(a0|s0)p(s1|s0,a0)π(a1|s1)p(s2|s1,a1)，与b相比同环境因子相消，得到ρ(t:T−1)=∏π/b；包含奖励时同一联合环境机制也相消。AI两步目标.8/.6、行为.5/.5权重1.92；不乘γ且暂限状态价值，q的首步已条件化区间另讲。提出U10-check：为何无需知道具体转移概率也能算比值？未作答。
+  - type: observation
+    ref: L04/U10/U10-check/student-answer
+    summary: 学生回答“我们是根据实际结果来估计”（重复消息视为同一次回答）。表达采样估计思路，但未说明同环境因子相消，不能视为通过U10-check或已掌握ρ计算。
+  - type: source
+    ref: L04/U10/U10-check/clarification; l04-slides/pdf_page/49
+    summary: 澄清实际经历提供S/A/R与G；ρ使用已知或记录的策略概率，未知p因同一环境在比值分子分母相同而相消，不需先从结果估计p。以.8p/.5p=1.6说明；观察一次转移不意味其概率为1。未重新提问，不新增掌握证据。
+  - type: source
+    ref: L04/U10/S03; l04-slides/pdf_page/50,51; resume-finite-sample
+    summary: 恢复时回顾G来自实际经历、ρ由π/b乘积算且同环境p相消，说明原U10-check已解释但未独立验证、无待答题。强调p50/51精确频数仅演示，抽样服从b不等于频数恰为Nb；AI一步左右例10次7左3右得到OIS=1.4而目标1，单批偏离不否定期望恒等式，不将1.4当新奖励或估计器偏差。
   difficulties: []
 - id: mc-importance-estimators
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U11/S01; l04-slides/pdf_page/52-54
+    summary: 核p54公式，比较普通IS=ΣρG/N与加权IS=ΣρG/Σρ。沿用10次7左3右例得1.4与1，强调后者恰为1源于特殊例而非总准确；归一化权重非负且和1，结果落样本回报范围，不能推导普适偏差界。Σρ=0不可算应暂不更新。提出U11-check权重1/3回报2/4，未作答；统计偏差方差与稀有动作原例细节后续讲。
+  - type: observation
+    ref: L04/U11/U11-check/student-answer
+    summary: 学生独立给出普通7、加权3.5，计算正确，支持本题两种分母的数值应用；未说明统计偏差方差，不升级整项掌握。
+  - type: source
+    ref: L04/U11/S01; l04-slides/pdf_page/52-54; rare-action-example
+    summary: 补课件单步两动作奖励1/2、目标各半、行为9999/10000与1/10000，权重5000/9999与5000；100次前者1次后者时OIS约99.50、WIS约1.9901，真值1.5。解释罕见高权重样本导致波动，归一化限制本例输出但不保证准确，单次误差不等于统计有偏。
+  - type: source
+    ref: L04/U11/S02; l04-slides/pdf_page/53,54,56; statistical-clarification
+    summary: 定义固定样本量重复采样下单次误差估计减真值、Bias=E估计−真值、Var=E(估计−E估计)^2。固定策略独立回合/首次访问及覆盖可积条件下OIS无偏，方差可能大或无限；WIS随机分母使有限样本一般有偏，不承诺任意场景方差必小，适当条件下一致。说明99.5单次不是有偏证据，有偏不等于不收敛，重要性采样不实际改变b或变成on-policy。未新增学生掌握证据。
+  - type: observation
+    ref: L04/U11/discussion/unbiased-versus-accurate/user-question
+    summary: 学生主动要求保存主线返回点并深入讨论，询问哪种无偏、另一种是否不准；显示需要区分无偏性质与单次/均方准确性，非正确作答证据。
+  - type: source
+    ref: L04/U11/discussion/unbiased-versus-accurate; AI-toy-estimators
+    summary: 明确普通IS在前述采样/覆盖可积条件下无偏，加权IS有限样本通常有偏。用非IS的假想估计器真值1、A等概率0/2、B恒1.1说明A无偏MSE1而B有偏MSE.01，并给MSE=Var+Bias²（有限二阶矩），加权有偏不等于不准、不保证总更好。未升级掌握。
+  - type: source
+    ref: L04/U11/S03; l04-slides/pdf_page/55
+    summary: 按用户要求暂存无偏/准确讨论并恢复主线，核p55原图：Blackjack状态玩家13有usable ace、庄家2，目标20/21停、行为随机要/停；参考值−.27726来自课件所述1亿目标回合估计。横轴回合数对数刻度、纵轴100次运行均方误差，普通绿线早期高、加权红线低，两者随样本增加下降；不把MSE图当偏差图，不以千回合证明普适收敛或自称已复现。
   difficulties: []
 - id: mc-incremental-prediction
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U12/S01-S02; l04-slides/pdf_page/37,57
+    summary: 核p57原图，推导普通回报均值V新=(NV旧+G)/(N+1)=V旧+(G−V旧)/(N+1)，再加权Q新=(C旧Q旧+WG)/(C旧+W)=Q旧+[W/(C旧+W)](G−Q旧)，实现先C加W再Q更新。不需保存历史回报，等价批量加权均值且不构成自举；权重为0无贡献，初始C=W=0跳过。提出U12-check旧C2新W1步长为何1/3，未作答。Q概率比区间和every-visit伪码细节尚未讲。
+  - type: observation
+    ref: L04/U12/U12-check/student-answer
+    summary: 学生回答“因为我们计算的是加权均值？”并追问普通IS无偏性。方向正确但未独立说明新总权重3及新样本占1/3，反馈补足，不升级整项掌握。
+  - type: source
+    ref: L04/U12/S02; l04-slides/pdf_page/57
+    summary: 补步长为新样本占新总权重1/(2+1)；简短插问普通IS无偏：固定起点/目标与行为且覆盖可积及固定N回合样本时E_b[ρG]=ΣP_b(Pπ/P_b)G=EπG，线性期望得样本均值无偏，随机权重和分母不能同法消除。回答后返回主线，解释q条件给定当前A_t，W应乘t+1至T−1动作比；倒序先用W更新Q再乘π(A_t|S_t)/b(A_t|S_t)以供更早时刻，终止前最后Q权重1。every-visit区别下一步。
+  - type: source
+    ref: L04/U12/S03; l04-slides/pdf_page/36,57; AI-repeated-pair-example
+    summary: 比较p57 every-visit与p36 first-visit：倒序只是G/W计算顺序，首次按回合正序判断。AI一般可循环任务同(s,a)出现在t0/t2，every纳入两次各自G/W，first只t0，不能把倒序先遇t2当首次。first版本仅条件化Q/C更新，G/W仍随每步更新；强调此例非Blackjack重复完整状态，不新增掌握证据。
+  - type: observation
+    ref: L04/U13/discussion/screenshot-formulas/user-request
+    summary: 学生恢复课程并主动要求保存主线返回点、讨论截图中三行公式含义；不是已理解或掌握证据。
+  - type: source
+    ref: L04/U13/discussion/screenshot-formulas; user-upload/1000028851.png; l04-slides/pdf_page/57,59
+    summary: 已实际查看截图。说明箭头为赋值，G从末尾递推完整回报；C为每(s,a)累计权重非访问计数；Q用W/C新总权重向G移动，等价(C旧Q旧+WG)/(C旧+W)。例C旧2/Q旧3/W1/G6得C新3/Q新4；G/W每回合重置0/1，C/Q跨回合保留。W在Q更新时为后续动作比，不是γ，截图未画其后更新步骤。无新增掌握判断。
   difficulties: []
 - id: mc-off-policy-control
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U13/S01-S02; l04-slides/pdf_page/58,59
+    summary: 核p59原图，定义soft行为b（图μ）采样、确定性贪心目标π改进。逐行G←R+γG、C加W、Q加W/C(G−Q)、π←argmaxQ且并列规则固定；随后检查实际动作与刚更新目标动作，不符break，一致W←W/b采样概率。本轮先介绍更新和匹配分支分子1；break为何在Q后、后缀逻辑下一步细讲。指出soft不能单独保证全状态覆盖/最优，不据已讲升级掌握。
+  - type: source
+    ref: L04/U13/S02; l04-slides/pdf_page/59; AI-two-step-break-example
+    summary: 按学生要求暂存公式讨论并返回主线；两步AI轨迹s0/a0→s1/B→终止，末步Q(s1,B)先按W1更新，随后贪心目标为A≠B。当前q已条件化B不需目标选B，但更早q(s0,a0)的后续包含π(B|s1)=0，故权重为0停止更早更新。停止的是当前已采完回合的倒序处理，不是让机器人停步或停止训练。未新增掌握判断。
+  - type: source
+    ref: L04/U13/S03; l04-slides/pdf_page/60; AI-fixed-policy-suffix-example
+    summary: 核p60原图，澄清分子1仅在通过匹配检查后成立，非行为实际动作在π下都概率1。AI简化固定目标、两动作行为各半、固定后续10步例：全匹配概率2^-10=1/1024，匹配轨迹权重2^10=1024；仅解释尾段稀有性与权重波动，不作学习中通用利用率或收敛保证。提出U13-check先更新当前Q再中断更早更新原因，尚未作答。
+  - type: observation
+    ref: L04/U13/U13-check/student-answer
+    summary: 学生独立指出Q是动作价值，当前固定执行At，此后才跟随目标策略。教师补足更早位置的后缀含At，更新后的确定性目标不选At时该因子为零。尚未独立验证完整算法。
   difficulties: []
 - id: mc-advanced-importance
-  teaching_status: not_taught
-  mastery_level: unseen
-  evidence: []
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: L04/U14/S01; l04-slides/pdf_page/63
+    summary: 以γ=0时G_t只剩即时奖励，引入vπ与qπ的条件区别及截短权重动机。仅讨论边界，未展开星号推导，等待U14-check。
   difficulties: []
 lessons:
 - id: L02

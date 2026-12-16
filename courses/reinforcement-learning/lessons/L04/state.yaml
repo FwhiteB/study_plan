@@ -1,15 +1,17 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
 lesson_id: L04
-revision: 12
+revision: 44
 plan_revision: 4
-mode: paused
+mode: checking
 current:
-  unit_id: U06
-  step_id: S01
-  objective: 理解未知模型下直接按状态动作对估计qπ支持比较动作，并识别未执行动作的数据缺口。
+  unit_id: U14
+  step_id: S02
+  objective: 用γ=0边界区分状态价值与动作价值需要的概率比，为本课整合做准备。
 return_stack: []
-pending_checkpoint: U06-check
-open_questions: []
-next_action: 恢复时先处理U06-check：若玩家在某状态一直停牌，仅凭这些牌局能否可靠估计该状态要牌的价值？学生尚未作答；根据回答留证据，再进入U06/S02讲持续探索、探索性起步与soft策略，随后联系ε-soft/ε-greedy。
-last_checkpoint_at: '2026-12-01T11:29:25+00:00'
+pending_checkpoint: U14-check
+open_questions:
+- 暂存：无偏与准确性为何不同、有偏加权IS是否更准；已解释MSE权衡，学生要求先保留，按需回访（见summary暂存讨论）。
+- 暂存：截图G/C/Q三行增量更新公式，已逐行解释但尚未独立验证；学生要求先保留，见summary。
+next_action: 已反馈U13，已讲p63边界γ=0时G_t=R_{t+1}。等待U14-check：评估vπ(s)时，当前动作和下一动作的概率比哪些需要保留，为什么？反馈后按p65整合DP与MC并桥接L05，星号完整推导按兴趣。保留两项暂存讨论。
+last_checkpoint_at: '2026-12-15T11:24:16+00:00'
