@@ -759,6 +759,9 @@ concepts:
   - type: source
     ref: L04/U04/S02; l04-slides/pdf_page/18,37; AI-incremental-mean-derivation
     summary: 按学生要求详细展开：V_n=(ΣG_i)/n，所以V_(n+1)=(nV_n+G_(n+1))/(n+1)=V_n+[G_(n+1)−V_n]/(n+1)。旧V_n只是历史完整回报的压缩，展开后全部由实测G构成；目标G不借估值补未观测未来。对照目标r+γV(u)，改动V(u)会改变自举目标而不会改变已记录G；判据不是更新式是否出现旧V，也不是目标有无随机误差。仅提前讲普通均值，不标U12全部已讲。
+  - type: source
+    ref: L04/U14/S02; l04-slides/pdf_page/65; AI-TD-bridge
+    summary: 总结完整回报、探索与策略改进，比较DP模型期望、MC完整采样和一步TD自举。TD为衔接预告。
   difficulties: []
 - id: mc-soapbubble
   teaching_status: taught
@@ -778,7 +781,7 @@ concepts:
     summary: 写明h(s)=Σ_b P(B=b|S0=s)h(b)，随机出口频率体现该分布；邻居每步等概率不意味着全部边界点等概率。若出口概率已知可直接求和，模拟或DP是不同求解方式。
   difficulties: []
 - id: mc-action-value-exploration
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -798,7 +801,7 @@ concepts:
     summary: 核p28原图，介绍0<ε≤1及每个合法动作概率≥ε/|A(s)|；ε-greedy以ε均匀抽所有动作、1−ε选当前Q最大动作，唯一最大时概率1−ε+ε/n及ε/n。AI四动作ε=.2例为.85/.05/.05/.05；均匀探索也包含贪心动作。并列可均分利用概率；ε-greedy是ε-soft特例。学生尚无新作答，不新增掌握判断。
   difficulties: []
 - id: mc-es-control
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -825,7 +828,7 @@ concepts:
     summary: 重核p34原图指出首等号通常不成立：q旧(s,π新(s))首步新动作后跟旧，与全程新策略v新不同。给出精确q下每状态max q旧≥v旧，再用v旧(s)≤Eπ新[R1+γv旧(S1)]逐步展开，有限折扣MDP尾项消失得v新≥v旧；γ=1回合式须另有适当终止/可积条件。不将该保证套给有限样本Q，不新增掌握判断。
   difficulties: []
 - id: mc-on-policy-control
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -845,7 +848,7 @@ concepts:
     summary: 核p43原图，用π候选(a|s)=ε/n+r_a、r_a≥0、Σr=1−ε拆解同一旧q加权和；基础项相同，剩余项≤(1−ε)max q旧，故ε-greedy最大化受约束一步值。旧π也ε-soft时该一步值≥v旧，结合策略提升定理得v新≥v旧（适用条件同U07）。纠正p43将一步旧q加权直接等同完整新v的错误；不宣称本次更新胜过所有候选的最终v或有限样本单调。学生未作答不升级掌握。
   difficulties: []
 - id: mc-off-policy-coverage
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -856,7 +859,7 @@ concepts:
     summary: 学生回答“不能评价”，正确判断b永远右时仅靠其数据无法评价只左目标；未给解释，仅记覆盖判断，不升级整个概念掌握。
   difficulties: []
 - id: mc-importance-ratio
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -876,7 +879,7 @@ concepts:
     summary: 恢复时回顾G来自实际经历、ρ由π/b乘积算且同环境p相消，说明原U10-check已解释但未独立验证、无待答题。强调p50/51精确频数仅演示，抽样服从b不等于频数恰为Nb；AI一步左右例10次7左3右得到OIS=1.4而目标1，单批偏离不否定期望恒等式，不将1.4当新奖励或估计器偏差。
   difficulties: []
 - id: mc-importance-estimators
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -902,7 +905,7 @@ concepts:
     summary: 按用户要求暂存无偏/准确讨论并恢复主线，核p55原图：Blackjack状态玩家13有usable ace、庄家2，目标20/21停、行为随机要/停；参考值−.27726来自课件所述1亿目标回合估计。横轴回合数对数刻度、纵轴100次运行均方误差，普通绿线早期高、加权红线低，两者随样本增加下降；不把MSE图当偏差图，不以千回合证明普适收敛或自称已复现。
   difficulties: []
 - id: mc-incremental-prediction
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -925,7 +928,7 @@ concepts:
     summary: 已实际查看截图。说明箭头为赋值，G从末尾递推完整回报；C为每(s,a)累计权重非访问计数；Q用W/C新总权重向G移动，等价(C旧Q旧+WG)/(C旧+W)。例C旧2/Q旧3/W1/G6得C新3/Q新4；G/W每回合重置0/1，C/Q跨回合保留。W在Q更新时为后续动作比，不是γ，截图未画其后更新步骤。无新增掌握判断。
   difficulties: []
 - id: mc-off-policy-control
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
@@ -942,12 +945,21 @@ concepts:
     summary: 学生独立指出Q是动作价值，当前固定执行At，此后才跟随目标策略。教师补足更早位置的后缀含At，更新后的确定性目标不选At时该因子为零。尚未独立验证完整算法。
   difficulties: []
 - id: mc-advanced-importance
-  teaching_status: in_progress
+  teaching_status: taught
   mastery_level: exposed
   evidence:
   - type: source
     ref: L04/U14/S01; l04-slides/pdf_page/63
     summary: 以γ=0时G_t只剩即时奖励，引入vπ与qπ的条件区别及截短权重动机。仅讨论边界，未展开星号推导，等待U14-check。
+  - type: observation
+    ref: L04/U14/U14-check/student-answer-1
+    summary: 学生猜测当前动作可能不符合π，因此可去掉当前概率比。尚未说明下一步。教师用左右动作各半、奖励10与0、目标恒选左举例，区分vπ下修正当前分布与qπ下给定动作。待学生重试。
+  - type: observation
+    ref: L04/U14/U14-check/retry
+    summary: 学生在目标恒右、行为左右各半时正确算出左0右2，并提出γ=0只考虑即时奖励、q已指定当前动作。教师明确当前动作比的省略与γ无关，并对比vπ(s)=0和qπ(s,左)=10。未检验一般逐决策推导。
+  - type: source
+    ref: L04/U14/S02; l04-slides/pdf_page/59; AI-derivation
+    summary: 学生追问两图等期望、倒序更新和即时奖励。补充固定策略与覆盖条件下用条件期望逐项消去未来比，说明课件倒序算法以W加权整个G。未据追问升级掌握。
   difficulties: []
 lessons:
 - id: L02
@@ -985,10 +997,19 @@ lessons:
   - U11
   - U12
 - id: L04
-  status: in_progress
+  status: taught
   completed_unit_ids:
   - U01
   - U02
   - U03
   - U04
   - U05
+  - U06
+  - U07
+  - U08
+  - U09
+  - U10
+  - U11
+  - U12
+  - U13
+  - U14

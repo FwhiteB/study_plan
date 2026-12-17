@@ -1,17 +1,19 @@
 schema_version: '1.0'
 course_id: reinforcement-learning
 lesson_id: L04
-revision: 44
+revision: 50
 plan_revision: 4
-mode: checking
+mode: completed
 current:
   unit_id: U14
   step_id: S02
-  objective: 用γ=0边界区分状态价值与动作价值需要的概率比，为本课整合做准备。
+  objective: 已对比DP、MC与一步TD的更新目标，完成L04主线总结。
 return_stack: []
-pending_checkpoint: U14-check
+pending_checkpoint: U04-check
 open_questions:
 - 暂存：无偏与准确性为何不同、有偏加权IS是否更准；已解释MSE权衡，学生要求先保留，按需回访（见summary暂存讨论）。
 - 暂存：截图G/C/Q三行增量更新公式，已逐行解释但尚未独立验证；学生要求先保留，见summary。
-next_action: 已反馈U13，已讲p63边界γ=0时G_t=R_{t+1}。等待U14-check：评估vπ(s)时，当前动作和下一动作的概率比哪些需要保留，为什么？反馈后按p65整合DP与MC并桥接L05，星号完整推导按兴趣。保留两项暂存讨论。
-last_checkpoint_at: '2026-12-15T11:24:16+00:00'
+- 暂存：整段与逐决策IS为何单次不同但期望相同、分别如何加权、倒序更新属于哪种、R_{t+1}与状态价值有何区别。按需回访，见summary。
+next_action: L04 主线已完成。下次恢复时先回顾全课总结中的 MC 与一步 TD 更新目标，再回访 U04-check 的课末衔接题（尚未作答）。“为什么蒙特卡洛方法可以使用增量更新公式，却仍然不属于自举（Bootstrapping），而
+  TD 属于自举？” 三项暂存讨论按需回访，尚未开始 L05 或 Lab。
+last_checkpoint_at: '2026-12-17T06:08:08+00:00'
