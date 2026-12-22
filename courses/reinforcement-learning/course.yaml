@@ -20,6 +20,7 @@ sources:
       to: 84
     visual_pages:
     - 7
+    - 9
     - 15
     - 27
     - 30
@@ -31,6 +32,7 @@ sources:
     - 65
     - 66
     - 76
+    - 81
     visual_scope: 已阅读所列页渲染原图；密集公式的逐式科学审查未完成。
     text_quality: extractable_with_image_only_or_formula_regions
     note: 封面第二讲；p38写第三讲，页脚另有错号；统一按PDF物理页引用。
@@ -342,6 +344,205 @@ sources:
     visual_scope: 已阅读所列页渲染原图；密集公式的逐式科学审查未完成。
     text_quality: extractable_with_image_only_or_formula_regions
     note: 文件名前缀9，封面第八讲/2026秋；暂以文件名登记L09，实际课次待确认。
+- id: l10-slides
+  kind: pdf_page
+  title: 更多基于策略的方法（TRPO、PPO、GAE、DDPG）
+  location: courses/reinforcement-learning/materials/slides/10 TRPO-PPO-DDPG-GAE算法(3).pdf
+  fingerprint: sha256:489421d679009a188b29853686c350535b3ba566f07d54788784c58c7cab1253
+  available: true
+  count: 86
+  role: provided_slides
+  lesson_ids:
+  - L10
+  review:
+    status: planning_reviewed
+    text_pages:
+      from: 1
+      to: 86
+    visual_pages:
+    - 1
+    - 2
+    - 3
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 16
+    - 17
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    - 32
+    - 33
+    - 34
+    - 35
+    - 36
+    - 39
+    - 40
+    - 41
+    - 44
+    - 47
+    - 48
+    - 49
+    - 50
+    - 51
+    - 52
+    - 53
+    - 54
+    - 55
+    - 56
+    - 57
+    - 58
+    - 59
+    - 60
+    - 61
+    - 62
+    - 63
+    - 64
+    - 65
+    - 66
+    - 67
+    - 68
+    - 70
+    - 71
+    - 72
+    - 73
+    - 74
+    - 75
+    - 76
+    - 78
+    - 79
+    - 80
+    - 81
+    - 82
+    - 83
+    - 84
+    - 85
+    - 86
+    visual_scope: 已看所列页渲染图，核对关键图式与案例。其余页按文字层定位，未逐式审定。
+    text_quality: mixed_image_and_corrupted_text
+    note: p1 第十讲，2026秋。p48–68含分布式PPO与裁剪案例，p70–85含DPG与DDPG。
+- id: l11-slides
+  kind: pdf_page
+  title: 多智能体博弈算法（一）RL、Self-play 与 CTDE
+  location: courses/reinforcement-learning/materials/slides/11 课件1127-MARL.pdf
+  fingerprint: sha256:8def28e7b56be841b0c3b1c7d246c7afe4c6f2043e2dc9ceb2021372c7172030
+  available: true
+  count: 65
+  role: provided_slides
+  lesson_ids:
+  - L11
+  review:
+    status: planning_reviewed
+    text_pages:
+      from: 1
+      to: 65
+    visual_pages:
+    - 1
+    - 4
+    - 8
+    - 10
+    - 13
+    - 14
+    - 17
+    - 19
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 33
+    - 38
+    - 42
+    - 56
+    visual_scope: 已看所列页渲染图，核对关键图式与案例。其余页按文字层定位，未逐式审定。
+    text_quality: extractable_with_image_only_or_formula_regions
+    note: 文件名1127，p1 标11.26。按上传顺序登记，日期待核。
+- id: l12-slides
+  kind: pdf_page
+  title: 分布式训练与RL
+  location: courses/reinforcement-learning/materials/slides/12 课件1203-分布式训练与RL.pdf
+  fingerprint: sha256:09d5cf6d891e51b33a240d8ee26d28325298405e2878449586165632dfbbbaf1
+  available: true
+  count: 19
+  role: provided_slides
+  lesson_ids:
+  - L12
+  review:
+    status: planning_reviewed
+    text_pages:
+      from: 1
+      to: 19
+    visual_pages:
+    - 1
+    - 6
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 15
+    - 17
+    - 18
+    - 19
+    visual_scope: 已看所列页渲染图，核对关键图式与案例。其余页按文字层定位，未逐式审定。
+    text_quality: extractable_with_image_only_or_formula_regions
+    note: 文件名1203，p1 标12.3。序号依仓库排列。
+- id: l13-slides
+  kind: pdf_page
+  title: 多智能体博弈算法（二）CFR算法与德州扑克
+  location: courses/reinforcement-learning/materials/slides/13 课件1210-CFR.pdf
+  fingerprint: sha256:8ca833985e84d8edd650c030faece11c1849594d11294ddc4123e46473eaacdc
+  available: true
+  count: 107
+  role: provided_slides
+  lesson_ids:
+  - L13
+  review:
+    status: planning_reviewed
+    text_pages:
+      from: 1
+      to: 107
+    visual_pages:
+    - 1
+    - 8
+    - 10
+    - 13
+    - 15
+    - 16
+    - 17
+    - 18
+    - 20
+    - 22
+    - 26
+    - 28
+    - 29
+    - 41
+    - 50
+    - 54
+    - 60
+    - 77
+    - 82
+    - 84
+    - 90
+    - 95
+    - 102
+    - 106
+    visual_scope: 已看所列页渲染图，核对关键图式与案例。其余页按文字层定位，未逐式审定。
+    text_quality: extractable_with_image_only_or_formula_regions
+    note: 文件名1210，p1 标12.3。按上传顺序登记，日期待核。
 - id: course-description
   kind: section
   title: README.md
@@ -822,12 +1023,44 @@ lessons:
   lab_ids: []
   id_basis: source_filename_provisional_cover_conflict
   guidance_ref: course-map.md#l09
+- id: L10
+  title: 更多基于策略的方法（TRPO、PPO、GAE、DDPG）
+  source_ids:
+  - l10-slides
+  status: planned
+  lab_ids: []
+  id_basis: source_filename_and_cover
+  guidance_ref: course-map.md#l10
+- id: L11
+  title: 多智能体博弈算法（一）RL、Self-play 与 CTDE
+  source_ids:
+  - l11-slides
+  status: planned
+  lab_ids: []
+  id_basis: repository_filename_order
+  guidance_ref: course-map.md#l11
+- id: L12
+  title: 分布式训练与RL
+  source_ids:
+  - l12-slides
+  status: planned
+  lab_ids: []
+  id_basis: repository_filename_order
+  guidance_ref: course-map.md#l12
+- id: L13
+  title: 多智能体博弈算法（二）CFR算法与德州扑克
+  source_ids:
+  - l13-slides
+  status: planned
+  lab_ids: []
+  id_basis: repository_filename_order
+  guidance_ref: course-map.md#l13
 scope:
   type: source
-  description: 仅已提供的 L02–L09 和 hw1–hw7；课程仍在进行，不补编全学期。
+  description: 仅已提供的 L02–L13 和 hw1–hw7；课程仍在进行，不补编全学期。
   description_source_id: course-description
   independent_pilot: rl-mc-pilot
-  student_evidence: 未收集；空学习容器不代表已掌握，也不从报告、代码或试点迁移掌握状态。
+  student_evidence: 以既有学习记录为准。规划不从报告、代码或试点推定掌握程度。
 textbook:
   type: source
   title: 'Reinforcement Learning: An Introduction'
@@ -855,13 +1088,13 @@ gaps:
 - id: future-materials
   type: source
   status: awaiting_release
-  description: 课程仍在进行；后续课次、数量、Lab均未知，不预建L10及之后内容。
+  description: 课程仍在进行；后续课次、数量、Lab均未知，不预建尚未提供的课次。
 - id: textbook-fulltext
   type: source
   status: missing
   description: 未提供教材全文；不自动下载或核定引文页码。
 planning_scan:
-  review_date: '2026-11-17'
+  review_date: '2026-12-22'
   status: provided_materials_planning_review_complete_with_open_checks
   page_system: 1-based physical PDF pages; not footer numbers or textbook pages
   batches:
@@ -880,12 +1113,22 @@ planning_scan:
   - id: B05
     status: completed
     scope: hw1–hw7全部任务文本与README；代码结构/关键实现抽查；报告及结果分类；7份ZIP内容哈希去重
+  - id: B06
+    status: completed
+    scope: 新增L10–L13共277页，按文字层定位并核对关键原图。复核L02 p9/81、L04 p34/43两条反馈。
+    materials_commit: 58e1f81e4983a3991f654a6f2bb515691fed7442
+    added_source_ids: [l10-slides, l11-slides, l12-slides, l13-slides]
+    unchanged_indexed_sources: 56
+    lab_files_verified: 261
+    lab_files_ignored_unverified: 61
+    plan_check: L02–L05来源指纹未变，L02和L04的反馈已在现有计划中处理，无需重建。
   lab_inventory: lab-inventory.yaml
   open_checks_ref: course-map.md#open-checks
   remaining_scope:
   - 未列入visual_pages的图表/公式在Tutor实际使用前核对原页
   - L04 p63–64、L06 Q(sigma)、L07资格迹等密集公式逐式审查
   - Lab报告全文、结果图片及所有原始实验数据的独立复核；未运行训练或测试
-  - 课次/年度冲突、完整Syllabus与后续新增资料
+  - L10占用分布与KL界的常数、L13采样伪码与收敛条件，见课程地图
+  - 课次/年度冲突（含L11、L13日期）、完整Syllabus与后续新增资料
   incremental_rule: 下次先读pending反馈，对比指纹；只复核新增或变化来源及关联。visual_pages是本次核图证据，不将text_pages等同于全部内容已验证。
   affected_existing_plans: []

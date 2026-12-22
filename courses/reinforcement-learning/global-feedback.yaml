@@ -11,7 +11,9 @@ items:
   - l02-slides/pdf_page/9
   - l02-slides/pdf_page/81
   suggested_action: 撤回原修改建议，无需修改课件或课程地图公式；该条保留为误读更正记录。状态保持pending，留待Planner确认关闭，不由Tutor改为accepted/rejected。
-  status: pending
+  status: rejected
+  reviewed_on: '2026-12-22'
+  resolution: 原漏项指控已撤回。核对l02-slides/pdf_page/9与81，求和项含奖励因子r。L02现有计划已正确记录。
 - id: L04-policy-improvement-one-step-equality
   raised_by_lesson: L04
   type: source_formula_correction
@@ -23,4 +25,6 @@ items:
   - l04-slides/pdf_page/43
   - L04/plan.yaml/U07
   suggested_action: Planner核对并在L04指导中注明一步旧策略延续与完整新策略价值的区别；保留原始课件，Tutor按正确推理讲授。
-  status: pending
+  status: accepted
+  reviewed_on: '2026-12-22'
+  resolution: 核对l04-slides/pdf_page/34与43，一步旧策略延续不能直接等同完整新策略价值。已在课程地图L04补充推理，现有U07已处理。
