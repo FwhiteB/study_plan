@@ -1,0 +1,728 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L05
+title: 时序差分学习
+revision: 1
+source_fingerprint:
+  l05-slides: sha256:02baf3838068d9d31669cdb021951e13cd430e6ede02ac9b3711bdbc9b628089
+page_system: PDF物理页，第一页为1
+planning_basis:
+- type: source
+  ref: course-map.md#l05; l05-slides/pdf_page/1-66
+  summary: 通读本讲，核看备份图、更新目标、驾车与控制案例。目录6.8不扩作独立课堂内容。
+- type: observation
+  ref: L04/summary.md; review-queue.yaml#L03-trajectory-bootstrap-boundary
+  summary: 能辨识若干目标，L04的自举理由仍待回答。保留旧课暂存项及其原状态。
+- type: inference
+  ref: L05/U01; tutor/student-profile.yaml
+  summary: 先固定轨迹，只改变后继估值，以检验学生能否独立解释自举。所有预判困难与检查设计均为教学建议。
+units:
+- id: U01
+  title: 自举看更新目标
+  objective: 从完整回报和一步目标判断是否借用了已有价值估计。
+  priority: core
+  concept_ids:
+  - td-bootstrap
+  source_refs:
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 14
+  - &id001
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 20
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 10
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 5
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 6
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 7
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 8
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 13
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 65
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 固定策略，分开写出旧值、步长与目标
+    approach: 把两式写为同一个增量模板，圈出目标内部的量。
+  - id: S02
+    goal: 只换车旁估值，比较两个目标
+    approach: 结合开车回家，5分钟到车旁，预计还需35分钟，实际全程43分钟，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U01-check
+  examples:
+  - name: 开车回家，5分钟到车旁，预计还需35分钟，实际全程43分钟
+    placement: during
+    purpose: 只换车旁估值，比较两个目标
+    source_refs:
+    - *id001
+    note: 原表γ=1，出发估值30。改为25分钟是教师自拟变式，实际轨迹不变。
+  anticipated_difficulties:
+  - 把更新式中出现旧值当成自举
+  checkpoints:
+  - id: U01-check
+    kind: transfer
+    prompt: 若车旁预计还需25分钟，实际全程仍是43分钟，MC和一步TD各自的目标是多少？这说明哪一种在自举，为什么？
+    expected_evidence: MC仍为43，TD为30。说明只有TD的目标用后继估值代替未来回报。
+  bridges:
+  - 从目标再定义差值，接U02。
+- id: U02
+  title: 一步预测的更新对象
+  objective: 给一条转移，算出目标、TD误差和更新后的当前状态价值。
+  priority: core
+  concept_ids:
+  - td-zero-prediction
+  source_refs:
+  - &id002
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 19
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 14
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 15
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 16
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 18
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 明确观察奖励和后继的时刻
+    approach: 以时间轴标出t与t+1，终止时后继价值为零。
+  - id: S02
+    goal: 分开目标、误差与实际改变量
+    approach: 结合TD(0)单步伪代码，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U02-check
+  examples:
+  - name: TD(0)单步伪代码
+    placement: during
+    purpose: 分开目标、误差与实际改变量
+    source_refs:
+    - *id002
+  anticipated_difficulties:
+  - 把δ当步长或改写后继项
+  checkpoints:
+  - id: U02-check
+    kind: check
+    prompt: V(s)=3，目标为5，步长0.2，改哪一项、改多少？
+    expected_evidence: 只把当前项加0.4，误差是2。
+  bridges:
+  - 下一步解释单个样本与Bellman期望的关系。
+- id: U03
+  title: 从期望到样本
+  objective: 区分求模型期望、采样与自举三个操作。
+  priority: core
+  concept_ids:
+  - td-bellman-sample
+  source_refs:
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 17
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 2
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 3
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 4
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 7
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 8
+  - &id003
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 10
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 11
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 18
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 63
+  - &id004
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 64
+  - &id005
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 65
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 由回报递推和条件期望得到Bellman式
+    approach: 固定策略与估值表，区分真值等式和用V近似的更新。
+  - id: S02
+    goal: 在树上标出求和宽度和截止深度
+    approach: 结合三种备份树与双陆棋局面估值，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U03-check
+  examples:
+  - name: 三种备份树与双陆棋局面估值
+    placement: during
+    purpose: 在树上标出求和宽度和截止深度
+    source_refs:
+    - *id003
+    - *id004
+    - *id005
+  anticipated_difficulties:
+  - 把一次转移当精确期望
+  checkpoints:
+  - id: U03-check
+    kind: check
+    prompt: 若用模型遍历全部后继但仍读V，保留了哪种性质？
+    expected_evidence: 仍自举，改为期望备份。
+  bridges:
+  - 连接批量经验模型和L06规划。
+- id: U04
+  title: 完整回报与TD误差
+  objective: 在固定估值表和终点价值为零时推导折扣TD误差和。
+  priority: support
+  concept_ids:
+  - td-error-sum
+  source_refs:
+  - &id006
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 15
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 19
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 62
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 加减同一个折扣后继估值
+    approach: 先展开两步，让内部估值抵消，再说明终点和在线变表的限制。
+  - id: S02
+    goal: 识别望远镜求和的边界项
+    approach: 结合课件中MC误差的逐项展开，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U04-check
+  examples:
+  - name: 课件中MC误差的逐项展开
+    placement: during
+    purpose: 识别望远镜求和的边界项
+    source_refs:
+    - *id006
+  anticipated_difficulties:
+  - 把在线不同版本的V无条件约去
+  checkpoints:
+  - id: U04-check
+    kind: check
+    prompt: 若只展开两步且未终止，还剩哪项？
+    expected_evidence: 剩γ²乘以第二步后的回报减该状态估值之差。
+  bridges:
+  - L06多步目标与截断。
+- id: U05
+  title: 驾车与在线预测
+  objective: 区分从起点预测全程和各状态预测剩余时间。
+  priority: support
+  concept_ids:
+  - td-online
+  source_refs:
+  - &id007
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 20
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 21
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 22
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 23
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 24
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 61
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 标记每段实际花费和到达后的剩余估计
+    approach: 按相邻行相减算路段时间，再对照累计耗时，检查p21标注。
+  - id: S02
+    goal: 判断什么信息可迁移，生活类比须说明目标
+    approach: 结合换办公室但后半程熟悉，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U05-check
+  examples:
+  - name: 换办公室但后半程熟悉
+    placement: during
+    purpose: 判断什么信息可迁移，生活类比须说明目标
+    source_refs:
+    - *id007
+  anticipated_difficulties:
+  - 把每个重预测都当成标准TD改出发点
+  checkpoints:
+  - id: U05-check
+    kind: transfer
+    prompt: 第5分钟到车旁，第20分钟下高速，预计还剩15分钟，车旁的一步目标是多少？
+    expected_evidence: 路段15加剩余15等于30，区别于全程35。
+  bridges:
+  - 引出初值和估计误差。
+- id: U06
+  title: 五状态随机游走
+  objective: 计算右端吸收概率并追踪首回合估值。
+  priority: core
+  concept_ids:
+  - td-random-walk
+  source_refs:
+  - &id008
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 26
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 25
+  - &id009
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 27
+  - &id010
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 28
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 32
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 从C出发，左右等概率，仅入右端得1且不折扣
+    approach: 用相邻均值递推，分清边界命中概率与终止状态价值。
+  - id: S02
+    goal: 由更新反推终止方向
+    approach: 结合A到E从0.5起步的第一条轨迹，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U06-check
+  examples:
+  - name: A到E从0.5起步的第一条轨迹
+    placement: during
+    purpose: 由更新反推终止方向
+    source_refs:
+    - *id008
+    - *id009
+    - *id010
+  anticipated_difficulties:
+  - 把入端奖励和终端价值重复计算
+  checkpoints:
+  - id: U06-check
+    kind: check
+    prompt: 首回合只有A降低，为什么？
+    expected_evidence: 内部初值相同，只有从A入左端时出现负误差。
+  bridges:
+  - L06、L07的同类任务规模不同。
+- id: U07
+  title: 学习曲线与误差
+  objective: 限定步长、初值与采样条件，区分偏差、方差和均方根误差。
+  priority: support
+  concept_ids:
+  - td-bias-variance
+  source_refs:
+  - &id011
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 27
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 29
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 30
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 31
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 33
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 62
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 15
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 先读坐标、平均范围与对照条件
+    approach: 固定策略完整回报与含估计的目标分开分析，核对p15与p62措辞。
+  - id: S02
+    goal: 辨别经验现象和普遍结论
+    approach: 结合随机游走RMS曲线与初值练习，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U07-check
+  examples:
+  - name: 随机游走RMS曲线与初值练习
+    placement: during
+    purpose: 辨别经验现象和普遍结论
+    source_refs:
+    - *id011
+  anticipated_difficulties:
+  - 认为某条曲线低就必然无偏
+  checkpoints:
+  - id: U07-check
+    kind: transfer
+    prompt: 较小的RMS能证明目标无偏吗？
+    expected_evidence: 不能，误差同时受偏差和方差等因素影响。
+  bridges:
+  - 与L04暂存问题按需衔接。
+- id: U08
+  title: 批量MC与TD
+  objective: 解释相同有限轨迹为何可能得到不同固定点。
+  priority: core
+  concept_ids:
+  - td-batch
+  source_refs:
+  - &id012
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 34
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 33
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 35
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 36
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 37
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 38
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 60
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 按访问收集完整回报，再按状态数一步转移
+    approach: 比较经验回报最小二乘与表格批量TD零累计误差条件，限定马尔科夫假设及收敛条件。
+  - id: S02
+    goal: 隔离直接观测与共享后继信息
+    approach: 结合八条A/B轨迹，再看十条轨迹，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U08-check
+  examples:
+  - name: 八条A/B轨迹，再看十条轨迹
+    placement: during
+    purpose: 隔离直接观测与共享后继信息
+    source_refs:
+    - *id012
+  anticipated_difficulties:
+  - 混同批量反复训练和单遍在线更新
+  checkpoints:
+  - id: U08-check
+    kind: check
+    prompt: 八条轨迹中A只出现一次，为什么批量TD也会用其他回合的信息？
+    expected_evidence: A总到B，所有B的样本都影响B的估值并传回A。
+  bridges:
+  - 连接经验模型与L06 Dyna。
+- id: U09
+  title: Sarsa控制
+  objective: 从状态估值切换到动作价值，正确使用实际下一动作。
+  priority: core
+  concept_ids:
+  - td-sarsa
+  source_refs:
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 41
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 13
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 39
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 40
+  - &id013
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 42
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 依次标出S、A、R、下一状态和下一动作
+    approach: 用ε贪心完成采样和动作复用，说明终止分支，联系GPI。
+  - id: S02
+    goal: 在一条实际路径上确认更新对象
+    approach: 结合风动网格的出发列和风力，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U09-check
+  examples:
+  - name: 风动网格的出发列和风力
+    placement: during
+    purpose: 在一条实际路径上确认更新对象
+    source_refs:
+    - *id013
+  anticipated_difficulties:
+  - 选择下一动作后又重新抽样
+  checkpoints:
+  - id: U09-check
+    kind: check
+    prompt: 若实际下一动作源于探索，目标读哪个Q？
+    expected_evidence: 读实际抽到的下一动作对应的Q。
+  bridges:
+  - hw5风网格，先区分训练与测试。
+  lab_links:
+  - hw5
+- id: U10
+  title: Q-learning与探索风险
+  objective: 用同一经验解释行为策略与贪心目标分离。
+  priority: core
+  concept_ids:
+  - td-q-learning
+  source_refs:
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 44
+  - &id014
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 45
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 46
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 47
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 48
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 49
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 50
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 固定转移比较实际动作和最大动作值
+    approach: 读悬崖惩罚和重置规则，追踪自环时选择动作与更新的次序。
+  - id: S02
+    goal: 比较带探索的实际风险与无探索路径
+    approach: 结合悬崖行走的训练回报和贪心路线，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U10-check
+  examples:
+  - name: 悬崖行走的训练回报和贪心路线
+    placement: during
+    purpose: 比较带探索的实际风险与无探索路径
+    source_refs:
+    - *id014
+  anticipated_difficulties:
+  - 把最短路和训练回报等同
+  checkpoints:
+  - id: U10-check
+    kind: check
+    prompt: 为何贴悬崖的贪心路径短，训练回报却可能低？
+    expected_evidence: 行为仍探索，失足惩罚影响实际回报。
+  bridges:
+  - hw5按任务口径比较路径，L06复用更新。
+  lab_links:
+  - hw5
+- id: U11
+  title: Expected Sarsa
+  objective: 说明求期望消掉哪一层随机性。
+  priority: core
+  concept_ids:
+  - td-expected-sarsa
+  source_refs:
+  - &id015
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 51
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 52
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 在给定后继处按目标策略加权动作值
+    approach: 保持转移样本一致，比较抽一个动作、加权求和和取最大值。
+  - id: S02
+    goal: 读步长和实验平均口径
+    approach: 结合悬崖例中短期与长期表现，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U11-check
+  examples:
+  - name: 悬崖例中短期与长期表现
+    placement: during
+    purpose: 读步长和实验平均口径
+    source_refs:
+    - *id015
+  anticipated_difficulties:
+  - 把动作期望当成对所有转移求期望
+  checkpoints:
+  - id: U11-check
+    kind: check
+    prompt: 目标策略只选贪心动作时得到什么？
+    expected_evidence: 后继项退化为最大动作值，转移仍为采样。
+  bridges:
+  - 转入最大化偏差。
+- id: U12
+  title: 最大化偏差
+  objective: 解释从带噪估值中选最大值为何容易高估。
+  priority: core
+  concept_ids:
+  - td-max-bias
+  source_refs:
+  - &id016
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 53
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 54
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 55
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 先按真实期望比较A左右两路
+    approach: 比较最大值的期望与期望的最大值，分清噪声与探索。
+  - id: S02
+    goal: 将早期左转比例和价值估计相连
+    approach: 结合B处多个负均值随机动作，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U12-check
+  examples:
+  - name: B处多个负均值随机动作
+    placement: during
+    purpose: 将早期左转比例和价值估计相连
+    source_refs:
+    - *id016
+  anticipated_difficulties:
+  - 把一次正奖励当作真实期望为正
+  checkpoints:
+  - id: U12-check
+    kind: check
+    prompt: 各估值分别无偏，最大值一定无偏吗？
+    expected_evidence: 不一定，最大化更易选中高估的动作。
+  bridges:
+  - 引出分离选择和评估。
+- id: U13
+  title: Double Q-learning
+  objective: 用两张表完成一次交叉更新。
+  priority: core
+  concept_ids:
+  - td-double-q
+  source_refs:
+  - &id017
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 58
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 56
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 57
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 59
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 指定本次更新哪张表
+    approach: 在该表选动作，在另一表读数，交换角色并区分行为策略。
+  - id: S02
+    goal: 分析是否缓解高估，避免保证绝对无偏
+    approach: 结合A/B左转比例对照图，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U13-check
+  examples:
+  - name: A/B左转比例对照图
+    placement: during
+    purpose: 分析是否缓解高估，避免保证绝对无偏
+    source_refs:
+    - *id017
+  anticipated_difficulties:
+  - 两张表各取最大后平均
+  checkpoints:
+  - id: U13-check
+    kind: check
+    prompt: 更新Q1时，后继动作和估值分别取自哪张表？
+    expected_evidence: Q1选，Q2估，改当前Q1。
+  bridges:
+  - L08 Double DQN的选评拆分。
+- id: U14
+  title: 方法整合与迁移
+  objective: 根据可用信息选择合适的预测或控制目标并说明局限。
+  priority: core
+  concept_ids:
+  - td-integration
+  source_refs:
+  - &id018
+    source_id: l05-slides
+    source_kind: pdf_page
+    locator: 65
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 60
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 61
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 62
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 63
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 64
+  - source_id: l05-slides
+    source_kind: pdf_page
+    locator: 9
+  source_status: verified
+  steps:
+  - id: S01
+    goal: 按模型、采样和自举重建比较表
+    approach: 从同一转移写不同目标，回顾偏差与数据需求，单独记录未验证部分。
+  - id: S02
+    goal: 迁移到持续任务和后续课程
+    approach: 结合三类备份图与风网格任务，请学生解释判断依据，按回答补缺。
+    checkpoint_id: U14-check
+  examples:
+  - name: 三类备份图与风网格任务
+    placement: during
+    purpose: 迁移到持续任务和后续课程
+    source_refs:
+    - *id018
+  anticipated_difficulties:
+  - 将已覆盖等同已掌握
+  checkpoints:
+  - id: U14-check
+    kind: transfer
+    prompt: 若想实测两步再借估值，目标如何写？
+    expected_evidence: 两步奖励按折扣相加，再加γ²乘以第二步后估值，提前终止则截断。
+  bridges:
+  - L06多步，L09 Critic。Lab按需独立启动。
+  lab_links:
+  - hw5

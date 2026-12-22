@@ -61,7 +61,7 @@ items:
   - L03/U07/discussion/evaluation-sweeps-after-improvement; l03-slides/pdf_page/30,41,44
 - id: L03-trajectory-bootstrap-boundary
   concept_id: dp-update-scheduling
-  reason: 学生此前正确识别未知模型的一步样本加后继估值为TD；L04/U04又正确判断完整G作目标、平均读取旧V不算自举，但请求详细原因，未独立说明判据。助手已推导增量均值并区分历史样本压缩与目标借估值补未来。保留pending，后续用不同目标自然检索理由，不立即重复分类或以更新时间命名。 L04 课末衔接题已提出，待答。为什么蒙特卡洛方法可以使用增量更新公式，却仍然不属于自举（Bootstrapping），而 TD 属于自举？
+  reason: 学生此前正确识别未知模型的一步样本加后继估值为TD；L04/U04又正确判断完整G作目标、平均读取旧V不算自举，但请求详细原因，未独立说明判据。助手已推导增量均值并区分历史样本压缩与目标借估值补未来。保留pending，后续用不同目标自然检索理由，不立即重复分类或以更新时间命名。 L04 课末衔接题在L05/U01已有部分回答。学生识别MC加权平均与两个目标，后续自然核实借后继估值补未来的判据。为什么蒙特卡洛方法可以使用增量更新公式，却仍然不属于自举（Bootstrapping），而 TD 属于自举？
   prompt_type: transfer
   status: pending
   due_at: null
@@ -72,6 +72,8 @@ items:
   - L03/U12/S03/bootstrap-target-clarification
   - L04/U04/U04-check/student-answer
   - L04/U04/S02; l04-slides/pdf_page/18,37
+  - L05/U01/U01-check/student-answer
+  - L05/U03/U03-check/student-answer
 - id: L03-iteration-work-comparison
   concept_id: dp-efficiency
   reason: 学生要求保留PI一外层多次更新与VI一扫描一次更新的比较。已区分价值写入次数、确定性π下单动作估值、VI每状态全动作比较及累计工作量；尚无独立复述，不仅凭扫描数断言整体速度。
@@ -105,3 +107,12 @@ items:
   due_at: null
   evidence_refs:
   - L04/U14/S02; l04-slides/pdf_page/59; AI-derivation
+- id: L05-td-remainder
+  concept_id: td-error-sum
+  reason: 初答只写出下一项，四步变式正确写出γ³E_{t+3}。结合多步目标复查展开到中间状态时保留的余项。
+  prompt_type: transfer
+  status: pending
+  due_at: null
+  evidence_refs:
+  - L05/U04/U04-check/student-answer
+  - L05/U04/U04-check/four-step

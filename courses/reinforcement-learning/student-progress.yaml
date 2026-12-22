@@ -961,6 +961,212 @@ concepts:
     ref: L04/U14/S02; l04-slides/pdf_page/59; AI-derivation
     summary: 学生追问两图等期望、倒序更新和即时奖励。补充固定策略与覆盖条件下用条件期望逐项消去未来比，说明课件倒序算法以W加权整个G。未据追问升级掌握。
   difficulties: []
+- id: td-bootstrap
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/14,20; L05/U01/S01
+    summary: 已引入MC与一步TD的目标及驾车例。25分钟为自拟变式，尚无学生回答。
+  - type: observation
+    ref: L05/U01/U01-check/student-answer
+    summary: 学生正确给出到车旁时TD目标30、到家后MC目标43，并指出旧值参与加权平均。未单独解释TD借后继估值补未来，保留待回访。
+  - type: observation
+    ref: L05/U02/discussion/bootstrap-correction/student-answer
+    summary: 学生指出每次有新观测，后继估值也将随真实经验修正。已澄清实测奖励是一次样本，修正可在再次更新前驱时传回。未据此推断已掌握收敛条件或完成驾车题。
+  difficulties:
+  - 需区分旧值汇总历史样本与估值进入目标，以及目标和新估值。结合后续作答核实。
+- id: td-zero-prediction
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/14,19,20
+    summary: 用驾车变式区分一步目标、TD误差和实际改变量，步长0.2为自拟。
+  - type: observation
+    ref: L05/U02/U02-check/student-answer; user-upload/1000037641.png
+    summary: 手写从S1到S2，正确对应R2=5、V(S2)=35，求得目标40，在更新式中使用误差10和步长0.2得到V(S1)=32。支持本例的一步TD应用。
+  difficulties: []
+- id: td-bellman-sample
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/17; L05/U03/S01
+    summary: 由贝尔曼期望式比较DP遍历后继与TD采样。自拟雨晴分支展示固定策略和估值表时，单步TD目标的条件期望等于DP一步目标，尚无学生回答。
+  - type: observation
+    ref: L05/U03/U03-check/student-answer
+    summary: 正确判断此处DP仍自举，理由为更新需要原估值。未明确是后继估值进入目标，已用MC加权平均和雨晴目标对照，暂不据此认定能独立解释完整判据。
+  difficulties: []
+- id: td-error-sum
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/15; L05/U04/S01
+    summary: 借用驾车简图引出完整回报误差与首步TD误差的差值，尚未展开一般推导。
+  - type: observation
+    ref: L05/U04/S01/drive-error
+    summary: 学生指出差值来自R3与S2，定位到第二段。已澄清需减V(S2)，且简化利用了终点价值为零；未据此推断掌握一般式。
+  - type: observation
+    ref: L05/U04/U04-check/student-answer
+    summary: 学生答γ²δ_{t+2}，识别了下一项的折扣和下标，但只写出余项的第一项。已用递推澄清，待四步变式复核。
+  - type: observation
+    ref: L05/U04/U04-check/four-step
+    summary: 学生正确写出四步题最后的γ³E_{t+3}。教师补充终止时E_{t+4}=0，故等于γ³δ_{t+3}。尚未独立说明一般终点条件。
+  difficulties:
+  - 区分折扣TD误差序列的下一项与尚未展开的全部MC误差。
+- id: td-online
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/20,21
+    summary: 区分从出发起的累计耗时和从上一状态起的路段耗时，待计算车旁目标。
+  - type: observation
+    ref: L05/U05/U05-check/student-answer
+    summary: 正确给出车旁状态新估值30分钟，指出不含走到车旁的5分钟，能区分剩余时间与全程时间。仅支持本题应用。
+  - type: observation
+    ref: L05/U05/S02/construction
+    summary: 学生猜测TD不擅长学习新特征而MC没有此问题。已区分后段耗时变化、旧后继估值影响一步目标及两种方法的步长效应。尚未独立验证。
+  - type: observation
+    ref: L05/U05/S02/construction-day2
+    summary: 学生写出33+0.2×(8+29×1−33)=33.8，正确使用首日更新后的后继估值；目标37包含在式中，未单列。已区分目标37、误差4和新估值33.8。
+  difficulties:
+  - 留意区分目标和实际估值对环境变化的跟随速度。
+- id: td-random-walk
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/26
+    summary: 介绍五状态等概率随机游走，γ=1时完整回报为是否先到右端的指示量，借此求真值以供比较TD和MC。
+  - type: observation
+    ref: L05/U06/S01/symmetry
+    summary: 学生正确给出v(C)=0.5，主动指出未终止概率逐渐减小并猜测收敛。教师补充三步分组上界与路径对称论证，未据此认定已独立证明。
+  - type: observation
+    ref: L05/U06/U06-check/student-answer
+    summary: 正确判断首回合终止于左端，解释为访问后采用了原有估值。尚未明确说明内部转移奖励为零且两端估值相同才使本例TD误差为零。
+  - type: observation
+    ref: L05/U06/S02/second-walk
+    summary: 学生判断B会变化且幅度小于首轮A。未列数值。教师补充误差−0.05、改变量−0.005、新值0.495，不据此认定独立完成数值计算。
+  difficulties:
+  - 需区分使用旧估值和更新目标恰等于旧估值。
+- id: td-bias-variance
+  teaching_status: taught
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/27
+    summary: 第27页右图按回合比较五状态估值与真值的RMS，联系首轮B的TD误差。
+  - type: observation
+    ref: L05/U07/S01/zero-td-error
+    summary: 学生正确指出单次TD误差为零不保证估值正确，强调奖励来自观测、价值项来自估计。已澄清后继状态也来自采样，单次奖励不必等于期望。尚未验证对偏差与方差的判断。
+  - type: observation
+    ref: L05/U07/U07-check/student-answer
+    summary: 学生指出RMS小不能证明无偏，并联系期望及后继估值。提出后继不更新就一直有偏，已澄清固定估值表下是否有偏取决于后继估值误差的加权平均。
+  - type: observation
+    ref: L05/U07/S02/cancellation
+    summary: 学生识别两侧固定估值造成的相反误差会抵消，判断B的目标无偏。教师补充左右等概率的条件，未独立推导一般分布情形。
+  - type: observation
+    ref: L05/U07/discussion/measurement-mean
+    summary: 学生选择独立测量一万次后取均值的A，指出无偏并联系大数定律，询问样本量下限。教师区分收敛和有限样本MSE阈值，没有将阈值推导记为学生完成。
+  difficulties:
+  - 已在等权例中纠正固定估值必然有偏的判断，今后可用不等概率情形检验迁移。
+- id: td-batch
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/34-35
+    summary: 用例6.4区分批量MC与TD，已说明八条轨迹中B的样本均值与A的完整回报，待判断A的一步估值。
+  - type: observation
+    ref: L05/U08/U08-check/student-answer
+    summary: 学生正确给出批量TD的V(A)=0.75，指出其余轨迹通过B间接影响A。已说明重复利用同一批数据与独立新增数据的区别，待检验多后继情形。
+  - type: observation
+    ref: L05/U08/S02/ten-trajectories
+    summary: 学生对十条轨迹的双后继例题给出正确的批量TD估值1.3，未展示计算过程。待用末步奖励交换题检验能否解释两种方法的差异。
+  - type: observation
+    ref: L05/U08/S02/reward-swap
+    summary: 学生判断TD不变并猜测MC进一步偏移，结合前两题可见能应用共享后继估值。未明确偏移参照或给出MC数值。教师补充MC降至1、两者差距增大并不能说明统计偏差增大。
+  difficulties: []
+- id: td-sarsa
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/40-41
+    summary: 已介绍Sarsa的一步目标和当前更新对象，实际选中的下一动作同时用于构造目标和下一步执行。探索动作例题待答。
+  - type: observation
+    ref: L05/U09/U09-check/student-answer
+    summary: 学生正确使用探索动作的Q值2，列出2×0.9−1，追问下一步是否一定采用该动作。已说明非终止时沿用该次抽样，尚未检验独立解释执行顺序。
+  - type: source
+    ref: l05-slides/pdf_page/42
+    summary: 介绍风动网格中从G右侧向左受出发列风力影响到达G上方的例子，另设训练中的Q值练习区分更新对象与目标，待答。
+  - type: observation
+    ref: L05/U09/S02/wind-update
+    summary: 学生自行更正为更新Q(X,左)，正确指出奖励−1、后继项Q(Y,下)，未给出最后数值。教师补充目标−4和新值−4.5。
+  - type: observation
+    ref: L05/U09/S02/exploration-probability
+    summary: 学生把步数差异联系到持续探索，提出有0.1的可能走得更久。已区分每步探索和整回合超过15步的概率，待检验实际选中贪心动作的概率。
+  - type: observation
+    ref: L05/U09/S02/greedy-probability
+    summary: 学生正确给出四个动作且唯一贪心动作时向右概率92.5%，未列计算过程。
+  difficulties:
+  - 已正确算出单步贪心动作概率，整局绕路概率与探索概率的区别可后续复习。
+- id: td-q-learning
+  teaching_status: taught
+  mastery_level: applied
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/44
+    summary: 介绍Q-learning的行为策略与贪心目标，沿用四方向例题比较两种算法的目标。
+  - type: observation
+    ref: L05/U10/S01/sampled-action
+    summary: 学生正确指出奖励和抽样前各动作的概率，回答Q-learning一定选右，未明确区分行为与更新目标，也未代入本次向上的抽样结果。已用同一转移对比两种目标，待变式检验。
+  - type: observation
+    ref: L05/U10/S01/change-to-down
+    summary: 学生正确判断下一动作改成向下时只有Sarsa目标随之改变，未报数值。教师补充Sarsa为−8，Q-learning仍为−6。
+  - type: source
+    ref: l05-slides/pdf_page/45-46
+    summary: 介绍悬崖行走的掉崖重置、路线和训练回报，待解释差异。
+  - type: observation
+    ref: L05/U10/U10-check/student-answer
+    summary: 学生将Q-learning的短路线与ε贪心探索时更容易掉崖联系起来。已补充相同探索率下所处位置的差别、掉崖惩罚和两种更新传递风险的方式。
+  - type: observation
+    ref: L05/U10/S02/greedy-test
+    summary: 学生判断本例纯贪心测试中Q-learning回报较高，理由为更新使用最优。已区分当前最大估值和实际最优，补充无探索时已学路线的长度决定回报。
+  - type: source
+    ref: l05-slides/pdf_page/48-50
+    summary: 以自编自环数值例子检验训练时选动作和更新的先后顺序。
+  - type: observation
+    ref: L05/U10/S02/greedy-self-loop
+    summary: 学生指出Sarsa会执行选好的下一动作，未独立给出两个方向。教师补全更新前向右和更新后向左的对照，说明计算最大值不等于预先选定下一动作。
+  difficulties:
+  - 已识别训练与贪心测试的表现差异，注意当前最大估值未必等于真实最优价值。
+- id: td-expected-sarsa
+  teaching_status: in_progress
+  mastery_level: exposed
+  evidence:
+  - type: source
+    ref: l05-slides/pdf_page/51
+    summary: 用已有四方向例题说明在采样到的后继状态对目标策略的动作求期望，区分动作抽样和环境随机性，贪心目标变式待答。
+  difficulties: []
+- id: td-max-bias
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: td-double-q
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
+- id: td-integration
+  teaching_status: not_taught
+  mastery_level: unseen
+  evidence: []
+  difficulties: []
 lessons:
 - id: L02
   status: taught
@@ -1013,3 +1219,16 @@ lessons:
   - U12
   - U13
   - U14
+- id: L05
+  status: in_progress
+  completed_unit_ids:
+  - U01
+  - U02
+  - U03
+  - U04
+  - U05
+  - U06
+  - U07
+  - U08
+  - U09
+  - U10

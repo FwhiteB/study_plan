@@ -1,0 +1,16 @@
+schema_version: '1.0'
+course_id: reinforcement-learning
+lesson_id: L05
+revision: 35
+plan_revision: 1
+mode: checking
+current:
+  unit_id: U11
+  step_id: S01
+  objective: 固定奖励、后继状态和Q表，比较抽样、按目标策略求期望与取最大值。
+return_stack: []
+pending_checkpoint: U11-check
+open_questions: []
+next_action: 已讲第51页Expected Sarsa。X到Y奖励−1，γ=1，Y处上、下、左、右的Q为−8、−7、−9、−5。ε=0.1时按策略加权后继值−5.225，目标−6.225。待答：行为仍以ε=0.1探索，只把目标策略改为总选向右，Expected
+  Sarsa的TD目标是多少，和哪种算法一致？核对−6及Q-learning，再接第52页。
+last_checkpoint_at: '2026-12-22T13:39:39+00:00'
